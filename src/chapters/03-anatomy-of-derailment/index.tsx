@@ -302,9 +302,18 @@ export const AnatomyChapter: React.FC<ChapterComponentProps> = ({ chapter, clips
   const rightTipY = pivotY - halfBeam * Math.sin(tiltRad);
   const cordLen = 84;
 
-  // P6 left block starts centered -> shifts slightly when chips pop -> glides cleanly left on "acted"
+  // P4 Phase B vertical reframing: starts centered before 72.6% meter enters, glides smoothly up on "slips"
+  const p4PhaseBY = interpolate(slipsP, [0, 1], [96, 0]);
+  // P5 vertical reframing: header + track start vertically centered, glide smoothly up on "layers"
+  const p5ShiftY = interpolate(layersP, [0, 1], [168, 0]);
+  // P6 unified vertical & horizontal reframing:
+  // - Title + GaugeRing start vertically centered (y=196) with tight 36px gap, clear of top: 26 badge
+  // - Smoothly glide upward as ~10% card ("acted") and Balance Scale ("bias") enter
+  // - GaugeRing stays truly centered horizontally (x=740) -> centers ring+chips (x=577) -> glides left (x=48) on "bias"
+  const p6GroupY =
+    interpolate(actedP, [0, 1], [196, 118]) - interpolate(biasP, [0, 1], [0, 62]);
   const p6LeftX =
-    interpolate(chipsP, [0, 1], [670, 480]) - interpolate(actedP, [0, 1], [0, 432]);
+    interpolate(chipsP, [0, 1], [740, 577]) - interpolate(biasP, [0, 1], [0, 529]);
 
   // P5 track coordinates (inside 1760x380 SVG at top: 100)
   const T_X0 = 120;
@@ -393,7 +402,14 @@ export const AnatomyChapter: React.FC<ChapterComponentProps> = ({ chapter, clips
 
           {/* Phase B (stickiness -> end): Compact Header Strip + Side-by-Side Comparison Cards + 72.6% Meter */}
           {stickP > 0.01 ? (
-            <div style={{ position: "absolute", inset: 0, opacity: stickP }}>
+            <div
+              style={{
+                position: "absolute",
+                inset: 0,
+                opacity: stickP,
+                transform: `translateY(${p4PhaseBY}px)`,
+              }}
+            >
               {/* Compact header strip */}
               <div
                 style={{
@@ -518,7 +534,14 @@ export const AnatomyChapter: React.FC<ChapterComponentProps> = ({ chapter, clips
 
       {/* ---- P5: Early Fault Injection, Late Visible Crash ---- */}
       <SceneBeat window={w5}>
-        <div style={{ position: "relative", width: 1760, height: 880 }}>
+        <div
+          style={{
+            position: "relative",
+            width: 1760,
+            height: 880,
+            transform: `translateY(${p5ShiftY}px)`,
+          }}
+        >
           <div
             style={{
               position: "absolute",
@@ -876,20 +899,33 @@ export const AnatomyChapter: React.FC<ChapterComponentProps> = ({ chapter, clips
       {/* ---- P6: Ignored Evidence & Confirmation Bias ---- */}
       <SceneBeat window={w6}>
         <div style={{ position: "relative", width: 1760, height: 880 }}>
-          <div style={{ position: "absolute", left: 48, top: 24 }}>
-            <SectionTitle title="Ignored Evidence & Confirmation Bias" tone="amber" align="left" style={{ marginBottom: 0 }} />
-          </div>
-
-          {/* Left column: 72% Ring + 3 Log Chips + 10% Acted On card (strictly inside x = 48..790 once actedP=1) */}
+          {/* Unified reframing wrapper keeps centered SectionTitle tightly 36px above visuals at all times */}
           <div
             style={{
               position: "absolute",
-              left: 0,
-              top: 160,
-              width: 740,
-              transform: `translateX(${p6LeftX}px)`,
+              inset: 0,
+              transform: `translateY(${p6GroupY}px)`,
             }}
           >
+            <div style={{ position: "absolute", left: 0, right: 0, top: 0 }}>
+              <SectionTitle
+                title="Ignored Evidence & Confirmation Bias"
+                tone="amber"
+                align="center"
+                style={{ marginBottom: 0 }}
+              />
+            </div>
+
+            {/* Left column: 72% Ring + 3 Log Chips + 10% Acted On card (centered until "bias", then x = 48..788) */}
+            <div
+              style={{
+                position: "absolute",
+                left: 0,
+                top: 96,
+                width: 740,
+                transform: `translateX(${p6LeftX}px)`,
+              }}
+            >
             <div style={{ display: "flex", alignItems: "center", gap: 36 }}>
               <GaugeRing
                 percent={72}
@@ -971,13 +1007,13 @@ export const AnatomyChapter: React.FC<ChapterComponentProps> = ({ chapter, clips
             ) : null}
           </div>
 
-          {/* Right column: Geometrically locked Confirmation Bias Balance Scale (x = 860..1700) */}
+          {/* Right column: Geometrically locked Confirmation Bias Balance Scale (x = 860..1700, 36px below title) */}
           {biasP > 0.01 ? (
             <div
               style={{
                 position: "absolute",
                 left: 860,
-                top: 155,
+                top: 96,
                 width: 840,
                 opacity: biasP,
                 transform: `translateX(${interpolate(biasP, [0, 1], [44, 0])}px)`,
@@ -1140,6 +1176,7 @@ export const AnatomyChapter: React.FC<ChapterComponentProps> = ({ chapter, clips
               </div>
             </div>
           ) : null}
+          </div>
         </div>
       </SceneBeat>
     </Stage>

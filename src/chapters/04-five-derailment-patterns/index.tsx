@@ -165,6 +165,8 @@ export const FivePatternsChapter: React.FC<ChapterComponentProps> = ({ chapter, 
   const handoffP = springAt(frame, fps, handoffCue);
   const dirtierP = springAt(frame, fps, dirtierCue);
   const untangleP = springAt(frame, fps, untangleCue, { damping: 14, stiffness: 170 });
+  // P10 unified vertical reframing: starts title + cards vertically centered (y=220), glides smoothly up to y=92 on "handoff"
+  const p10GroupY = interpolate(handoffP, [0, 1], [220, 92]);
 
   // Doom loop ellipse coordinates inside 640x380 SVG (center 320, 190)
   const loopNode = (angle: number, rx: number, ry: number) => ({
@@ -208,14 +210,14 @@ export const FivePatternsChapter: React.FC<ChapterComponentProps> = ({ chapter, 
       {/* ---- P7: Patterns 1 & 2 (State Poisoning + Compaction Goal Drift) ---- */}
       <SceneBeat window={w7}>
         <div style={{ position: "relative", width: 1760, height: 880 }}>
-          {/* Compact 5-Pattern Roadmap Indicator (enters cleanly on "five" to bridge opening!) */}
+          {/* Compact 5-Pattern Roadmap Indicator (tightly 32px above cards) */}
           {fiveP > 0.01 ? (
             <div
               style={{
                 position: "absolute",
                 left: 0,
                 right: 0,
-                top: 44,
+                top: 94,
                 display: "flex",
                 justifyContent: "center",
                 alignItems: "center",
@@ -961,21 +963,34 @@ export const FivePatternsChapter: React.FC<ChapterComponentProps> = ({ chapter, 
       {/* ---- P10: Pattern 5 (Silent Workspace Corruption) ---- */}
       <SceneBeat window={w10}>
         <div style={{ position: "relative", width: 1760, height: 880 }}>
-          <div style={{ position: "absolute", left: 40, top: 20 }}>
-            <SectionTitle title="Pattern 5: Silent Workspace Corruption" tone="rose" align="left" style={{ marginBottom: 0 }} />
-          </div>
-
-          {/* Session 1 Card: width 700, height 312. Starts centered (left=530 via translateX 490), glides to left=40 on "cold" */}
+          {/* Unified reframing wrapper: centered SectionTitle tightly 36px above cards; glides smoothly up on "handoff" */}
           <div
             style={{
               position: "absolute",
-              left: 40,
-              top: 170,
-              width: 700,
-              height: 312,
-              transform: `translateX(${interpolate(coldP, [0, 1], [490, 0])}px)`,
+              inset: 0,
+              transform: `translateY(${p10GroupY}px)`,
             }}
           >
+            <div style={{ position: "absolute", left: 0, right: 0, top: 0 }}>
+              <SectionTitle
+                title="Pattern 5: Silent Workspace Corruption"
+                tone="rose"
+                align="center"
+                style={{ marginBottom: 0 }}
+              />
+            </div>
+
+            {/* Session 1 Card: width 700, height 312. Starts centered (left=530 via translateX 490), glides to left=40 on "cold" */}
+            <div
+              style={{
+                position: "absolute",
+                left: 40,
+                top: 96,
+                width: 700,
+                height: 312,
+                transform: `translateX(${interpolate(coldP, [0, 1], [490, 0])}px)`,
+              }}
+            >
             <Card tone="amber" padding={26} style={{ height: 312, boxSizing: "border-box", display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
               <div>
                 <div style={{ fontFamily: TOKENS.fonts.mono, fontSize: 20, fontWeight: 800, color: AMBER }}>
@@ -1015,13 +1030,13 @@ export const FivePatternsChapter: React.FC<ChapterComponentProps> = ({ chapter, 
             </Card>
           </div>
 
-          {/* Clean flush connector in the 280px corridor (x = 740..1020) — ONLY visible on "cold"! */}
+          {/* Clean flush connector in the 280px corridor (x = 740..1020, centered at y = 96 + 156 = 252) */}
           {coldP > 0.01 ? (
-            <svg width={1760} height={520} viewBox="0 0 1760 520" style={{ position: "absolute", left: 0, top: 0, pointerEvents: "none" }}>
-              <SvgLink x1={748} y1={326} x2={1012} y2={326} progress={coldP} tone="amber" arrow strokeWidth={3.5} />
+            <svg width={1760} height={440} viewBox="0 0 1760 440" style={{ position: "absolute", left: 0, top: 0, pointerEvents: "none" }}>
+              <SvgLink x1={748} y1={252} x2={1012} y2={252} progress={coldP} tone="amber" arrow strokeWidth={3.5} />
               <text
                 x={880}
-                y={308}
+                y={234}
                 textAnchor="middle"
                 fill={AMBER}
                 fontFamily={TOKENS.fonts.mono}
@@ -1033,7 +1048,7 @@ export const FivePatternsChapter: React.FC<ChapterComponentProps> = ({ chapter, 
               </text>
               <text
                 x={880}
-                y={356}
+                y={282}
                 textAnchor="middle"
                 fill={TOKENS.colors.textMuted}
                 fontFamily={TOKENS.fonts.mono}
@@ -1051,7 +1066,7 @@ export const FivePatternsChapter: React.FC<ChapterComponentProps> = ({ chapter, 
               style={{
                 position: "absolute",
                 left: 1020,
-                top: 170,
+                top: 96,
                 width: 700,
                 height: 312,
                 opacity: coldP,
@@ -1087,9 +1102,9 @@ export const FivePatternsChapter: React.FC<ChapterComponentProps> = ({ chapter, 
             </div>
           ) : null}
 
-          {/* Descending handoff staircase synced to "handoff", "dirtier", "untangle" */}
+          {/* Descending handoff staircase synced to "handoff", "dirtier", "untangle" (tight 36px below cards) */}
           {handoffP > 0.01 ? (
-            <div style={{ position: "absolute", left: 420, right: 420, top: 540, display: "flex", flexDirection: "column", gap: 12 }}>
+            <div style={{ position: "absolute", left: 420, right: 420, top: 444, display: "flex", flexDirection: "column", gap: 12 }}>
               {[
                 { label: "HANDOFF 1 → 2 · dirtier workspace", p: handoffP },
                 { label: "HANDOFF 2 → 3 · conflicting partial patches", p: dirtierP },
@@ -1142,6 +1157,7 @@ export const FivePatternsChapter: React.FC<ChapterComponentProps> = ({ chapter, 
               ) : null}
             </div>
           ) : null}
+          </div>
         </div>
       </SceneBeat>
     </Stage>

@@ -136,6 +136,7 @@ export const DistributedSystemsFixesChapter: React.FC<ChapterComponentProps> = (
   const markdownP = springAt(frame, fps, markdownCue);
   const changeP = springAt(frame, fps, changeCue);
   const verified = frame >= changeCue;
+  const p13LeftY = interpolate(initP, [0, 1], [148, 0]);
 
   // P14 motion
   const resetsP = springAt(frame, fps, resetsCue);
@@ -144,6 +145,7 @@ export const DistributedSystemsFixesChapter: React.FC<ChapterComponentProps> = (
   const tanglesP = springAt(frame, fps, tanglesCue);
   const splitP = springAt(frame, fps, splitCue);
   const commitP = springAt(frame, fps, commitsCue);
+  const p14PhaseBY = interpolate(commitP, [0, 1], [86, 0]);
   const handoffCues = [commitsCue, updatesCue, freshCue];
   const layerCues = [brainCue, disposableCue, appendCue];
   const layerPacket = frame >= appendCue ? ((frame - appendCue) % 54) / 54 : 0;
@@ -159,17 +161,25 @@ export const DistributedSystemsFixesChapter: React.FC<ChapterComponentProps> = (
   const scoutP = springAt(frame, fps, compactCue);
   const scoutBarP = progressBetween(frame, selectionCue, selectionCue + 64);
   const spottingP = springAt(frame, fps, spottingCue);
+  // P15 unified vertical reframing: centered Pill + Builder/Verifier start vertically balanced (y=156), glide up to y=48 on "deterministic"
+  const p15GroupY = interpolate(probesP, [0, 1], [156, 48]);
 
   // P16 motion
   const borrowP = springAt(frame, fps, borrowCue);
   const wrapP = springAt(frame, fps, wrapCue);
   const escP = springAt(frame, fps, escalationCue);
   const tripP = progressBetween(frame, tripCue, tripCue + 48);
+  const tripEnterP = springAt(frame, fps, tripCue);
   const invP = springAt(frame, fps, invalidateCue);
   const keysP = springAt(frame, fps, keysCue);
   const sideEffectCues = [emailsCue, billingCue, servicesCue];
   const replayedP = springAt(frame, fps, replayedCue);
   const tripped = frame >= tripCue;
+  // P16 Fix 4 vertical reframing: starts pill + 3-state breaker centered (y=260), smoothly climbs as wrap/ladder/rail enter
+  const p16LeftY =
+    interpolate(wrapP, [0, 1], [260, 224]) -
+    interpolate(escP, [0, 1], [0, 128]) -
+    interpolate(tripEnterP, [0, 1], [0, 96]);
 
   return (
     <Stage chapterIndex="06" chapterTitle={chapter.title} tone="cyan">
@@ -285,7 +295,7 @@ export const DistributedSystemsFixesChapter: React.FC<ChapterComponentProps> = (
             </div>
           ) : null}
 
-          {/* Phase B (externalizing -> end): Fix 1 Architecture (starts centered, glides left on "failing") */}
+          {/* Phase B (externalizing -> end): Fix 1 Architecture (centered X & Y, glides up on "initializer" and left on "failing") */}
           {extP > 0.01 ? (
             <div
               style={{
@@ -294,12 +304,14 @@ export const DistributedSystemsFixesChapter: React.FC<ChapterComponentProps> = (
                 top: 66,
                 width: 780,
                 opacity: extP,
-                transform: `translateX(${interpolate(failP, [0, 1], [450, 0])}px)`,
+                transform: `translate(${interpolate(failP, [0, 1], [450, 0])}px, ${p13LeftY}px)`,
               }}
             >
-              <Pill tone="cyan" size="lg">
-                FIX 1 · MACHINE-READABLE DONE CONDITIONS
-              </Pill>
+              <div style={{ display: "flex", justifyContent: "center" }}>
+                <Pill tone="cyan" size="lg">
+                  FIX 1 · MACHINE-READABLE DONE CONDITIONS
+                </Pill>
+              </div>
 
               {/* Flush Chat -> Disk Anchor Diagram (exact geometry: chat bottom=72, arrow 76->148, disk top=152) */}
               <div style={{ position: "relative", width: 780, height: 292, marginTop: 28 }}>
@@ -503,7 +515,7 @@ export const DistributedSystemsFixesChapter: React.FC<ChapterComponentProps> = (
               style={{
                 position: "absolute",
                 left: 330,
-                top: 140,
+                top: 185,
                 width: 1100,
                 textAlign: "center",
                 opacity: 1 - splitP,
@@ -593,9 +605,16 @@ export const DistributedSystemsFixesChapter: React.FC<ChapterComponentProps> = (
             </div>
           ) : null}
 
-          {/* Phase B (split -> end): Three Decoupled Layers (IMMEDIATELY LABELED — zero blank rectangles!) */}
+          {/* Phase B (split -> end): Three Decoupled Layers (starts vertically centered, glides up smoothly on "commits") */}
           {splitP > 0.01 ? (
-            <div style={{ position: "absolute", inset: 0, opacity: splitP }}>
+            <div
+              style={{
+                position: "absolute",
+                inset: 0,
+                opacity: splitP,
+                transform: `translateY(${p14PhaseBY}px)`,
+              }}
+            >
               <div style={{ position: "absolute", left: 0, right: 0, top: 28, textAlign: "center" }}>
                 <Pill tone="cyan" size="lg">
                   FIX 2 · DECOUPLE BRAIN, HANDS &amp; SESSION (MANAGED AGENTS PATTERN)
@@ -745,23 +764,31 @@ export const DistributedSystemsFixesChapter: React.FC<ChapterComponentProps> = (
       {/* ---- P15: Fix 3 — Separate-Context Independent Verifiers ---- */}
       <SceneBeat window={w15}>
         <div style={{ position: "relative", width: 1760, height: 880 }}>
-          <div style={{ position: "absolute", left: 36, top: 32 }}>
-            <Pill tone="emerald" size="lg">
-              FIX 3 · SEPARATE GENERATION FROM VERIFICATION
-            </Pill>
-          </div>
-
-          {/* Unified Builder + Firewall + Verifier group (width 1044): starts centered (left=358 via translateX 322), glides cleanly to left=36 on "compact" -> ZERO OVERLAP! */}
+          {/* Unified vertical-reframing wrapper: centered FIX 3 pill tightly 36px above bridge/cards */}
           <div
             style={{
               position: "absolute",
-              left: 36,
-              top: 155,
-              width: 1044,
-              height: 600,
-              transform: `translateX(${interpolate(scoutP, [0, 1], [322, 0])}px)`,
+              inset: 0,
+              transform: `translateY(${p15GroupY}px)`,
             }}
           >
+            <div style={{ position: "absolute", left: 0, right: 0, top: 0, display: "flex", justifyContent: "center" }}>
+              <Pill tone="emerald" size="lg">
+                FIX 3 · SEPARATE GENERATION FROM VERIFICATION
+              </Pill>
+            </div>
+
+            {/* Unified Builder + Firewall + Verifier group (width 1044): starts centered (left=358 via translateX 322), glides cleanly to left=36 on "compact" */}
+            <div
+              style={{
+                position: "absolute",
+                left: 36,
+                top: 86,
+                width: 1044,
+                height: 600,
+                transform: `translateX(${interpolate(scoutP, [0, 1], [322, 0])}px)`,
+              }}
+            >
             {/* Flush orthogonal architectural bridge from Builder top-center (225,84) over Firewall into Verifier top-center (811,84) */}
             <svg width={1044} height={92} viewBox="0 0 1044 92" style={{ position: "absolute", left: 0, top: 0 }}>
               {handP > 0.01 ? (
@@ -884,13 +911,13 @@ export const DistributedSystemsFixesChapter: React.FC<ChapterComponentProps> = (
             </div>
           </div>
 
-          {/* Right: Scout 4B Verifier Benchmark Card (x = 1132..1724, width 592 — ZERO overlap!) */}
+          {/* Right: Scout 4B Verifier Benchmark Card (x = 1132..1724, aligned cleanly with Builder/Verifier!) */}
           {scoutP > 0.01 ? (
             <div
               style={{
                 position: "absolute",
                 left: 1132,
-                top: 239,
+                top: 170,
                 width: 592,
                 opacity: scoutP,
                 transform: `translateX(${interpolate(scoutP, [0, 1], [54, 0])}px)`,
@@ -955,25 +982,28 @@ export const DistributedSystemsFixesChapter: React.FC<ChapterComponentProps> = (
               </Card>
             </div>
           ) : null}
+          </div>
         </div>
       </SceneBeat>
 
       {/* ---- P16: Fixes 4 & 5 — Circuit Breakers, Retry Budgets & Idempotency ---- */}
       <SceneBeat window={w16}>
         <div style={{ position: "relative", width: 1760, height: 880 }}>
-          {/* Left: Fix 4 (width 816). Starts centered (left=472 via translateX 432), glides cleanly to left=40 on "keys" (never negative!) */}
+          {/* Left: Fix 4 (width 816). Starts centered X & Y, smoothly climbs as lower rungs/rail enter and glides left on "keys" */}
           <div
             style={{
               position: "absolute",
               left: 40,
               top: 52,
               width: 816,
-              transform: `translateX(${interpolate(keysP, [0, 1], [432, 0])}px)`,
+              transform: `translate(${interpolate(keysP, [0, 1], [432, 0])}px, ${p16LeftY}px)`,
             }}
           >
-            <Pill tone="cyan" size="lg">
-              FIX 4 · CIRCUIT BREAKER &amp; ESCALATION
-            </Pill>
+            <div style={{ display: "flex", justifyContent: "center" }}>
+              <Pill tone="cyan" size="lg">
+                FIX 4 · CIRCUIT BREAKER &amp; ESCALATION
+              </Pill>
+            </div>
 
             {/* 3-State Circuit Breaker */}
             {borrowP > 0.01 ? (
@@ -1126,9 +1156,11 @@ export const DistributedSystemsFixesChapter: React.FC<ChapterComponentProps> = (
                 transform: `translateX(${interpolate(keysP, [0, 1], [54, 0])}px)`,
               }}
             >
-              <Pill tone="emerald" size="lg">
-                FIX 5 · IDEMPOTENT SIDE EFFECTS
-              </Pill>
+              <div style={{ display: "flex", justifyContent: "center" }}>
+                <Pill tone="emerald" size="lg">
+                  FIX 5 · IDEMPOTENT SIDE EFFECTS
+                </Pill>
+              </div>
 
               <CodePanel
                 title="write_ahead_intent.log"

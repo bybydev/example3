@@ -76,6 +76,10 @@ export const NaiveFixesChapter: React.FC<ChapterComponentProps> = ({ chapter, cl
   const sprawlP = springAt(frame, fps, sprawlingCue);
   const singleP = springAt(frame, fps, singleCue);
   const needlePulse = pulse(frame, singleCue, 42);
+  // P11 left column starts vertically centered (y=190 -> outer y=354, clear of top: 26 badge!), glides smoothly up on "inspect"
+  const p11LeftY = interpolate(inspectP, [0, 1], [190, 0]);
+  // P11 right column starts vertically centered on "traverse", glides up smoothly when 100-step grid mounts on "sprawling"
+  const p11RightY = interpolate(sprawlP, [0, 1], [132, 0]);
 
   // P12 motion
   const snapshotSaved = frame >= snapshotsCue;
@@ -87,8 +91,13 @@ export const NaiveFixesChapter: React.FC<ChapterComponentProps> = ({ chapter, cl
   const brokenTierP = springAt(frame, fps, brokenCue);
   const policyP = springAt(frame, fps, policyCue);
   const replayP = progressBetween(frame, invalidatingCue, invalidatingCue + 78);
+  const replayEnterP = springAt(frame, fps, invalidatingCue);
   const replayDotT = frame >= invalidatingCue + 12 ? ((frame - (invalidatingCue + 12)) % 68) / 68 : 0;
   const replayDot = sampleReplaySpur(replayDotT);
+  // P12 left & right columns start vertically centered and reframe upward smoothly as lower sections enter
+  const p12LeftY =
+    interpolate(corruptsP, [0, 1], [216, 176]) - interpolate(brokenTierP, [0, 1], [0, 176]);
+  const p12RightY = interpolate(replayEnterP, [0, 1], [148, 0]);
 
   return (
     <Stage chapterIndex="05" chapterTitle={chapter.title} tone="amber">
@@ -110,19 +119,21 @@ export const NaiveFixesChapter: React.FC<ChapterComponentProps> = ({ chapter, cl
       {/* ---- P11: Self-Grading Blind Spot ---- */}
       <SceneBeat window={w11}>
         <div style={{ position: "relative", width: 1760, height: 880 }}>
-          {/* Left column (starts centered via translateX 440, glides smoothly to left=40 on "traverse") */}
+          {/* Left column (starts centered X & Y, glides up on "inspect" and left on "traverse") */}
           <div
             style={{
               position: "absolute",
               left: 40,
               top: 64,
               width: 800,
-              transform: `translateX(${interpolate(traverseP, [0, 1], [440, 0])}px)`,
+              transform: `translate(${interpolate(traverseP, [0, 1], [440, 0])}px, ${p11LeftY}px)`,
             }}
           >
-            <Pill tone="amber" size="lg">
-              INTUITIVE PATCH 1 · SELF-CRITIQUE &amp; LLM JUDGES
-            </Pill>
+            <div style={{ display: "flex", justifyContent: "center" }}>
+              <Pill tone="amber" size="lg">
+                INTUITIVE PATCH 1 · SELF-CRITIQUE &amp; LLM JUDGES
+              </Pill>
+            </div>
 
             {/* Agent + Reflection Loop + Frontier Judge card (arch sits cleanly BELOW label!) */}
             <div style={{ marginTop: 24 }}>
@@ -282,7 +293,7 @@ export const NaiveFixesChapter: React.FC<ChapterComponentProps> = ({ chapter, cl
                 top: 64,
                 width: 824,
                 opacity: traverseP,
-                transform: `translateX(${interpolate(traverseP, [0, 1], [48, 0])}px)`,
+                transform: `translate(${interpolate(traverseP, [0, 1], [48, 0])}px, ${p11RightY}px)`,
               }}
             >
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline" }}>
@@ -443,19 +454,21 @@ export const NaiveFixesChapter: React.FC<ChapterComponentProps> = ({ chapter, cl
       {/* ---- P12: Why Naive Checkpoints Replay Poisoned Plans ---- */}
       <SceneBeat window={w12}>
         <div style={{ position: "relative", width: 1760, height: 880 }}>
-          {/* Left column (starts centered via translateX 440, glides to left=40 on "local") */}
+          {/* Left column (starts centered X & Y, glides smoothly left on "local" and up on "broken") */}
           <div
             style={{
               position: "absolute",
               left: 40,
               top: 56,
               width: 800,
-              transform: `translateX(${interpolate(localP, [0, 1], [440, 0])}px)`,
+              transform: `translate(${interpolate(localP, [0, 1], [440, 0])}px, ${p12LeftY}px)`,
             }}
           >
-            <Pill tone="amber" size="lg">
-              INTUITIVE PATCH 2 · AUTOMATIC DISK CHECKPOINTS
-            </Pill>
+            <div style={{ display: "flex", justifyContent: "center" }}>
+              <Pill tone="amber" size="lg">
+                INTUITIVE PATCH 2 · AUTOMATIC DISK CHECKPOINTS
+              </Pill>
+            </div>
 
             {/* Rewind diagram */}
             <div style={{ display: "flex", alignItems: "center", marginTop: 26 }}>
@@ -615,7 +628,7 @@ export const NaiveFixesChapter: React.FC<ChapterComponentProps> = ({ chapter, cl
                 top: 120,
                 width: 824,
                 opacity: localP,
-                transform: `translateX(${interpolate(localP, [0, 1], [50, 0])}px)`,
+                transform: `translate(${interpolate(localP, [0, 1], [50, 0])}px, ${p12RightY}px)`,
               }}
             >
               <div style={{ fontFamily: TOKENS.fonts.display, fontSize: 30, fontWeight: 800, color: TOKENS.colors.textPrimary, marginBottom: 18 }}>

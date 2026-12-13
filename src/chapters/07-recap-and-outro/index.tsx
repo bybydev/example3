@@ -98,19 +98,35 @@ export const RecapOutroChapter: React.FC<ChapterComponentProps> = ({ chapter, cl
   const causeCues = [stickCue, compoundCue, biasCue];
   const layerCues = [anchorCue, decoupleCue, verifiersCue, breakersCue, keysCue];
 
-  // Phase A animated rail progression
+  // Phase A animated rail progression + smooth vertical reframing (starts centered clear of top: 26 badge, glides up on "stick")
   const mainRailDraw = progressBetween(frame, b17.start, b17.start + 54);
   const hallP = springAt(frame, fps, hallucinationCue);
   const derailDraw = progressBetween(frame, derailCue, derailCue + 46);
+  const stickP = springAt(frame, fps, stickCue);
+  const phaseAY = interpolate(stickP, [0, 1], [126, 0]);
 
   const fiveP = springAt(frame, fps, fiveCue);
+  const decoupleP = springAt(frame, fps, decoupleCue);
+  const verifiersP = springAt(frame, fps, verifiersCue);
+  const breakersP = springAt(frame, fps, breakersCue);
+  const keysP = springAt(frame, fps, keysCue);
+  const distributedP = springAt(frame, fps, distributedCue);
+
   // Step-synchronized vertical emerald rail that reaches each node right as that layer enters
   const railHeight =
     progressBetween(frame, anchorCue, decoupleCue) * 114 +
     progressBetween(frame, decoupleCue, verifiersCue) * 114 +
     progressBetween(frame, verifiersCue, breakersCue) * 114 +
     progressBetween(frame, breakersCue, keysCue) * 114;
-  const distributedP = springAt(frame, fps, distributedCue);
+
+  // Phase B smooth progressive vertical reframing (Title + Row 1 start centered at y=258, climb gently as Rows 2-5 & banner enter)
+  const phaseBY =
+    258 -
+    decoupleP * 44 -
+    verifiersP * 44 -
+    breakersP * 44 -
+    keysP * 38 -
+    distributedP * 32;
 
   return (
     <Stage chapterIndex="07" chapterTitle={chapter.title} tone="emerald">
@@ -128,7 +144,7 @@ export const RecapOutroChapter: React.FC<ChapterComponentProps> = ({ chapter, cl
 
       <SceneBeat window={w17}>
         <div style={{ position: "relative", width: 1760, height: 880 }}>
-          {/* Phase A (0 -> "five"): Root-Cause Synthesis Recap (eliminates 14.8s empty blueprint screen!) */}
+          {/* Phase A (0 -> "five"): Root-Cause Synthesis Recap (starts centered, glides up smoothly on "stick") */}
           {fiveP < 0.98 ? (
             <div
               style={{
@@ -137,7 +153,7 @@ export const RecapOutroChapter: React.FC<ChapterComponentProps> = ({ chapter, cl
                 right: 60,
                 top: 90,
                 opacity: 1 - fiveP,
-                transform: `translateY(${interpolate(fiveP, [0, 1], [0, -34])}px)`,
+                transform: `translateY(${phaseAY + interpolate(fiveP, [0, 1], [0, -34])}px)`,
               }}
             >
               <div style={{ textAlign: "center" }}>
@@ -239,21 +255,27 @@ export const RecapOutroChapter: React.FC<ChapterComponentProps> = ({ chapter, cl
             </div>
           ) : null}
 
-          {/* Phase B ("five" -> end): The 5-Layer Agent Reliability Blueprint */}
+          {/* Phase B ("five" -> end): The 5-Layer Agent Reliability Blueprint (centered title + 36px tight gap + smooth progressive reframing!) */}
           {fiveP > 0.01 ? (
-            <div style={{ position: "absolute", inset: 0, opacity: fiveP }}>
-              <div style={{ position: "absolute", left: 56, top: 16, right: 56 }}>
+            <div
+              style={{
+                position: "absolute",
+                inset: 0,
+                opacity: fiveP,
+                transform: `translateY(${phaseBY}px)`,
+              }}
+            >
+              <div style={{ position: "absolute", left: 0, right: 0, top: 0 }}>
                 <SectionTitle
                   title="The 5-Layer Agent Reliability Blueprint"
                   tone="emerald"
-                  align="left"
+                  align="center"
                   style={{ marginBottom: 0 }}
                 />
               </div>
 
-              {/* Glowing vertical emerald rail with milestone nodes aligned to each row center */}
-              <svg width={150} height={580} viewBox="0 0 150 580" style={{ position: "absolute", left: 40, top: 142 }}>
-                <line x1={52} y1={48} x2={52} y2={504} stroke="rgba(255,255,255,0.1)" strokeWidth={6} strokeLinecap="round" />
+              {/* Glowing vertical emerald rail with milestone nodes aligned to each row center (grows cleanly with rows!) */}
+              <svg width={150} height={580} viewBox="0 0 150 580" style={{ position: "absolute", left: 48, top: 96 }}>
                 <line
                   x1={52}
                   y1={48}
@@ -265,16 +287,19 @@ export const RecapOutroChapter: React.FC<ChapterComponentProps> = ({ chapter, cl
                 />
                 {ROWS.map((row, i) => {
                   const p = springAt(frame, fps, layerCues[i]);
+                  if (p <= 0.01) {
+                    return null;
+                  }
                   const cy = 48 + i * 114;
                   const t = TONE_STYLES[row.tone];
                   return (
-                    <g key={row.title}>
+                    <g key={row.title} opacity={p}>
                       <circle
                         cx={52}
                         cy={cy}
                         r={12}
-                        fill={p > 0.2 ? t.main : TOKENS.colors.surface}
-                        stroke={p > 0.2 ? TOKENS.colors.textPrimary : TOKENS.colors.borderStrong}
+                        fill={t.main}
+                        stroke={TOKENS.colors.textPrimary}
                         strokeWidth={3}
                       />
                     </g>
@@ -282,8 +307,8 @@ export const RecapOutroChapter: React.FC<ChapterComponentProps> = ({ chapter, cl
                 })}
               </svg>
 
-              {/* 5 Fixed-Coordinate Blueprint Rows (no empty dead boxes before cue!) */}
-              <div style={{ position: "absolute", left: 152, top: 142, right: 56, height: 560 }}>
+              {/* 5 Fixed-Coordinate Blueprint Rows (tight 36px below centered SectionTitle) */}
+              <div style={{ position: "absolute", left: 156, top: 96, right: 64, height: 560 }}>
                 {ROWS.map((row, i) => {
                   const p = springAt(frame, fps, layerCues[i]);
                   const tone = TONE_STYLES[row.tone];
@@ -341,14 +366,14 @@ export const RecapOutroChapter: React.FC<ChapterComponentProps> = ({ chapter, cl
                 })}
               </div>
 
-              {/* Smoothly animated closing takeaway banner (enters on "distributed" with 2.9s settle!) */}
+              {/* Smoothly animated closing takeaway banner (tight 36px below Row 5, sits at y = 56 + 686 = 742!) */}
               {distributedP > 0.01 ? (
                 <div
                   style={{
                     position: "absolute",
-                    left: 152,
-                    right: 56,
-                    top: 742,
+                    left: 156,
+                    right: 64,
+                    top: 686,
                     opacity: distributedP,
                     transform: `translateY(${interpolate(distributedP, [0, 1], [16, 0])}px)`,
                     display: "flex",

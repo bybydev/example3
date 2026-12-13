@@ -209,6 +209,8 @@ export const HorizonIllusionChapter: React.FC<ChapterComponentProps> = ({ chapte
   const messyP = springAt(frame, fps, messinessCue);
   const messyDropP = progressBetween(frame, dropsMessyCue, dropsMessyCue + 42);
   const stripP = springAt(frame, fps, celebrateCue);
+  // P2 vertical reframing: starts centered while only bars are visible, glides smoothly up 32px on "celebrate"
+  const p2ShiftY = interpolate(stripP, [0, 1], [32, 0]);
 
   // Self-centering 1 -> 2 -> 3 bar group (slots at 550, 880, 1210; center = 880)
   const barsShiftX =
@@ -255,13 +257,20 @@ export const HorizonIllusionChapter: React.FC<ChapterComponentProps> = ({ chapte
 
       {/* ---------- Paragraph 2: METR Time Horizon Cliff ---------- */}
       <SceneBeat window={w2}>
-        <div style={{ position: "relative", width: 1760, height: 880 }}>
+        <div
+          style={{
+            position: "relative",
+            width: 1760,
+            height: 880,
+            transform: `translateY(${p2ShiftY}px)`,
+          }}
+        >
           <div
             style={{
               position: "absolute",
               left: 0,
               right: 0,
-              top: 26,
+              top: 86,
               textAlign: "center",
               fontFamily: TOKENS.fonts.mono,
               fontSize: 22,
