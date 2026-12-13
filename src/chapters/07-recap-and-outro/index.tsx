@@ -12,6 +12,7 @@ import {
   springAt,
 } from "../../ui/motion";
 import { Card, Pill, SceneBeat, SectionTitle } from "../../ui/primitives";
+import { SvgPathDraw } from "../../ui/diagrams";
 import { OutroScene } from "../../ui/OutroScene";
 import { Stage } from "../../ui/Stage";
 import type { ChapterComponentProps } from "../index";
@@ -78,6 +79,8 @@ export const RecapOutroChapter: React.FC<ChapterComponentProps> = ({ chapter, cl
   const b18 = clipRange(clip18, chapter.startFrame, 0, chapter.durationInFrames);
 
   // Phase A cues (0 -> 13.7s root-cause recap)
+  const hallucinationCue = cueFrame(clip17, "hallucination", 127, chapter.startFrame);
+  const derailCue = cueFrame(clip17, "derail", 175, chapter.startFrame);
   const stickCue = cueFrame(clip17, "stick", 217, chapter.startFrame);
   const compoundCue = cueFrame(clip17, "compound", 232, chapter.startFrame);
   const biasCue = cueFrame(clip17, "bias", 313, chapter.startFrame);
@@ -89,18 +92,30 @@ export const RecapOutroChapter: React.FC<ChapterComponentProps> = ({ chapter, cl
   const verifiersCue = cueFrame(clip17, "verifiers", 711, chapter.startFrame);
   const breakersCue = cueFrame(clip17, "breakers", 796, chapter.startFrame);
   const keysCue = cueFrame(clip17, "keys", 915, chapter.startFrame);
-  const treatCue = cueFrame(clip17, "treat", 924, chapter.startFrame);
+  const distributedCue = cueFrame(clip17, "distributed", 968, chapter.startFrame);
 
   const w17 = sceneWindow(frame, b17.start, b17.end);
   const causeCues = [stickCue, compoundCue, biasCue];
   const layerCues = [anchorCue, decoupleCue, verifiersCue, breakersCue, keysCue];
 
+  // Phase A animated rail progression
+  const mainRailDraw = progressBetween(frame, b17.start, b17.start + 54);
+  const hallP = springAt(frame, fps, hallucinationCue);
+  const derailDraw = progressBetween(frame, derailCue, derailCue + 46);
+
   const fiveP = springAt(frame, fps, fiveCue);
-  const railP = progressBetween(frame, anchorCue, keysCue + 24);
-  const treatP = springAt(frame, fps, treatCue);
+  // Step-synchronized vertical emerald rail that reaches each node right as that layer enters
+  const railHeight =
+    progressBetween(frame, anchorCue, decoupleCue) * 114 +
+    progressBetween(frame, decoupleCue, verifiersCue) * 114 +
+    progressBetween(frame, verifiersCue, breakersCue) * 114 +
+    progressBetween(frame, breakersCue, keysCue) * 114;
+  const distributedP = springAt(frame, fps, distributedCue);
 
   return (
     <Stage chapterIndex="07" chapterTitle={chapter.title} tone="emerald">
+      <Sfx name="click-subtle" from={hallucinationCue} volume={0.24} />
+      <Sfx name="glitch-short" from={derailCue} durationInFrames={36} volume={0.26} />
       <Sfx name="click-subtle" from={stickCue} volume={0.26} />
       <Sfx name="click-subtle" from={biasCue} volume={0.26} />
       <Sfx name="slide" from={fiveCue} volume={0.28} />
@@ -109,6 +124,7 @@ export const RecapOutroChapter: React.FC<ChapterComponentProps> = ({ chapter, cl
       <Sfx name="pop-in" from={verifiersCue} volume={0.28} />
       <Sfx name="pop-in" from={breakersCue} volume={0.28} />
       <Sfx name="success-ding" from={keysCue} durationInFrames={45} volume={0.32} />
+      <Sfx name="chime-positive" from={distributedCue} durationInFrames={40} volume={0.26} />
 
       <SceneBeat window={w17}>
         <div style={{ position: "relative", width: 1760, height: 880 }}>
@@ -140,17 +156,56 @@ export const RecapOutroChapter: React.FC<ChapterComponentProps> = ({ chapter, cl
                 </h2>
               </div>
 
-              {/* Signature Trajectory Rail recap graphic */}
-              <svg width={1640} height={170} viewBox="0 0 1640 170" style={{ display: "block", margin: "28px auto 0" }}>
-                <line x1={60} y1={52} x2={1580} y2={52} stroke={EMERALD} strokeWidth={6} strokeLinecap="round" opacity={0.55} />
-                <path d="M 340 52 C 600 58, 780 132, 1140 144 L 1560 148" fill="none" stroke={ROSE} strokeWidth={6} strokeLinecap="round" />
-                <circle cx={340} cy={52} r={12} fill={AMBER} stroke={TOKENS.colors.textPrimary} strokeWidth={3} />
-                <text x={340} y={28} textAnchor="middle" fill={AMBER} fontFamily={TOKENS.fonts.mono} fontSize={18} fontWeight={800}>
-                  EARLY FAULT
-                </text>
-                <text x={1350} y={128} textAnchor="middle" fill={ROSE} fontFamily={TOKENS.fonts.mono} fontSize={19} fontWeight={800}>
-                  SILENT DERAILMENT
-                </text>
+              {/* Signature Trajectory Rail recap graphic (draws dynamically: main rail -> myth crossed out -> early spur!) */}
+              <svg width={1640} height={176} viewBox="0 0 1640 176" style={{ display: "block", margin: "28px auto 0" }}>
+                <SvgPathDraw d="M 60 56 L 1580 56" progress={mainRailDraw} tone="emerald" strokeWidth={6} opacity={0.55} />
+
+                {/* Crossed-out "late hallucination" myth at far end on "hallucination" */}
+                {hallP > 0.01 ? (
+                  <g opacity={hallP * (1 - derailDraw * 0.45)}>
+                    <circle cx={1460} cy={56} r={12} fill="none" stroke={TOKENS.colors.textMuted} strokeWidth={3} strokeDasharray="4 4" />
+                    <text x={1460} y={28} textAnchor="middle" fill={TOKENS.colors.textMuted} fontFamily={TOKENS.fonts.mono} fontSize={17} fontWeight={700}>
+                      ✕ NOT ONE LATE CRASH
+                    </text>
+                  </g>
+                ) : null}
+
+                {/* Glowing rose early derailment spur on "derail" */}
+                {derailDraw > 0.01 ? (
+                  <>
+                    <SvgPathDraw
+                      d="M 340 56 C 600 62, 780 136, 1140 148 L 1560 152"
+                      progress={derailDraw}
+                      tone="rose"
+                      strokeWidth={14}
+                      opacity={0.18}
+                    />
+                    <SvgPathDraw
+                      d="M 340 56 C 600 62, 780 136, 1140 148 L 1560 152"
+                      progress={derailDraw}
+                      tone="rose"
+                      strokeWidth={6}
+                    />
+                    <circle cx={340} cy={56} r={12} fill={AMBER} stroke={TOKENS.colors.textPrimary} strokeWidth={3} />
+                    <text x={340} y={28} textAnchor="middle" fill={AMBER} fontFamily={TOKENS.fonts.mono} fontSize={18} fontWeight={800}>
+                      EARLY FAULT
+                    </text>
+                    {derailDraw > 0.55 ? (
+                      <text
+                        x={1350}
+                        y={130}
+                        textAnchor="middle"
+                        fill={ROSE}
+                        fontFamily={TOKENS.fonts.mono}
+                        fontSize={19}
+                        fontWeight={800}
+                        opacity={Math.min(1, (derailDraw - 0.55) * 2.5)}
+                      >
+                        SILENT DERAILMENT
+                      </text>
+                    ) : null}
+                  </>
+                ) : null}
               </svg>
 
               {/* 3 Root-Cause Cards (entering on "stick", "compound", "bias") */}
@@ -203,7 +258,7 @@ export const RecapOutroChapter: React.FC<ChapterComponentProps> = ({ chapter, cl
                   x1={52}
                   y1={48}
                   x2={52}
-                  y2={48 + 456 * railP}
+                  y2={48 + railHeight}
                   stroke={EMERALD}
                   strokeWidth={6}
                   strokeLinecap="round"
@@ -286,16 +341,16 @@ export const RecapOutroChapter: React.FC<ChapterComponentProps> = ({ chapter, cl
                 })}
               </div>
 
-              {/* Smoothly animated closing takeaway banner (top: 744 -> 136px margin inside 880!) */}
-              {treatP > 0.01 ? (
+              {/* Smoothly animated closing takeaway banner (enters on "distributed" with 2.9s settle!) */}
+              {distributedP > 0.01 ? (
                 <div
                   style={{
                     position: "absolute",
                     left: 152,
                     right: 56,
                     top: 742,
-                    opacity: treatP,
-                    transform: `translateY(${interpolate(treatP, [0, 1], [16, 0])}px)`,
+                    opacity: distributedP,
+                    transform: `translateY(${interpolate(distributedP, [0, 1], [16, 0])}px)`,
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "space-between",

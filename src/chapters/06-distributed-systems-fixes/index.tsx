@@ -71,28 +71,43 @@ export const DistributedSystemsFixesChapter: React.FC<ChapterComponentProps> = (
   const b16 = clipRange(clip16, chapter.startFrame, 0, chapter.durationInFrames);
 
   // P13 cues
+  const stopCue = cueFrame(clip13, "stop", 132, chapter.startFrame);
   const distributedCue = cueFrame(clip13, "distributed", 205, chapter.startFrame);
   const externalizingCue = cueFrame(clip13, "externalizing", 293, chapter.startFrame);
   const initializerCue = cueFrame(clip13, "initializer", 485, chapter.startFrame);
+  const jsonCue = cueFrame(clip13, "json", 547, chapter.startFrame);
+  const startupCue = cueFrame(clip13, "startup", 611, chapter.startFrame);
+  const progressCue = cueFrame(clip13, "progress", 644, chapter.startFrame);
   const failingCue = cueFrame(clip13, "failing", 728, chapter.startFrame);
+  const markdownCue = cueFrame(clip13, "markdown", 821, chapter.startFrame);
   const changeCue = cueFrame(clip13, "change", 958, chapter.startFrame);
 
   // P14 cues
+  const resetsCue = cueFrame(clip14, "resets", 141, chapter.startFrame);
   const coupleCue = cueFrame(clip14, "couple", 266, chapter.startFrame);
+  const memoryCue = cueFrame(clip14, "memory", 293, chapter.startFrame, 0);
+  const controlCue = cueFrame(clip14, "control", 307, chapter.startFrame);
+  const sandboxCue = cueFrame(clip14, "sandbox", 333, chapter.startFrame, 0);
   const tanglesCue = cueFrame(clip14, "tangles", 455, chapter.startFrame);
   const splitCue = cueFrame(clip14, "split", 583, chapter.startFrame);
   const brainCue = cueFrame(clip14, "brain", 688, chapter.startFrame);
   const disposableCue = cueFrame(clip14, "disposable", 721, chapter.startFrame);
   const appendCue = cueFrame(clip14, "append", 803, chapter.startFrame);
   const commitsCue = cueFrame(clip14, "commits", 971, chapter.startFrame);
+  const updatesCue = cueFrame(clip14, "updates", 1009, chapter.startFrame);
+  const freshCue = cueFrame(clip14, "fresh", 1072, chapter.startFrame);
 
   // P15 cues
   const separatesCue = cueFrame(clip15, "separates", 39, chapter.startFrame);
   const neverCue = cueFrame(clip15, "never", 116, chapter.startFrame);
   const handCue = cueFrame(clip15, "hand", 254, chapter.startFrame);
+  const deterministicCue = cueFrame(clip15, "deterministic", 394, chapter.startFrame);
   const probesCue = cueFrame(clip15, "probes", 441, chapter.startFrame);
+  const browserCue = cueFrame(clip15, "browser", 471, chapter.startFrame);
+  const specializedCue = cueFrame(clip15, "specialized", 515, chapter.startFrame);
   const compactCue = cueFrame(clip15, "compact", 676, chapter.startFrame);
   const selectionCue = cueFrame(clip15, "selection", 773, chapter.startFrame);
+  const spottingCue = cueFrame(clip15, "spotting", 901, chapter.startFrame);
 
   // P16 cues
   const borrowCue = cueFrame(clip16, "borrow", 53, chapter.startFrame);
@@ -101,6 +116,10 @@ export const DistributedSystemsFixesChapter: React.FC<ChapterComponentProps> = (
   const tripCue = cueFrame(clip16, "trip", 538, chapter.startFrame);
   const invalidateCue = cueFrame(clip16, "invalidate", 629, chapter.startFrame);
   const keysCue = cueFrame(clip16, "keys", 810, chapter.startFrame);
+  const emailsCue = cueFrame(clip16, "emails", 837, chapter.startFrame);
+  const billingCue = cueFrame(clip16, "billing", 868, chapter.startFrame);
+  const servicesCue = cueFrame(clip16, "services", 909, chapter.startFrame);
+  const replayedCue = cueFrame(clip16, "replayed", 952, chapter.startFrame);
 
   const w13 = sceneWindow(frame, b13.start, b13.end);
   const w14 = sceneWindow(frame, b14.start, b14.end);
@@ -108,28 +127,38 @@ export const DistributedSystemsFixesChapter: React.FC<ChapterComponentProps> = (
   const w16 = sceneWindow(frame, b16.start, b16.end, { keepAtEnd: true });
 
   // P13 motion
+  const stopP = springAt(frame, fps, stopCue);
   const distP = springAt(frame, fps, distributedCue);
   const extP = springAt(frame, fps, externalizingCue);
   const initP = springAt(frame, fps, initializerCue);
+  const fileCues = [jsonCue, startupCue, progressCue];
   const failP = springAt(frame, fps, failingCue);
+  const markdownP = springAt(frame, fps, markdownCue);
   const changeP = springAt(frame, fps, changeCue);
   const verified = frame >= changeCue;
 
   // P14 motion
+  const resetsP = springAt(frame, fps, resetsCue);
   const coupleP = springAt(frame, fps, coupleCue);
+  const monoPartCues = [memoryCue, controlCue, sandboxCue];
   const tanglesP = springAt(frame, fps, tanglesCue);
   const splitP = springAt(frame, fps, splitCue);
   const commitP = springAt(frame, fps, commitsCue);
+  const handoffCues = [commitsCue, updatesCue, freshCue];
   const layerCues = [brainCue, disposableCue, appendCue];
+  const layerPacket = frame >= appendCue ? ((frame - appendCue) % 54) / 54 : 0;
 
   // P15 motion
   const firewallP = springAt(frame, fps, separatesCue);
   const neverP = springAt(frame, fps, neverCue);
   const handP = springAt(frame, fps, handCue);
   const handPacket = frame >= handCue ? ((frame - handCue) % 64) / 64 : 0;
-  const probesP = springAt(frame, fps, probesCue);
+  const probesP = springAt(frame, fps, deterministicCue);
+  const probeCues = [deterministicCue, probesCue, browserCue];
+  const specializedP = springAt(frame, fps, specializedCue);
   const scoutP = springAt(frame, fps, compactCue);
   const scoutBarP = progressBetween(frame, selectionCue, selectionCue + 64);
+  const spottingP = springAt(frame, fps, spottingCue);
 
   // P16 motion
   const borrowP = springAt(frame, fps, borrowCue);
@@ -138,33 +167,42 @@ export const DistributedSystemsFixesChapter: React.FC<ChapterComponentProps> = (
   const tripP = progressBetween(frame, tripCue, tripCue + 48);
   const invP = springAt(frame, fps, invalidateCue);
   const keysP = springAt(frame, fps, keysCue);
+  const sideEffectCues = [emailsCue, billingCue, servicesCue];
+  const replayedP = springAt(frame, fps, replayedCue);
   const tripped = frame >= tripCue;
 
   return (
     <Stage chapterIndex="06" chapterTitle={chapter.title} tone="cyan">
-      <Sfx name="click-subtle" from={distributedCue} volume={0.26} />
+      <Sfx name="click-subtle" from={stopCue} volume={0.24} />
+      <Sfx name="pop-in" from={distributedCue} volume={0.28} />
       <Sfx name="magnetic-snap" from={externalizingCue} volume={0.34} />
-      <Sfx name="pop-in" from={initializerCue} volume={0.32} />
+      <Sfx name="pop-in" from={jsonCue} volume={0.28} />
+      <Sfx name="pop-in" from={startupCue} volume={0.26} />
+      <Sfx name="pop-in" from={progressCue} volume={0.26} />
       <Sfx name="click-subtle" from={failingCue} volume={0.3} />
       <Sfx name="success-ding" from={changeCue} durationInFrames={40} volume={0.32} />
+      <Sfx name="click-subtle" from={resetsCue} volume={0.24} />
       <Sfx name="error-buzz" from={tanglesCue} volume={0.3} />
       <Sfx name="scale-up" from={splitCue} volume={0.32} />
       <Sfx name="data-blip" from={disposableCue} volume={0.3} />
       <Sfx name="chime-positive" from={commitsCue} durationInFrames={50} volume={0.3} />
       <Sfx name="magnetic-snap" from={separatesCue} volume={0.34} />
       <Sfx name="slide" from={handCue} volume={0.26} />
-      <Sfx name="tick-digital" from={probesCue} volume={0.3} />
+      <Sfx name="tick-digital" from={deterministicCue} volume={0.26} />
+      <Sfx name="tick-digital" from={probesCue} volume={0.26} />
+      <Sfx name="tick-digital" from={browserCue} volume={0.26} />
       <Sfx name="pop-in" from={compactCue} volume={0.3} />
       <Sfx name="chime-positive" from={selectionCue} durationInFrames={50} volume={0.3} />
       <Sfx name="pop-in" from={borrowCue} volume={0.3} />
       <Sfx name="tick-digital" from={escalationCue} volume={0.3} />
       <Sfx name="toggle-off" from={tripCue} volume={0.34} />
       <Sfx name="success-ding" from={keysCue} durationInFrames={40} volume={0.32} />
+      <Sfx name="pop-in" from={replayedCue} volume={0.26} />
 
       {/* ---- P13: Fix 1 — Externalized Machine-Readable Done Conditions ---- */}
       <SceneBeat window={w13}>
         <div style={{ position: "relative", width: 1760, height: 880 }}>
-          {/* Phase A (0 -> externalizing): Paradigm Shift Intro (eliminates 9.8s dead stretch & empty skeleton!) */}
+          {/* Phase A (0 -> externalizing): Centered Paradigm Shift Intro (glides cleanly left on "distributed"!) */}
           {extP < 0.98 ? (
             <div
               style={{
@@ -174,47 +212,76 @@ export const DistributedSystemsFixesChapter: React.FC<ChapterComponentProps> = (
                 width: 1280,
                 opacity: 1 - extP,
                 transform: `translateY(${interpolate(extP, [0, 1], [0, -60])}px)`,
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                gap: 44,
+                height: 280,
               }}
             >
-              <Card tone="rose" padding={32} style={{ width: 520, textAlign: "center", opacity: interpolate(distP, [0, 1], [1, 0.52]) }}>
-                <div style={{ display: "flex", justifyContent: "center", marginBottom: 14 }}>
-                  <MessageSquareOff size={44} color={ROSE} />
-                </div>
-                <div style={{ fontFamily: TOKENS.fonts.mono, fontSize: 18, fontWeight: 800, color: ROSE }}>
-                  STOP TREATING AGENTS LIKE
-                </div>
-                <div style={{ fontFamily: TOKENS.fonts.display, fontSize: 38, fontWeight: 800, color: TOKENS.colors.textPrimary, marginTop: 8 }}>
-                  Ephemeral Chat Threads
-                </div>
-              </Card>
-
-              <span style={{ fontSize: 44, fontWeight: 900, color: CYAN, opacity: distP }}>→</span>
-
-              <Card
-                tone="cyan"
-                glow
-                padding={32}
+              {/* Left Card starts centered (left = 380) and glides to left = 0 on "distributed" */}
+              <div
                 style={{
-                  width: 560,
-                  textAlign: "center",
-                  opacity: distP,
-                  transform: `scale(${interpolate(distP, [0, 1], [0.9, 1])})`,
+                  position: "absolute",
+                  left: interpolate(distP, [0, 1], [380, 0]),
+                  top: 0,
+                  width: 520,
                 }}
               >
-                <div style={{ display: "flex", justifyContent: "center", marginBottom: 14 }}>
-                  <Server size={44} color={CYAN} />
-                </div>
-                <div style={{ fontFamily: TOKENS.fonts.mono, fontSize: 18, fontWeight: 800, color: CYAN }}>
-                  START APPLYING
-                </div>
-                <div style={{ fontFamily: TOKENS.fonts.display, fontSize: 38, fontWeight: 800, color: TOKENS.colors.textPrimary, marginTop: 8 }}>
-                  Distributed Systems
-                </div>
-              </Card>
+                <Card
+                  tone="rose"
+                  glow={stopP > 0.2 && distP < 0.5}
+                  padding={32}
+                  style={{ width: 520, boxSizing: "border-box", textAlign: "center", opacity: interpolate(distP, [0, 1], [1, 0.58]) }}
+                >
+                  <div style={{ display: "flex", justifyContent: "center", marginBottom: 14 }}>
+                    <MessageSquareOff size={44} color={ROSE} />
+                  </div>
+                  <div style={{ fontFamily: TOKENS.fonts.mono, fontSize: 18, fontWeight: 800, color: ROSE }}>
+                    {stopP > 0.2 ? "✕ STOP TREATING AGENTS LIKE" : "HOW MOST TEAMS RUN AGENTS"}
+                  </div>
+                  <div style={{ fontFamily: TOKENS.fonts.display, fontSize: 38, fontWeight: 800, color: TOKENS.colors.textPrimary, marginTop: 8 }}>
+                    Ephemeral Chat Threads
+                  </div>
+                </Card>
+              </div>
+
+              {distP > 0.01 ? (
+                <>
+                  <span
+                    style={{
+                      position: "absolute",
+                      left: 586,
+                      top: 100,
+                      fontSize: 44,
+                      fontWeight: 900,
+                      color: CYAN,
+                      opacity: distP,
+                    }}
+                  >
+                    →
+                  </span>
+
+                  <div
+                    style={{
+                      position: "absolute",
+                      right: 0,
+                      top: 0,
+                      width: 560,
+                      opacity: distP,
+                      transform: `scale(${interpolate(distP, [0, 1], [0.9, 1])})`,
+                    }}
+                  >
+                    <Card tone="cyan" glow padding={32} style={{ width: 560, boxSizing: "border-box", textAlign: "center" }}>
+                      <div style={{ display: "flex", justifyContent: "center", marginBottom: 14 }}>
+                        <Server size={44} color={CYAN} />
+                      </div>
+                      <div style={{ fontFamily: TOKENS.fonts.mono, fontSize: 18, fontWeight: 800, color: CYAN }}>
+                        START APPLYING
+                      </div>
+                      <div style={{ fontFamily: TOKENS.fonts.display, fontSize: 38, fontWeight: 800, color: TOKENS.colors.textPrimary, marginTop: 8 }}>
+                        Distributed Systems
+                      </div>
+                    </Card>
+                  </div>
+                </>
+              ) : null}
             </div>
           ) : null}
 
@@ -295,10 +362,10 @@ export const DistributedSystemsFixesChapter: React.FC<ChapterComponentProps> = (
                 </div>
               </div>
 
-              {/* Initializer Pass 3 files (on "initializer") */}
+              {/* Initializer Pass 3 files synced individually to "json", "startup", "progress" */}
               {initP > 0.01 ? (
                 <div style={{ marginTop: 22 }}>
-                  <div style={{ fontFamily: TOKENS.fonts.mono, fontSize: 19, fontWeight: 800, color: TOKENS.colors.textSecondary, marginBottom: 14 }}>
+                  <div style={{ fontFamily: TOKENS.fonts.mono, fontSize: 19, fontWeight: 800, color: TOKENS.colors.textSecondary, marginBottom: 14, opacity: initP }}>
                     ANTHROPIC INITIALIZER PASS GENERATES
                   </div>
                   <div style={{ display: "flex", gap: 14, flexWrap: "wrap" }}>
@@ -307,7 +374,10 @@ export const DistributedSystemsFixesChapter: React.FC<ChapterComponentProps> = (
                       { name: "init.sh", Icon: Terminal },
                       { name: "claude-progress.txt", Icon: FileText },
                     ].map(({ name, Icon }, i) => {
-                      const p = springAt(frame, fps, stagger(initializerCue, i, 10));
+                      const p = springAt(frame, fps, fileCues[i]);
+                      if (p <= 0.01) {
+                        return null;
+                      }
                       return (
                         <span
                           key={name}
@@ -370,7 +440,21 @@ export const DistributedSystemsFixesChapter: React.FC<ChapterComponentProps> = (
                 fontSize={20}
               />
 
-              {/* Wrapped lock & verification badges (zero horizontal overflow!) */}
+              {/* Contrast note on "markdown" -> replaced cleanly by lock & verification badges on "change" */}
+              {markdownP > 0.01 && changeP < 0.05 ? (
+                <div
+                  style={{
+                    marginTop: 22,
+                    opacity: markdownP,
+                    transform: `translateY(${interpolate(markdownP, [0, 1], [12, 0])}px)`,
+                  }}
+                >
+                  <Pill tone="rose" size="md">
+                    ✕ Loose prose &amp; Markdown checklists — models rewrite them
+                  </Pill>
+                </div>
+              ) : null}
+
               {changeP > 0.01 ? (
                 <div
                   style={{
@@ -429,9 +513,23 @@ export const DistributedSystemsFixesChapter: React.FC<ChapterComponentProps> = (
               <Pill tone="rose" size="lg">
                 BEFORE · TIGHTLY COUPLED SINGLE CONTAINER
               </Pill>
+              {resetsP > 0.01 ? (
+                <div
+                  style={{
+                    marginTop: 14,
+                    opacity: resetsP,
+                    fontFamily: TOKENS.fonts.mono,
+                    fontSize: 19,
+                    fontWeight: 700,
+                    color: CYAN,
+                  }}
+                >
+                  GOAL: DECOUPLED RUNTIME + CLEAN CONTEXT RESETS OVER LOSSY COMPACTION
+                </div>
+              ) : null}
               <div
                 style={{
-                  marginTop: 28,
+                  marginTop: 22,
                   height: 360,
                   borderRadius: 24,
                   backgroundColor: TONE_STYLES.rose.bg,
@@ -450,29 +548,33 @@ export const DistributedSystemsFixesChapter: React.FC<ChapterComponentProps> = (
                   Monolithic Agent Container
                 </span>
                 <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
-                  {["AGENT MEMORY", "CONTROL LOOP", "SANDBOX FILESYSTEM"].map((part, i) => (
-                    <React.Fragment key={part}>
-                      {i > 0 ? (
-                        <span style={{ fontFamily: TOKENS.fonts.mono, fontSize: 28, fontWeight: 900, color: coupleP > 0.2 ? ROSE : AMBER }}>
-                          ⇄
+                  {["AGENT MEMORY", "CONTROL LOOP", "SANDBOX FILESYSTEM"].map((part, i) => {
+                    const partActive = frame >= monoPartCues[i];
+                    return (
+                      <React.Fragment key={part}>
+                        {i > 0 ? (
+                          <span style={{ fontFamily: TOKENS.fonts.mono, fontSize: 28, fontWeight: 900, color: coupleP > 0.2 ? ROSE : AMBER }}>
+                            ⇄
+                          </span>
+                        ) : null}
+                        <span
+                          style={{
+                            padding: "14px 22px",
+                            borderRadius: 14,
+                            backgroundColor: partActive ? TONE_STYLES.rose.bg : TOKENS.colors.surface,
+                            border: `2px solid ${partActive ? ROSE : TONE_STYLES.rose.border}`,
+                            boxShadow: partActive ? `0 0 18px ${TONE_STYLES.rose.glow}` : "none",
+                            fontFamily: TOKENS.fonts.mono,
+                            fontSize: 20,
+                            fontWeight: 800,
+                            color: TOKENS.colors.textPrimary,
+                          }}
+                        >
+                          {part}
                         </span>
-                      ) : null}
-                      <span
-                        style={{
-                          padding: "14px 22px",
-                          borderRadius: 14,
-                          backgroundColor: TOKENS.colors.surface,
-                          border: `2px solid ${coupleP > 0.2 ? ROSE : TONE_STYLES.rose.border}`,
-                          fontFamily: TOKENS.fonts.mono,
-                          fontSize: 20,
-                          fontWeight: 800,
-                          color: TOKENS.colors.textPrimary,
-                        }}
-                      >
-                        {part}
-                      </span>
-                    </React.Fragment>
-                  ))}
+                      </React.Fragment>
+                    );
+                  })}
                 </div>
                 {tanglesP > 0.01 ? (
                   <div
@@ -522,6 +624,14 @@ export const DistributedSystemsFixesChapter: React.FC<ChapterComponentProps> = (
                   <text x={798} y={367} textAnchor="start" fill={EMERALD} fontFamily={TOKENS.fonts.mono} fontSize={15} fontWeight={700}>
                     replay durable state
                   </text>
+                  {frame >= appendCue ? (
+                    <>
+                      <SvgPacket x1={460} y1={138} x2={460} y2={192} progress={layerPacket} tone="cyan" radius={6} />
+                      <SvgPacket x1={780} y1={194} x2={780} y2={140} progress={(layerPacket + 0.5) % 1} tone="emerald" radius={6} />
+                      <SvgPacket x1={460} y1={334} x2={460} y2={388} progress={(layerPacket + 0.25) % 1} tone="cyan" radius={6} />
+                      <SvgPacket x1={780} y1={390} x2={780} y2={336} progress={(layerPacket + 0.75) % 1} tone="emerald" radius={6} />
+                    </>
+                  ) : null}
                 </svg>
 
                 {LAYER_DEFS.map((layer, i) => {
@@ -601,13 +711,14 @@ export const DistributedSystemsFixesChapter: React.FC<ChapterComponentProps> = (
                   }}
                 >
                   {["GIT COMMIT ✓", "UPDATE PROGRESS LOG", "FRESH CONTEXT WINDOW · 0% DRIFT"].map((label, i) => {
-                    const p = springAt(frame, fps, stagger(commitsCue, i, 9));
+                    const p = springAt(frame, fps, handoffCues[i]);
                     return (
                       <React.Fragment key={label}>
                         {i > 0 ? <span style={{ color: EMERALD, fontSize: 28, fontWeight: 800, opacity: p }}>→</span> : null}
                         <span
                           style={{
                             opacity: p,
+                            transform: `translateY(${interpolate(p, [0, 1], [12, 0])}px)`,
                             backgroundColor: TONE_STYLES.emerald.bg,
                             border: `2px solid ${EMERALD}`,
                             borderRadius: 999,
@@ -651,13 +762,22 @@ export const DistributedSystemsFixesChapter: React.FC<ChapterComponentProps> = (
               transform: `translateX(${interpolate(scoutP, [0, 1], [322, 0])}px)`,
             }}
           >
-            {/* Clean bridge SVG from Builder (right edge 448) over Firewall to Verifier (left edge 580) */}
-            <svg width={1044} height={100} viewBox="0 0 1044 100" style={{ position: "absolute", left: 0, top: 0 }}>
+            {/* Flush orthogonal architectural bridge from Builder top-center (225,84) over Firewall into Verifier top-center (811,84) */}
+            <svg width={1044} height={92} viewBox="0 0 1044 92" style={{ position: "absolute", left: 0, top: 0 }}>
               {handP > 0.01 ? (
-                <>
-                  <SvgLink x1={300} y1={52} x2={730} y2={52} progress={handP} tone="cyan" arrow strokeWidth={3} dashed />
-                  <SvgPacket x1={300} y1={52} x2={730} y2={52} progress={handPacket} tone="cyan" radius={8} label="finished patch" />
-                </>
+                <g opacity={handP}>
+                  <path
+                    d="M 225 84 L 225 34 L 811 34 L 811 76"
+                    fill="none"
+                    stroke={CYAN}
+                    strokeWidth={3}
+                    strokeDasharray="8 7"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                  <polygon points="803,72 819,72 811,84" fill={CYAN} />
+                  <SvgPacket x1={225} y1={34} x2={811} y2={34} progress={handPacket} tone="cyan" radius={8} label="finished patch" />
+                </g>
               ) : null}
             </svg>
 
@@ -726,8 +846,11 @@ export const DistributedSystemsFixesChapter: React.FC<ChapterComponentProps> = (
               />
               {probesP > 0.01 ? (
                 <div style={{ display: "flex", flexDirection: "column", gap: 12, marginTop: 22 }}>
-                  {["UNIT & TYPE CHECKS", "BROWSER PROBE / MCP", "TRACE AUDIT"].map((chip, i) => {
-                    const p = springAt(frame, fps, stagger(probesCue, i, 10));
+                  {["UNIT & TYPE CHECKS", "REAL ENVIRONMENT PROBES", "AUTOMATED BROWSER TEST"].map((chip, i) => {
+                    const p = springAt(frame, fps, probeCues[i]);
+                    if (p <= 0.01) {
+                      return null;
+                    }
                     return (
                       <Pill
                         key={chip}
@@ -743,6 +866,19 @@ export const DistributedSystemsFixesChapter: React.FC<ChapterComponentProps> = (
                       </Pill>
                     );
                   })}
+                </div>
+              ) : null}
+              {specializedP > 0.01 && scoutP < 0.85 ? (
+                <div
+                  style={{
+                    marginTop: 18,
+                    opacity: specializedP * (1 - scoutP),
+                    transform: `translateY(${interpolate(specializedP, [0, 1], [10, 0])}px)`,
+                  }}
+                >
+                  <Pill tone="cyan" size="sm">
+                    DOESN&apos;T NEED FRONTIER SCALE
+                  </Pill>
                 </div>
               ) : null}
             </div>
@@ -802,6 +938,20 @@ export const DistributedSystemsFixesChapter: React.FC<ChapterComponentProps> = (
                 <div style={{ fontFamily: TOKENS.fonts.mono, fontSize: 17, color: TOKENS.colors.textSecondary, marginTop: 12 }}>
                   81.8% (Opus 4.6 pass@1) → 90.2% (+ Scout 4B)
                 </div>
+
+                {spottingP > 0.01 ? (
+                  <div
+                    style={{
+                      marginTop: 18,
+                      opacity: spottingP,
+                      transform: `translateY(${interpolate(spottingP, [0, 1], [10, 0])}px)`,
+                    }}
+                  >
+                    <Pill tone="emerald" size="sm">
+                      ✓ HIDDEN MISTAKES SPOTTED EARLY
+                    </Pill>
+                  </div>
+                ) : null}
               </Card>
             </div>
           ) : null}
@@ -919,11 +1069,11 @@ export const DistributedSystemsFixesChapter: React.FC<ChapterComponentProps> = (
               </div>
             ) : null}
 
-            {/* Derailed Rail Snapping Back to Last Green Commit (on "trip") */}
+            {/* Derailed Rail Snapping Back to Last Green Commit (clean non-overlapping geometry!) */}
             {tripP > 0.01 ? (
               <div
                 style={{
-                  marginTop: 22,
+                  marginTop: 20,
                   backgroundColor: TOKENS.colors.surface,
                   border: `1.5px solid ${TONE_STYLES.emerald.border}`,
                   borderRadius: 18,
@@ -931,24 +1081,30 @@ export const DistributedSystemsFixesChapter: React.FC<ChapterComponentProps> = (
                   opacity: Math.min(1, tripP * 3),
                 }}
               >
-                <svg width={776} height={154} viewBox="0 0 776 154">
+                <svg width={776} height={172} viewBox="0 0 776 172">
                   {/* Main emerald rail */}
                   <line x1={28} y1={52} x2={748} y2={52} stroke={EMERALD} strokeWidth={6} strokeLinecap="round" />
                   {/* Abandoned derailed rose spur */}
-                  <path d="M 160 52 C 330 58, 430 124, 680 132" fill="none" stroke={ROSE} strokeWidth={5} strokeDasharray="8 7" opacity={0.55} />
-                  {/* Snap-back rollback curve from derailed spur back to green commit */}
-                  <SvgPathDraw d="M 650 126 C 470 122, 320 16, 178 44" progress={tripP} tone="emerald" strokeWidth={4} />
-                  {tripP > 0.85 ? <polygon points="172,46 188,36 186,52" fill={EMERALD} /> : null}
+                  <path d="M 160 52 C 300 58, 410 100, 620 104" fill="none" stroke={ROSE} strokeWidth={5} strokeDasharray="8 7" opacity={0.6} />
+                  {/* Snap-back rollback curve arching cleanly ABOVE main rail from spur back to green commit */}
+                  <SvgPathDraw d="M 480 94 C 420 12, 260 10, 178 44" progress={tripP} tone="emerald" strokeWidth={4} />
+                  {tripP > 0.85 ? <polygon points="170,47 187,36 186,52" fill={EMERALD} /> : null}
+                  {tripP > 0.4 ? (
+                    <text x={346} y={24} textAnchor="middle" fill={EMERALD} fontFamily={TOKENS.fonts.mono} fontSize={14} fontWeight={800} opacity={tripP}>
+                      GIT ROLLBACK ↺
+                    </text>
+                  ) : null}
 
                   <circle cx={160} cy={52} r={14} fill={EMERALD} stroke={TOKENS.colors.textPrimary} strokeWidth={3} />
                   <text x={160} y={96} textAnchor="middle" fill={EMERALD} fontFamily={TOKENS.fonts.mono} fontSize={17} fontWeight={800}>
                     LAST GREEN COMMIT
                   </text>
 
+                  {/* Pill seated cleanly BELOW the spur (y=124..162) — zero curve overlap! */}
                   {invP > 0.01 ? (
                     <g opacity={invP}>
-                      <rect x={474} y={96} width={280} height={38} rx={10} fill={TONE_STYLES.rose.bg} stroke={ROSE} strokeWidth={1.8} />
-                      <text x={614} y={121} textAnchor="middle" fill={ROSE} fontFamily={TOKENS.fonts.mono} fontSize={17} fontWeight={800}>
+                      <rect x={448} y={124} width={300} height={38} rx={10} fill={TOKENS.colors.surfaceElevated} stroke={ROSE} strokeWidth={2} />
+                      <text x={598} y={149} textAnchor="middle" fill={ROSE} fontFamily={TOKENS.fonts.mono} fontSize={17} fontWeight={800}>
                         ✕ BROKEN PLAN DISCARDED
                       </text>
                     </g>
@@ -958,7 +1114,7 @@ export const DistributedSystemsFixesChapter: React.FC<ChapterComponentProps> = (
             ) : null}
           </div>
 
-          {/* Right: Fix 5 — Idempotent Side Effects (ONLY mounts on "keys" — zero empty dashed placeholder!) */}
+          {/* Right: Fix 5 — Idempotent Side Effects (3 target cards synced to "emails", "billing", "services") */}
           {keysP > 0.01 ? (
             <div
               style={{
@@ -994,7 +1150,7 @@ export const DistributedSystemsFixesChapter: React.FC<ChapterComponentProps> = (
                   { label: "Billing", Icon: CreditCard },
                   { label: "External API", Icon: Globe },
                 ].map(({ label, Icon }, i) => {
-                  const p = springAt(frame, fps, stagger(keysCue + 6, i, 9));
+                  const p = springAt(frame, fps, sideEffectCues[i]);
                   return (
                     <div
                       key={label}
@@ -1024,6 +1180,22 @@ export const DistributedSystemsFixesChapter: React.FC<ChapterComponentProps> = (
                   );
                 })}
               </div>
+
+              {replayedP > 0.01 ? (
+                <div
+                  style={{
+                    marginTop: 26,
+                    display: "flex",
+                    justifyContent: "center",
+                    opacity: replayedP,
+                    transform: `translateY(${interpolate(replayedP, [0, 1], [12, 0])}px)`,
+                  }}
+                >
+                  <Pill tone="emerald" size="md">
+                    ✓ REPLAYED STEPS NEVER DUPLICATE REAL-WORLD DAMAGE
+                  </Pill>
+                </div>
+              ) : null}
             </div>
           ) : null}
         </div>

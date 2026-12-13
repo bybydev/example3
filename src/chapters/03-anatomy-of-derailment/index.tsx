@@ -1,5 +1,5 @@
 import React from "react";
-import { AlertCircle, CheckCircle2, Layers } from "lucide-react";
+import { AlertCircle, AlertTriangle, Layers } from "lucide-react";
 import { interpolate, useCurrentFrame, useVideoConfig } from "remotion";
 import { Sfx } from "../../lib/audio";
 import { TOKENS, TONE_STYLES } from "../../theme/tokens";
@@ -73,22 +73,52 @@ const StickinessCard: React.FC<{
         ) : null}
       </div>
 
-      {/* Baseline & grid */}
+      {/* Baseline & grid + clean non-colliding Y-axis labels */}
       <svg width={760} height={462} viewBox="0 0 760 462" style={{ position: "absolute", inset: 0 }}>
-        <line x1={64} y1={CARD_BASELINE_Y} x2={696} y2={CARD_BASELINE_Y} stroke={TOKENS.colors.borderStrong} strokeWidth={2} />
-        <line x1={64} y1={CARD_BASELINE_Y - 115} x2={696} y2={CARD_BASELINE_Y - 115} stroke={TOKENS.colors.border} strokeWidth={1.2} strokeDasharray="6 6" />
-        <line x1={64} y1={CARD_BASELINE_Y - 224} x2={696} y2={CARD_BASELINE_Y - 224} stroke={TOKENS.colors.border} strokeWidth={1.2} strokeDasharray="6 6" />
+        {[
+          { y: CARD_BASELINE_Y, label: "0%", strong: true },
+          { y: CARD_BASELINE_Y - 115, label: "30%", strong: false },
+          { y: CARD_BASELINE_Y - 224, label: "60%", strong: false },
+        ].map((g) => (
+          <g key={g.label}>
+            <line
+              x1={76}
+              y1={g.y}
+              x2={696}
+              y2={g.y}
+              stroke={g.strong ? TOKENS.colors.borderStrong : TOKENS.colors.border}
+              strokeWidth={g.strong ? 2 : 1.2}
+              strokeDasharray={g.strong ? undefined : "6 6"}
+            />
+            <text
+              x={64}
+              y={g.y + 6}
+              textAnchor="end"
+              fill={TOKENS.colors.textMuted}
+              fontFamily={TOKENS.fonts.mono}
+              fontSize={15}
+              fontWeight={700}
+            >
+              {g.label}
+            </text>
+          </g>
+        ))}
 
-        {/* Curved jump connector from clean bar to error bar */}
+        {/* Curved jump connector routed strictly in the clean corridor between bars (never overlaps numbers!) */}
         {errorProgress > 0.25 ? (
-          <path
-            d={`M 235 ${cleanTop - 36} Q 380 ${Math.min(cleanTop, errTop) - 70} 490 ${errTop - 22}`}
-            fill="none"
-            stroke={ROSE}
-            strokeWidth={2.5}
-            strokeDasharray="6 6"
-            opacity={errorProgress * 0.75}
-          />
+          <g opacity={errorProgress * 0.85}>
+            <path
+              d={`M 284 ${cleanTop - 16} Q 372 ${Math.min(cleanTop, errTop) - 24} 454 ${errTop + 18}`}
+              fill="none"
+              stroke={ROSE}
+              strokeWidth={2.5}
+              strokeDasharray="6 6"
+            />
+            <polygon
+              points={`445,${errTop + 11} 459,${errTop + 19} 444,${errTop + 26}`}
+              fill={ROSE}
+            />
+          </g>
         ) : null}
       </svg>
 
@@ -206,6 +236,7 @@ export const AnatomyChapter: React.FC<ChapterComponentProps> = ({ chapter, clips
 
   // P5 cues
   const delayCue = cueFrame(clip5, "delay", 100, chapter.startFrame);
+  const auditCue = cueFrame(clip5, "audit", 176, chapter.startFrame);
   const medianCue = cueFrame(clip5, "median", 328, chapter.startFrame);
   const surfaceCue = cueFrame(clip5, "surface", 444, chapter.startFrame);
   const busyCue = cueFrame(clip5, "busy", 620, chapter.startFrame);
@@ -213,9 +244,15 @@ export const AnatomyChapter: React.FC<ChapterComponentProps> = ({ chapter, clips
   const crackedCue = cueFrame(clip5, "cracked", 818, chapter.startFrame);
 
   // P6 cues
+  const ignoreCue = cueFrame(clip6, "ignore", 77, chapter.startFrame);
   const contradictingCue = cueFrame(clip6, "contradicting", 204, chapter.startFrame);
+  const failingCue = cueFrame(clip6, "failing", 248, chapter.startFrame);
+  const emptyCue = cueFrame(clip6, "empty", 272, chapter.startFrame);
+  const mismatchedCue = cueFrame(clip6, "mismatched", 316, chapter.startFrame);
+  const seventyCue = cueFrame(clip6, "seventy", 394, chapter.startFrame);
   const actedCue = cueFrame(clip6, "acted", 475, chapter.startFrame);
   const biasCue = cueFrame(clip6, "bias", 665, chapter.startFrame);
+  const hypothesisCue = cueFrame(clip6, "hypothesis", 788, chapter.startFrame);
   const outweighCue = cueFrame(clip6, "outweigh", 837, chapter.startFrame);
 
   const w4 = sceneWindow(frame, b4.start, b4.end);
@@ -234,6 +271,7 @@ export const AnatomyChapter: React.FC<ChapterComponentProps> = ({ chapter, clips
 
   // P5 motion
   const delayP = progressBetween(frame, delayCue, delayCue + 46);
+  const auditScanP = progressBetween(frame, auditCue, medianCue);
   const medianP = springAt(frame, fps, medianCue);
   const medianRing = pulse(frame, medianCue, 46);
   const surfaceP = progressBetween(frame, surfaceCue, surfaceCue + 64);
@@ -243,10 +281,14 @@ export const AnatomyChapter: React.FC<ChapterComponentProps> = ({ chapter, clips
   const crackedP = springAt(frame, fps, crackedCue);
 
   // P6 motion
-  const ringP = progressBetween(frame, b6.start + 8, b6.start + 66);
+  const ignoreP = springAt(frame, fps, ignoreCue);
+  // Ring fills right on "seventy two percent" (zero 11s premature spoiler!)
+  const ringP = progressBetween(frame, seventyCue - 4, seventyCue + 46);
   const chipsP = springAt(frame, fps, contradictingCue);
+  const chipCues = [failingCue, emptyCue, mismatchedCue];
   const actedP = springAt(frame, fps, actedCue);
   const biasP = springAt(frame, fps, biasCue);
+  const hypP = springAt(frame, fps, hypothesisCue);
   const outweighP = progressBetween(frame, outweighCue, outweighCue + 44);
   // Counter-clockwise tilt (left heavy hypothesis drops DOWN, right ignored error rises UP)
   const tiltDeg = interpolate(outweighP, [0, 1], [0, 10]);
@@ -278,11 +320,15 @@ export const AnatomyChapter: React.FC<ChapterComponentProps> = ({ chapter, clips
       <Sfx name="scale-up" from={jumpedCue} volume={0.34} />
       <Sfx name="thud-low" from={plowingCue} volume={0.34} />
       <Sfx name="click-subtle" from={delayCue} volume={0.28} />
+      <Sfx name="click-subtle" from={auditCue} volume={0.24} />
       <Sfx name="ping-radar" from={medianCue} volume={0.32} />
       <Sfx name="riser-short" from={surfaceCue} durationInFrames={65} volume={0.2} />
       <Sfx name="pop-in" from={layersCue} volume={0.28} />
       <Sfx name="thud-low" from={crackedCue} volume={0.34} />
-      <Sfx name="data-blip" from={contradictingCue} volume={0.3} />
+      <Sfx name="data-blip" from={failingCue} volume={0.28} />
+      <Sfx name="data-blip" from={emptyCue} volume={0.28} />
+      <Sfx name="data-blip" from={mismatchedCue} volume={0.28} />
+      <Sfx name="pop-in" from={seventyCue} volume={0.32} />
       <Sfx name="scale-down" from={actedCue} volume={0.32} />
       <Sfx name="slide" from={biasCue} volume={0.28} />
       <Sfx name="power-down" from={outweighCue} durationInFrames={50} volume={0.3} />
@@ -579,6 +625,50 @@ export const AnatomyChapter: React.FC<ChapterComponentProps> = ({ chapter, clips
               </g>
             ) : null}
 
+            {/* Live audit scanner sweeping 0% -> 18% between "audit" and "median" */}
+            {auditScanP > 0.01 && medianP < 0.85 ? (
+              <g opacity={Math.min(1, auditScanP * 4) * (1 - medianP)}>
+                <line
+                  x1={T_X0 + (originX - T_X0) * auditScanP}
+                  y1={142}
+                  x2={T_X0 + (originX - T_X0) * auditScanP}
+                  y2={270}
+                  stroke={CYAN}
+                  strokeWidth={2.5}
+                  strokeDasharray="5 5"
+                />
+                <circle
+                  cx={T_X0 + (originX - T_X0) * auditScanP}
+                  cy={206}
+                  r={10}
+                  fill={CYAN}
+                  stroke={TOKENS.colors.textPrimary}
+                  strokeWidth={2.5}
+                />
+                <rect
+                  x={T_X0 + (originX - T_X0) * auditScanP - 108}
+                  y={96}
+                  width={216}
+                  height={36}
+                  rx={10}
+                  fill={TONE_STYLES.cyan.bg}
+                  stroke={CYAN}
+                  strokeWidth={1.6}
+                />
+                <text
+                  x={T_X0 + (originX - T_X0) * auditScanP}
+                  y={120}
+                  textAnchor="middle"
+                  fill={CYAN}
+                  fontFamily={TOKENS.fonts.mono}
+                  fontSize={16}
+                  fontWeight={800}
+                >
+                  AUDITING 95 RUNS…
+                </text>
+              </g>
+            ) : null}
+
             {/* Origin fault pin at 18% — label anchored cleanly to the RIGHT so it never clips */}
             {medianP > 0.01 ? (
               <g opacity={medianP}>
@@ -646,16 +736,17 @@ export const AnatomyChapter: React.FC<ChapterComponentProps> = ({ chapter, clips
           {/* Lower half (ONLY revealed on "layers" -> zero premature spoilers!) */}
           {layersP > 0.01 ? (
             <>
-              {/* Clean L-shaped connector from 18% origin pin down-left to foundation edge (never slices blocks!) */}
+              {/* Clean L-shaped connector from 18% origin pin flush into foundation left edge (x=311, y=765) */}
               <svg width={1760} height={880} viewBox="0 0 1760 880" style={{ position: "absolute", inset: 0, pointerEvents: "none" }}>
                 <path
-                  d={`M ${originX} 422 L ${originX} 488 L 240 488 L 240 778 L 288 778`}
+                  d={`M ${originX} 422 L ${originX} 488 L 240 488 L 240 765 L 304 765`}
                   fill="none"
                   stroke={AMBER}
                   strokeWidth={3}
                   strokeDasharray="8 7"
                   opacity={layersP * 0.85}
                 />
+                <polygon points="298,757 311,765 298,773" fill={AMBER} opacity={layersP * 0.9} />
               </svg>
 
               {/* Stacked unstable layers atop cracked foundation */}
@@ -668,8 +759,8 @@ export const AnatomyChapter: React.FC<ChapterComponentProps> = ({ chapter, clips
                       height: 82,
                       borderRadius: 14,
                       backgroundColor: TONE_STYLES.amber.bg,
-                      border: `2.5px solid ${AMBER}`,
-                      boxShadow: `0 0 24px ${TONE_STYLES.amber.glow}`,
+                      border: `2.5px solid ${crackedP > 0.2 ? ROSE : AMBER}`,
+                      boxShadow: `0 0 24px ${crackedP > 0.2 ? TONE_STYLES.rose.glow : TONE_STYLES.amber.glow}`,
                       display: "flex",
                       alignItems: "center",
                       justifyContent: "center",
@@ -677,10 +768,32 @@ export const AnatomyChapter: React.FC<ChapterComponentProps> = ({ chapter, clips
                       fontFamily: TOKENS.fonts.mono,
                       fontSize: 21,
                       fontWeight: 900,
-                      color: AMBER,
+                      color: crackedP > 0.2 ? ROSE : AMBER,
+                      overflow: "hidden",
                     }}
                   >
-                    <AlertCircle size={22} color={AMBER} />
+                    {crackedP > 0.05 ? (
+                      <svg
+                        width={390}
+                        height={82}
+                        viewBox="0 0 390 82"
+                        style={{ position: "absolute", inset: 0, pointerEvents: "none", opacity: crackedP * 0.5 }}
+                      >
+                        <path
+                          d="M 148 0 L 160 24 L 146 44 L 164 64 L 154 82"
+                          fill="none"
+                          stroke={ROSE}
+                          strokeWidth={2.5}
+                        />
+                        <path
+                          d="M 272 0 L 260 26 L 274 52 L 264 82"
+                          fill="none"
+                          stroke={ROSE}
+                          strokeWidth={2}
+                        />
+                      </svg>
+                    ) : null}
+                    <AlertCircle size={22} color={crackedP > 0.2 ? ROSE : AMBER} />
                     <span>CRACKED FOUNDATION (18%)</span>
                   </div>
                   {(["Plausible Code", "DB Migrations", "Workarounds"] as const).map((label, i) => {
@@ -783,15 +896,35 @@ export const AnatomyChapter: React.FC<ChapterComponentProps> = ({ chapter, clips
                 progress={ringP}
                 tone="amber"
                 size={280}
-                label="68 / 95 runs · logs showed proof"
+                valueLabel={ringP > 0.05 ? `${Math.round(72 * ringP)}%` : ignoreP > 0.2 ? "n = 95" : "LOGS"}
+                label={
+                  ringP > 0.2
+                    ? "68 / 95 runs · logs showed proof"
+                    : ignoreP > 0.2
+                      ? "auditing pre-crash logs…"
+                      : "failed run audit · n = 95"
+                }
               />
               {chipsP > 0.01 ? (
-                <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
-                  <div style={{ fontFamily: TOKENS.fonts.mono, fontSize: 16, fontWeight: 700, color: TOKENS.colors.textMuted, letterSpacing: "0.08em" }}>
+                <div
+                  style={{
+                    display: "flex",
+                    flexDirection: "column",
+                    justifyContent: "flex-start",
+                    gap: 14,
+                    height: 210,
+                    paddingTop: 18,
+                    boxSizing: "border-box",
+                  }}
+                >
+                  <div style={{ fontFamily: TOKENS.fonts.mono, fontSize: 16, fontWeight: 700, color: TOKENS.colors.textMuted, letterSpacing: "0.08em", opacity: chipsP }}>
                     CONTRADICTING LOGS
                   </div>
                   {["FAILING TRACE", "0 ROWS RETURNED", "SCHEMA MISMATCH"].map((c, i) => {
-                    const p = springAt(frame, fps, stagger(contradictingCue, i, 9));
+                    const p = springAt(frame, fps, chipCues[i]);
+                    if (p <= 0.01) {
+                      return null;
+                    }
                     return (
                       <Pill
                         key={c}
@@ -878,8 +1011,21 @@ export const AnatomyChapter: React.FC<ChapterComponentProps> = ({ chapter, clips
                 <circle cx={leftTipX} cy={leftTipY} r={7} fill={AMBER} />
                 <circle cx={rightTipX} cy={rightTipY} r={7} fill={frame >= outweighCue ? TOKENS.colors.textMuted : ROSE} />
 
-                {/* Left Heavy Pan: Prior Reasoning Hypothesis (drops DOWN) */}
+                {/* Left Heavy Pan: Prior Reasoning Hypothesis (glows on "hypothesis", drops DOWN on "outweigh") */}
                 <g>
+                  {hypP > 0.05 ? (
+                    <rect
+                      x={leftTipX - 151}
+                      y={leftTipY + cordLen - 6}
+                      width={302}
+                      height={134}
+                      rx={22}
+                      fill="none"
+                      stroke={AMBER}
+                      strokeWidth={6}
+                      opacity={hypP * 0.28}
+                    />
+                  ) : null}
                   <rect
                     x={leftTipX - 145}
                     y={leftTipY + cordLen}
@@ -985,7 +1131,7 @@ export const AnatomyChapter: React.FC<ChapterComponentProps> = ({ chapter, clips
               >
                 {frame >= outweighCue ? (
                   <span style={{ display: "inline-flex", alignItems: "center", gap: 10 }}>
-                    <CheckCircle2 size={20} color={AMBER} />
+                    <AlertTriangle size={20} color={AMBER} />
                     Earlier hypothesis outweighs obvious tool red flags
                   </span>
                 ) : (

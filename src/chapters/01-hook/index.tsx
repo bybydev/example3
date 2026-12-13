@@ -23,6 +23,31 @@ const CYAN = TONE_STYLES.cyan.main;
 
 const SPUR_PATH = "M 340 128 C 560 132, 680 300, 1020 326 L 1600 334";
 
+// Cubic bezier evaluator for animating a derailing packet smoothly along the rose spur
+const sampleSpur = (t: number): { x: number; y: number } => {
+  const clamped = Math.max(0, Math.min(1, t));
+  if (clamped <= 0.62) {
+    const u = clamped / 0.62;
+    const inv = 1 - u;
+    const x =
+      inv * inv * inv * 340 +
+      3 * inv * inv * u * 560 +
+      3 * inv * u * u * 680 +
+      u * u * u * 1020;
+    const y =
+      inv * inv * inv * 128 +
+      3 * inv * inv * u * 132 +
+      3 * inv * u * u * 300 +
+      u * u * u * 326;
+    return { x, y };
+  }
+  const v = (clamped - 0.62) / 0.38;
+  return {
+    x: interpolate(v, [0, 1], [1020, 1600]),
+    y: interpolate(v, [0, 1], [326, 334]),
+  };
+};
+
 export const HookChapter: React.FC<ChapterComponentProps> = ({ chapter, clips }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -30,12 +55,14 @@ export const HookChapter: React.FC<ChapterComponentProps> = ({ chapter, clips })
   const beat = clipRange(clip, chapter.startFrame, 0, chapter.durationInFrames);
 
   const coffeeCue = cueFrame(clip, "coffee", 104, chapter.startFrame);
+  const brokenCue = cueFrame(clip, "broken", 166, chapter.startFrame);
   const cheerfulCue = cueFrame(clip, "cheerful", 232, chapter.startFrame);
   const studyCue = cueFrame(clip, "study", 332, chapter.startFrame);
   const cleanCue = cueFrame(clip, "clean", 477, chapter.startFrame);
   const explodesCue = cueFrame(clip, "explodes", 644, chapter.startFrame);
   const recoverCue = cueFrame(clip, "recover", 788, chapter.startFrame);
   const rarelyCue = cueFrame(clip, "rarely", 833, chapter.startFrame);
+  const tracksCue = cueFrame(clip, "tracks", 914, chapter.startFrame);
 
   const window = sceneWindow(frame, beat.start, beat.end, {
     fadeInFrames: 0,
@@ -44,30 +71,38 @@ export const HookChapter: React.FC<ChapterComponentProps> = ({ chapter, clips })
 
   const coffeeP = springAt(frame, fps, coffeeCue);
   const statusP = springAt(frame, fps, coffeeCue + 8);
+  const brokenP = springAt(frame, fps, brokenCue, { damping: 16, stiffness: 170 });
   const bubbleP = springAt(frame, fps, cheerfulCue, { damping: 14, stiffness: 170 });
   const railEnterP = springAt(frame, fps, studyCue);
   const mainRailDraw = progressBetween(frame, studyCue, studyCue + 46);
   const cleanP = springAt(frame, fps, cleanCue);
   const cleanPacketP = frame >= cleanCue && frame < explodesCue ? ((frame - cleanCue) % 75) / 75 : 0;
   const spurP = progressBetween(frame, explodesCue, explodesCue + 68);
+  const spurPacketT = frame >= explodesCue + 16 ? ((frame - (explodesCue + 16)) % 78) / 78 : 0;
+  const spurPacket = sampleSpur(spurPacketT);
   const spikeLabelP = springAt(frame, fps, explodesCue + 18);
   const stampP = springAt(frame, fps, recoverCue, { damping: 14, stiffness: 180 });
   const switchP = springAt(frame, fps, rarelyCue);
+  const tracksP = springAt(frame, fps, tracksCue);
   const switchRing = pulse(frame, rarelyCue, 46);
 
-  // Terminal starts perfectly centered in 1760x880 (width=980, height=296 -> left=390, top=292)
-  // and glides cleanly to (left=40, top=24) on "coffee".
+  // Two-stage reframing so the bottom half never sits empty between "coffee" and "study":
+  // 1) Frame 0 -> "coffee": Terminal centered at (390, 292)
+  // 2) "coffee" -> "study": Row 1 (Terminal + Status) sits vertically balanced at top=268 (rowY=244)
+  // 3) "study" -> end: Row 1 glides smoothly up to top=24 as Row 2 (Trajectory Rail) opens below
   const termX = interpolate(coffeeP, [0, 1], [350, 0]);
-  const termY = interpolate(coffeeP, [0, 1], [268, 0]);
+  const row1Y =
+    interpolate(coffeeP, [0, 1], [268, 244]) - interpolate(railEnterP, [0, 1], [0, 244]);
 
-  const isFailed = frame >= coffeeCue + 14;
-  const stepProgress = progressBetween(frame, 0, coffeeCue + 14);
+  const isFailed = frame >= brokenCue;
+  const stepProgress = progressBetween(frame, 0, brokenCue);
   const currentStep = Math.max(1, Math.round(interpolate(stepProgress, [0, 1], [1, 80])));
   const barFillPct = interpolate(stepProgress, [0, 1], [12, 100]);
 
   return (
     <Stage chapterIndex="01" chapterTitle={chapter.title} tone="rose">
       <Sfx name="pop-in" from={coffeeCue} volume={0.3} />
+      <Sfx name="error-buzz" from={brokenCue} durationInFrames={36} volume={0.28} />
       <Sfx name="bubble-pop" from={cheerfulCue} volume={0.32} />
       <Sfx name="slide" from={studyCue} volume={0.26} />
       <Sfx name="click-subtle" from={cleanCue} volume={0.26} />
@@ -77,7 +112,7 @@ export const HookChapter: React.FC<ChapterComponentProps> = ({ chapter, clips })
 
       <SceneBeat window={window}>
         <div style={{ position: "relative", width: 1760, height: 880 }}>
-          {/* Row 1 Left: Terminal card — starts alive & centered at frame 0, glides up-left on "coffee" */}
+          {/* Row 1 Left: Terminal card — starts centered, reframes left on "coffee", glides up on "study" */}
           <div
             style={{
               position: "absolute",
@@ -85,7 +120,7 @@ export const HookChapter: React.FC<ChapterComponentProps> = ({ chapter, clips })
               top: 24,
               width: 980,
               height: 296,
-              transform: `translate(${termX}px, ${termY}px)`,
+              transform: `translate(${termX}px, ${row1Y}px)`,
             }}
           >
             <Card tone={isFailed ? "amber" : "cyan"} padding={28} style={{ height: 296, boxSizing: "border-box" }}>
@@ -188,7 +223,7 @@ export const HookChapter: React.FC<ChapterComponentProps> = ({ chapter, clips })
             </Card>
           </div>
 
-          {/* Row 1 Right: 40 minutes later split status */}
+          {/* Row 1 Right: 40 minutes later split status (rides vertically with Row 1, fails cleanly on "broken") */}
           {statusP > 0.01 ? (
             <div
               style={{
@@ -198,14 +233,19 @@ export const HookChapter: React.FC<ChapterComponentProps> = ({ chapter, clips })
                 width: 660,
                 height: 296,
                 opacity: statusP,
-                transform: `translateY(${interpolate(statusP, [0, 1], [22, 0])}px) scale(${interpolate(
+                transform: `translateY(${row1Y + interpolate(statusP, [0, 1], [22, 0])}px) scale(${interpolate(
                   statusP,
                   [0, 1],
                   [0.94, 1]
                 )})`,
               }}
             >
-              <Card tone="rose" glow padding={28} style={{ height: 296, boxSizing: "border-box", display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
+              <Card
+                tone={isFailed ? "rose" : "amber"}
+                glow={isFailed}
+                padding={28}
+                style={{ height: 296, boxSizing: "border-box", display: "flex", flexDirection: "column", justifyContent: "space-between" }}
+              >
                 <div>
                   <div
                     style={{
@@ -216,34 +256,54 @@ export const HookChapter: React.FC<ChapterComponentProps> = ({ chapter, clips })
                       fontSize: 17,
                       fontWeight: 700,
                       letterSpacing: "0.08em",
-                      color: TOKENS.colors.textMuted,
+                      color: isFailed ? ROSE : AMBER,
                     }}
                   >
                     <span>40 MINUTES LATER</span>
-                    <AlertTriangle size={20} color={ROSE} />
+                    {isFailed ? <AlertTriangle size={20} color={ROSE} /> : <Coffee size={20} color={AMBER} />}
                   </div>
-                  <div
-                    style={{
-                      marginTop: 12,
-                      fontFamily: TOKENS.fonts.display,
-                      fontSize: 40,
-                      fontWeight: 800,
-                      color: ROSE,
-                      lineHeight: 1.1,
-                    }}
-                  >
-                    ✕ 14 failing tests
-                  </div>
-                  <div
-                    style={{
-                      marginTop: 8,
-                      fontFamily: TOKENS.fonts.mono,
-                      fontSize: 19,
-                      color: TOKENS.colors.textSecondary,
-                    }}
-                  >
-                    half-finished files &amp; broken imports
-                  </div>
+                  {brokenP > 0.01 ? (
+                    <div
+                      style={{
+                        opacity: brokenP,
+                        transform: `translateY(${interpolate(brokenP, [0, 1], [12, 0])}px)`,
+                      }}
+                    >
+                      <div
+                        style={{
+                          marginTop: 12,
+                          fontFamily: TOKENS.fonts.display,
+                          fontSize: 40,
+                          fontWeight: 800,
+                          color: ROSE,
+                          lineHeight: 1.1,
+                        }}
+                      >
+                        ✕ 14 failing tests
+                      </div>
+                      <div
+                        style={{
+                          marginTop: 8,
+                          fontFamily: TOKENS.fonts.mono,
+                          fontSize: 19,
+                          color: TOKENS.colors.textSecondary,
+                        }}
+                      >
+                        half-finished files &amp; broken imports
+                      </div>
+                    </div>
+                  ) : (
+                    <div
+                      style={{
+                        marginTop: 18,
+                        fontFamily: TOKENS.fonts.mono,
+                        fontSize: 22,
+                        color: TOKENS.colors.textSecondary,
+                      }}
+                    >
+                      Returning from coffee break…
+                    </div>
+                  )}
                 </div>
 
                 {/* Cheerful "All done!" bubble pops in on "cheerful" */}
@@ -409,7 +469,7 @@ export const HookChapter: React.FC<ChapterComponentProps> = ({ chapter, clips })
                   </g>
                 ) : null}
 
-                {/* Rose derailed spur branching at Step 8 */}
+                {/* Rose derailed spur branching at Step 8 + animated derailing packet */}
                 {spurP > 0.01 ? (
                   <>
                     <SvgPathDraw
@@ -417,7 +477,7 @@ export const HookChapter: React.FC<ChapterComponentProps> = ({ chapter, clips })
                       progress={spurP}
                       tone="rose"
                       strokeWidth={16}
-                      opacity={0.18}
+                      opacity={0.2}
                     />
                     <SvgPathDraw
                       d={SPUR_PATH}
@@ -425,6 +485,19 @@ export const HookChapter: React.FC<ChapterComponentProps> = ({ chapter, clips })
                       tone="rose"
                       strokeWidth={7}
                     />
+                    {frame >= explodesCue + 16 ? (
+                      <g opacity={Math.min(1, spurP * 2)}>
+                        <circle cx={spurPacket.x} cy={spurPacket.y} r={20} fill={TONE_STYLES.rose.glow} />
+                        <circle
+                          cx={spurPacket.x}
+                          cy={spurPacket.y}
+                          r={9}
+                          fill={ROSE}
+                          stroke={TOKENS.colors.textPrimary}
+                          strokeWidth={2.5}
+                        />
+                      </g>
+                    ) : null}
                   </>
                 ) : null}
 
@@ -488,7 +561,7 @@ export const HookChapter: React.FC<ChapterComponentProps> = ({ chapter, clips })
                       fontSize={21}
                       fontWeight={800}
                     >
-                      STEP 8 · EARLY RAIL SWITCH
+                      {tracksP > 0.2 ? "STEP 8 · JUMPED THE TRACKS" : "STEP 8 · EARLY RAIL SWITCH"}
                     </text>
                   </g>
                 ) : null}

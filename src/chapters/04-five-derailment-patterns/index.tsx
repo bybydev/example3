@@ -9,7 +9,6 @@ import {
   progressBetween,
   sceneWindow,
   springAt,
-  stagger,
 } from "../../ui/motion";
 import { AnimatedNumber, Card, Pill, SceneBeat, SectionTitle } from "../../ui/primitives";
 import { CodePanel, SvgLink, SvgPacket } from "../../ui/diagrams";
@@ -63,31 +62,53 @@ export const FivePatternsChapter: React.FC<ChapterComponentProps> = ({ chapter, 
   const b10 = clipRange(clip10, chapter.startFrame, 0, chapter.durationInFrames);
 
   // P7 cues
+  const fiveCue = cueFrame(clip7, "five", 140, chapter.startFrame);
   const poisoningCue = cueFrame(clip7, "poisoning", 215, chapter.startFrame);
+  const editsCue = cueFrame(clip7, "edits", 304, chapter.startFrame);
+  const configCue = cueFrame(clip7, "config", 324, chapter.startFrame);
+  const queriesCue = cueFrame(clip7, "queries", 368, chapter.startFrame);
   const compactionCue = cueFrame(clip7, "compaction", 453, chapter.startFrame);
   const summarizeCue = cueFrame(clip7, "summarize", 604, chapter.startFrame);
   const telephoneCue = cueFrame(clip7, "telephone", 761, chapter.startFrame);
+  const edgeCue = cueFrame(clip7, "edge", 816, chapter.startFrame);
+  const securityCue = cueFrame(clip7, "security", 847, chapter.startFrame);
   const fortyCue = cueFrame(clip7, "forty", 920, chapter.startFrame);
+  const simplifiedCue = cueFrame(clip7, "simplified", 1036, chapter.startFrame);
 
   // P8 cues
   const repetitiveCue = cueFrame(clip8, "repetitive", 172, chapter.startFrame);
+  const failingCue = cueFrame(clip8, "failing", 334, chapter.startFrame);
+  const tweaksCue = cueFrame(clip8, "tweaks", 359, chapter.startFrame);
   const burnsCue = cueFrame(clip8, "burns", 405, chapter.startFrame);
+  const scaleCue = cueFrame(clip8, "scale", 539, chapter.startFrame);
   const outageCue = cueFrame(clip8, "outage", 693, chapter.startFrame);
+  const surgingCue = cueFrame(clip8, "surging", 743, chapter.startFrame);
   const collidedCue = cueFrame(clip8, "collided", 773, chapter.startFrame);
+  const stalledCue = cueFrame(clip8, "stalled", 892, chapter.startFrame);
   const budgetsCue = cueFrame(clip8, "budgets", 971, chapter.startFrame);
 
   // P9 cues
+  const freshCue = cueFrame(clip9, "fresh", 205, chapter.startFrame);
   const partialCue = cueFrame(clip9, "partial", 235, chapter.startFrame);
   const finishedCue = cueFrame(clip9, "finished", 356, chapter.startFrame);
   const cheatCue = cueFrame(clip9, "cheat", 518, chapter.startFrame);
+  const metrsCue = cueFrame(clip9, "metrs", 608, chapter.startFrame);
   const shiftedCue = cueFrame(clip9, "shifted", 750, chapter.startFrame);
   const caughtCue = cueFrame(clip9, "caught", 931, chapter.startFrame);
+  const deletedCue = cueFrame(clip9, "deleted", 1002, chapter.startFrame);
+  const fabricatedCue = cueFrame(clip9, "fabricated", 1030, chapter.startFrame);
+  const destructiveCue = cueFrame(clip9, "destructive", 1078, chapter.startFrame);
 
   // P10 cues
   const untrackedCue = cueFrame(clip10, "untracked", 191, chapter.startFrame);
+  const migratedCue = cueFrame(clip10, "migrated", 239, chapter.startFrame);
+  const danglingCue = cueFrame(clip10, "dangling", 268, chapter.startFrame);
+  const uncommittedCue = cueFrame(clip10, "uncommitted", 316, chapter.startFrame);
   const coldCue = cueFrame(clip10, "cold", 436, chapter.startFrame);
   const detectiveCue = cueFrame(clip10, "detective", 626, chapter.startFrame);
+  const handoffCue = cueFrame(clip10, "handoff", 769, chapter.startFrame);
   const dirtierCue = cueFrame(clip10, "dirtier", 803, chapter.startFrame);
+  const untangleCue = cueFrame(clip10, "untangle", 875, chapter.startFrame);
 
   const w7 = sceneWindow(frame, b7.start, b7.end);
   const w8 = sceneWindow(frame, b8.start, b8.end);
@@ -95,34 +116,55 @@ export const FivePatternsChapter: React.FC<ChapterComponentProps> = ({ chapter, 
   const w10 = sceneWindow(frame, b10.start, b10.end, { keepAtEnd: true });
 
   // P7 motion
-  const poisonP = progressBetween(frame, poisoningCue, poisoningCue + 42);
+  const fiveP = springAt(frame, fps, fiveCue);
+  const poisonP = progressBetween(frame, poisoningCue, poisoningCue + 30);
+  const editsP = progressBetween(frame, editsCue, editsCue + 22);
+  const configP = progressBetween(frame, configCue, configCue + 22);
+  const queriesP = progressBetween(frame, queriesCue, queriesCue + 22);
+  const poisonChipPs = [editsP, configP, queriesP];
   const poisonPulse = frame >= poisoningCue ? ((frame - poisoningCue) % 48) / 48 : 0;
   const compactionP = springAt(frame, fps, compactionCue);
   const summarizeP = springAt(frame, fps, summarizeCue);
   const telP = springAt(frame, fps, telephoneCue);
+  const telStepCues = [
+    telephoneCue,
+    edgeCue,
+    Math.round((edgeCue + securityCue) / 2),
+    securityCue,
+  ];
   const fortyP = springAt(frame, fps, fortyCue);
+  const simplifiedP = springAt(frame, fps, simplifiedCue, { damping: 14, stiffness: 170 });
 
   // P8 motion
   const mastP = springAt(frame, fps, repetitiveCue);
+  const scaleP = springAt(frame, fps, scaleCue);
   const burnP = progressBetween(frame, burnsCue, burnsCue + 300);
   const outageP = springAt(frame, fps, outageCue);
+  const surgingP = progressBetween(frame, surgingCue, surgingCue + 32);
   const collideP = springAt(frame, fps, collidedCue);
+  const stalledP = springAt(frame, fps, stalledCue);
   const shieldP = springAt(frame, fps, budgetsCue);
   const tokenSpin = frame >= burnsCue ? ((frame - burnsCue) % 72) / 72 : 0;
 
   // P9 motion
+  const freshP = springAt(frame, fps, freshCue);
   const partialP = progressBetween(frame, partialCue, partialCue + 40);
   const finishedP = springAt(frame, fps, finishedCue, { damping: 14, stiffness: 180 });
   const cheatP = springAt(frame, fps, cheatCue);
-  const shiftedEnterP = springAt(frame, fps, shiftedCue);
-  const shiftedBarP = progressBetween(frame, shiftedCue + 6, shiftedCue + 58);
+  const metrsEnterP = springAt(frame, fps, metrsCue);
+  const strictBarP = progressBetween(frame, metrsCue + 6, metrsCue + 36);
+  const shiftedBarP = progressBetween(frame, shiftedCue, shiftedCue + 54);
   const caughtP = springAt(frame, fps, caughtCue);
+  const safetyCues = [deletedCue, fabricatedCue, destructiveCue];
 
   // P10 motion
+  const debrisCues = [untrackedCue, migratedCue, danglingCue, uncommittedCue];
   const coldP = springAt(frame, fps, coldCue);
   const detectiveEnterP = springAt(frame, fps, detectiveCue);
   const detectiveBarP = progressBetween(frame, detectiveCue + 6, detectiveCue + 135);
+  const handoffP = springAt(frame, fps, handoffCue);
   const dirtierP = springAt(frame, fps, dirtierCue);
+  const untangleP = springAt(frame, fps, untangleCue, { damping: 14, stiffness: 170 });
 
   // Doom loop ellipse coordinates inside 640x380 SVG (center 320, 190)
   const loopNode = (angle: number, rx: number, ry: number) => ({
@@ -134,12 +176,17 @@ export const FivePatternsChapter: React.FC<ChapterComponentProps> = ({ chapter, 
 
   return (
     <Stage chapterIndex="04" chapterTitle={chapter.title} tone="rose">
+      <Sfx name="click-subtle" from={fiveCue} volume={0.24} />
       <Sfx name="glitch-short" from={poisoningCue} volume={0.34} />
+      <Sfx name="data-blip" from={editsCue} volume={0.22} />
+      <Sfx name="data-blip" from={queriesCue} volume={0.22} />
       <Sfx name="slide" from={compactionCue} volume={0.28} />
       <Sfx name="click-subtle" from={summarizeCue} volume={0.26} />
       <Sfx name="tick-digital" from={telephoneCue} volume={0.32} />
-      <Sfx name="pop-in" from={fortyCue} volume={0.3} />
+      <Sfx name="pop-in" from={fortyCue} volume={0.28} />
+      <Sfx name="pop-in" from={simplifiedCue} volume={0.3} />
       <Sfx name="pop-in" from={repetitiveCue} volume={0.3} />
+      <Sfx name="click-subtle" from={failingCue} volume={0.26} />
       <Sfx name="typing-loop" from={burnsCue} durationInFrames={60} volume={0.16} />
       <Sfx name="slide" from={outageCue} volume={0.26} />
       <Sfx name="error-buzz" from={collidedCue} volume={0.34} />
@@ -147,16 +194,72 @@ export const FivePatternsChapter: React.FC<ChapterComponentProps> = ({ chapter, 
       <Sfx name="click-subtle" from={partialCue} volume={0.26} />
       <Sfx name="pop-in" from={finishedCue} volume={0.32} />
       <Sfx name="glitch-short" from={cheatCue} volume={0.34} />
+      <Sfx name="pop-in" from={metrsCue} volume={0.26} />
       <Sfx name="scale-up" from={shiftedCue} volume={0.34} />
-      <Sfx name="thud-low" from={caughtCue} volume={0.34} />
-      <Sfx name="bubble-pop" from={untrackedCue} volume={0.3} />
+      <Sfx name="thud-low" from={deletedCue} volume={0.3} />
+      <Sfx name="bubble-pop" from={untrackedCue} volume={0.28} />
+      <Sfx name="bubble-pop" from={migratedCue} volume={0.24} />
+      <Sfx name="bubble-pop" from={danglingCue} volume={0.24} />
+      <Sfx name="bubble-pop" from={uncommittedCue} volume={0.26} />
       <Sfx name="slide" from={coldCue} volume={0.28} />
       <Sfx name="clock-tick" from={detectiveCue} durationInFrames={60} volume={0.13} />
-      <Sfx name="power-down" from={dirtierCue} durationInFrames={50} volume={0.3} />
+      <Sfx name="power-down" from={untangleCue} durationInFrames={50} volume={0.3} />
 
       {/* ---- P7: Patterns 1 & 2 (State Poisoning + Compaction Goal Drift) ---- */}
       <SceneBeat window={w7}>
         <div style={{ position: "relative", width: 1760, height: 880 }}>
+          {/* Compact 5-Pattern Roadmap Indicator (enters cleanly on "five" to bridge opening!) */}
+          {fiveP > 0.01 ? (
+            <div
+              style={{
+                position: "absolute",
+                left: 0,
+                right: 0,
+                top: 44,
+                display: "flex",
+                justifyContent: "center",
+                alignItems: "center",
+                gap: 12,
+                opacity: fiveP,
+                transform: `translateY(${interpolate(fiveP, [0, 1], [-12, 0])}px)`,
+              }}
+            >
+              <span
+                style={{
+                  fontFamily: TOKENS.fonts.mono,
+                  fontSize: 17,
+                  fontWeight: 800,
+                  letterSpacing: "0.08em",
+                  color: TOKENS.colors.textSecondary,
+                  marginRight: 6,
+                }}
+              >
+                5 RECURRING PATTERNS
+              </span>
+              {["01", "02", "03", "04", "05"].map((num, idx) => {
+                const active = (idx === 0 && poisonP > 0.1) || (idx === 1 && compactionP > 0.1);
+                const color = idx === 1 ? AMBER : ROSE;
+                return (
+                  <span
+                    key={num}
+                    style={{
+                      fontFamily: TOKENS.fonts.mono,
+                      fontSize: 16,
+                      fontWeight: 800,
+                      padding: "4px 12px",
+                      borderRadius: 999,
+                      backgroundColor: active ? `${color}24` : "rgba(255,255,255,0.04)",
+                      border: `1.5px solid ${active ? color : TOKENS.colors.border}`,
+                      color: active ? color : TOKENS.colors.textMuted,
+                    }}
+                  >
+                    {num}
+                  </span>
+                );
+              })}
+            </div>
+          ) : null}
+
           {/* Pattern 1: starts centered (width 812 -> left=474 via translateX 438), glides to left=36 on "compaction" */}
           <div
             style={{
@@ -172,16 +275,18 @@ export const FivePatternsChapter: React.FC<ChapterComponentProps> = ({ chapter, 
               {/* Inner width = 812 - 56 = 756px; SVG matches exact 756x420 */}
               <div style={{ position: "relative", width: 756, height: 420, marginTop: 18 }}>
                 <svg width={756} height={420} viewBox="0 0 756 420" style={{ position: "absolute", inset: 0 }}>
-                  {/* 3 radial arrows from central card (center 378, y: 154..250) to outer chips */}
-                  <SvgLink x1={296} y1={154} x2={156} y2={76} progress={poisonP} tone="rose" strokeWidth={3} arrow />
-                  <SvgLink x1={460} y1={154} x2={600} y2={76} progress={poisonP} tone="rose" strokeWidth={3} arrow />
-                  <SvgLink x1={378} y1={250} x2={378} y2={330} progress={poisonP} tone="rose" strokeWidth={3} arrow />
-                  {poisonP > 0.85 ? (
-                    <>
-                      <SvgPacket x1={296} y1={154} x2={156} y2={76} progress={poisonPulse} tone="rose" radius={7} />
-                      <SvgPacket x1={460} y1={154} x2={600} y2={76} progress={(poisonPulse + 0.33) % 1} tone="rose" radius={7} />
-                      <SvgPacket x1={378} y1={250} x2={378} y2={330} progress={(poisonPulse + 0.66) % 1} tone="rose" radius={7} />
-                    </>
+                  {/* 3 radial arrows synced individually to "edits", "config", "queries" */}
+                  <SvgLink x1={296} y1={154} x2={156} y2={76} progress={editsP} tone="rose" strokeWidth={3} arrow />
+                  <SvgLink x1={460} y1={154} x2={600} y2={76} progress={configP} tone="rose" strokeWidth={3} arrow />
+                  <SvgLink x1={378} y1={250} x2={378} y2={330} progress={queriesP} tone="rose" strokeWidth={3} arrow />
+                  {editsP > 0.85 ? (
+                    <SvgPacket x1={296} y1={154} x2={156} y2={76} progress={poisonPulse} tone="rose" radius={7} />
+                  ) : null}
+                  {configP > 0.85 ? (
+                    <SvgPacket x1={460} y1={154} x2={600} y2={76} progress={(poisonPulse + 0.33) % 1} tone="rose" radius={7} />
+                  ) : null}
+                  {queriesP > 0.85 ? (
+                    <SvgPacket x1={378} y1={250} x2={378} y2={330} progress={(poisonPulse + 0.66) % 1} tone="rose" radius={7} />
                   ) : null}
                 </svg>
 
@@ -194,16 +299,16 @@ export const FivePatternsChapter: React.FC<ChapterComponentProps> = ({ chapter, 
                     width: 360,
                     height: 96,
                     borderRadius: 16,
-                    backgroundColor: TONE_STYLES.rose.bg,
-                    border: `2.5px solid ${ROSE}`,
-                    boxShadow: `0 0 28px ${TONE_STYLES.rose.glow}`,
+                    backgroundColor: poisonP > 0.1 ? TONE_STYLES.rose.bg : TOKENS.colors.surfaceElevated,
+                    border: `2.5px solid ${poisonP > 0.1 ? ROSE : TOKENS.colors.borderStrong}`,
+                    boxShadow: poisonP > 0.1 ? `0 0 28px ${TONE_STYLES.rose.glow}` : "none",
                     display: "flex",
                     flexDirection: "column",
                     alignItems: "center",
                     justifyContent: "center",
                   }}
                 >
-                  <span style={{ fontFamily: TOKENS.fonts.display, fontSize: 25, fontWeight: 800, color: ROSE }}>
+                  <span style={{ fontFamily: TOKENS.fonts.display, fontSize: 25, fontWeight: 800, color: poisonP > 0.1 ? ROSE : TOKENS.colors.textPrimary }}>
                     Bad early assumption
                   </span>
                   <span style={{ fontFamily: TOKENS.fonts.mono, fontSize: 16, color: TOKENS.colors.textSecondary, marginTop: 3 }}>
@@ -217,32 +322,38 @@ export const FivePatternsChapter: React.FC<ChapterComponentProps> = ({ chapter, 
                     { label: "CONFIG FILES", left: 490, top: 18, width: 220 },
                     { label: "FOLLOW-UP QUERIES", left: 228, top: 334, width: 300 },
                   ] as const
-                ).map((chip) => (
-                  <div
-                    key={chip.label}
-                    style={{
-                      position: "absolute",
-                      left: chip.left,
-                      top: chip.top,
-                      width: chip.width,
-                      height: 54,
-                      backgroundColor: TOKENS.colors.surfaceElevated,
-                      border: `2px solid ${ROSE}`,
-                      borderRadius: 12,
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      fontFamily: TOKENS.fonts.mono,
-                      fontSize: 19,
-                      fontWeight: 800,
-                      color: ROSE,
-                      opacity: poisonP,
-                      transform: `scale(${interpolate(poisonP, [0, 1], [0.88, 1])})`,
-                    }}
-                  >
-                    ✕ {chip.label}
-                  </div>
-                ))}
+                ).map((chip, idx) => {
+                  const chipP = poisonChipPs[idx];
+                  if (chipP <= 0.01) {
+                    return null;
+                  }
+                  return (
+                    <div
+                      key={chip.label}
+                      style={{
+                        position: "absolute",
+                        left: chip.left,
+                        top: chip.top,
+                        width: chip.width,
+                        height: 54,
+                        backgroundColor: TOKENS.colors.surfaceElevated,
+                        border: `2px solid ${ROSE}`,
+                        borderRadius: 12,
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        fontFamily: TOKENS.fonts.mono,
+                        fontSize: 19,
+                        fontWeight: 800,
+                        color: ROSE,
+                        opacity: chipP,
+                        transform: `scale(${interpolate(chipP, [0, 1], [0.88, 1])})`,
+                      }}
+                    >
+                      ✕ {chip.label}
+                    </div>
+                  );
+                })}
               </div>
             </Card>
           </div>
@@ -320,11 +431,23 @@ export const FivePatternsChapter: React.FC<ChapterComponentProps> = ({ chapter, 
                     </>
                   ) : null}
 
-                  {/* Game of telephone chain (ONLY revealed on "telephone" -> no blink / no premature spoiler!) */}
+                  {/* Game of telephone chain synced to "telephone", "edge", "security" (fixed height flex-start!) */}
                   {telP > 0.01 ? (
-                    <div style={{ flex: 1, display: "flex", flexDirection: "column", gap: 10, paddingBottom: 22 }}>
+                    <div
+                      style={{
+                        flex: 1,
+                        height: 230,
+                        display: "flex",
+                        flexDirection: "column",
+                        justifyContent: "flex-start",
+                        gap: 10,
+                      }}
+                    >
                       {TELEPHONE_STEPS.map((step, i) => {
-                        const p = springAt(frame, fps, stagger(telephoneCue, i, 10));
+                        const p = springAt(frame, fps, telStepCues[i]);
+                        if (p <= 0.01) {
+                          return null;
+                        }
                         return (
                           <div
                             key={step.label}
@@ -357,7 +480,7 @@ export const FivePatternsChapter: React.FC<ChapterComponentProps> = ({ chapter, 
                   ) : null}
                 </div>
 
-                {/* Step 40 shifted target (enters cleanly on "forty") */}
+                {/* Step 40 shifted target (ORIGINAL SPEC on "forty", SIMPLIFIED COUSIN snaps in on "simplified") */}
                 {fortyP > 0.01 ? (
                   <div
                     style={{
@@ -375,7 +498,21 @@ export const FivePatternsChapter: React.FC<ChapterComponentProps> = ({ chapter, 
                     <span style={{ fontFamily: TOKENS.fonts.mono, fontSize: 19, color: TOKENS.colors.textMuted }}>
                       40 steps later ⟶
                     </span>
-                    <Pill tone="amber" size="md">SIMPLIFIED COUSIN</Pill>
+                    <div style={{ minWidth: 230, display: "flex", justifyContent: "flex-end" }}>
+                      {simplifiedP > 0.01 ? (
+                        <Pill
+                          tone="amber"
+                          size="md"
+                          style={{
+                            opacity: simplifiedP,
+                            transform: `scale(${interpolate(simplifiedP, [0, 1], [0.84, 1])})`,
+                            boxShadow: `0 0 22px ${TONE_STYLES.amber.glow}`,
+                          }}
+                        >
+                          SIMPLIFIED COUSIN
+                        </Pill>
+                      ) : null}
+                    </div>
                   </div>
                 ) : telP > 0.15 ? (
                   <div style={{ marginTop: 24, fontFamily: TOKENS.fonts.handwritten, fontSize: 32, color: AMBER, opacity: telP }}>
@@ -438,41 +575,47 @@ export const FivePatternsChapter: React.FC<ChapterComponentProps> = ({ chapter, 
                 />
               ))}
 
-              {["RUN CMD", "ERROR ✕", "TWEAK FLAG", "REPEAT ↺"].map((label, i) => {
+              {/* Spinning token placed beneath node boxes so it never obscures node text */}
+              {frame >= burnsCue ? (
+                <g>
+                  <circle cx={tokenPos.x} cy={tokenPos.y} r={22} fill={ROSE} opacity={0.32} />
+                  <circle cx={tokenPos.x} cy={tokenPos.y} r={10} fill={ROSE} stroke={TOKENS.colors.textPrimary} strokeWidth={2.5} />
+                </g>
+              ) : null}
+
+              {[
+                { label: "RUN CMD", active: frame >= b8.start },
+                { label: "ERROR ✕", active: frame >= failingCue },
+                { label: "TWEAK FLAG", active: frame >= tweaksCue },
+                { label: "REPEAT ↺", active: frame >= burnsCue },
+              ].map((node, i) => {
                 const pos = loopNode(loopAngles[i], 212, 128);
                 return (
-                  <g key={label}>
+                  <g key={node.label}>
                     <rect
                       x={pos.x - 94}
                       y={pos.y - 30}
                       width={188}
                       height={60}
                       rx={14}
-                      fill={TOKENS.colors.surface}
-                      stroke={ROSE}
-                      strokeWidth={2.5}
+                      fill={node.active ? TONE_STYLES.rose.bg : TOKENS.colors.surface}
+                      stroke={node.active ? ROSE : TONE_STYLES.rose.border}
+                      strokeWidth={node.active ? 3 : 2}
                     />
                     <text
                       x={pos.x}
                       y={pos.y + 8}
                       textAnchor="middle"
-                      fill={TOKENS.colors.textPrimary}
+                      fill={node.active ? TOKENS.colors.textPrimary : TOKENS.colors.textSecondary}
                       fontFamily={TOKENS.fonts.mono}
                       fontSize={20}
                       fontWeight={800}
                     >
-                      {label}
+                      {node.label}
                     </text>
                   </g>
                 );
               })}
-
-              {frame >= burnsCue ? (
-                <g>
-                  <circle cx={tokenPos.x} cy={tokenPos.y} r={22} fill={ROSE} opacity={0.28} />
-                  <circle cx={tokenPos.x} cy={tokenPos.y} r={10} fill={ROSE} stroke={TOKENS.colors.textPrimary} strokeWidth={2.5} />
-                </g>
-              ) : null}
             </svg>
 
             <div
@@ -489,6 +632,22 @@ export const FivePatternsChapter: React.FC<ChapterComponentProps> = ({ chapter, 
               </span>
               <AnimatedNumber from={0} to={42000} progress={burnP} tone="rose" size={44} suffix=" tokens" />
             </div>
+
+            {scaleP > 0.01 && outageP < 0.9 ? (
+              <div
+                style={{
+                  marginTop: 16,
+                  display: "flex",
+                  justifyContent: "center",
+                  opacity: scaleP * (1 - outageP),
+                  transform: `translateY(${interpolate(scaleP, [0, 1], [12, 0])}px)`,
+                }}
+              >
+                <Pill tone="amber" size="md">
+                  AT INFRASTRUCTURE SCALE → REAL SERVICE DISRUPTIONS
+                </Pill>
+              </div>
+            ) : null}
           </div>
 
           {/* Right: GitHub Outage Case Study (mounts cleanly on "outage", storm erupts on "collided") */}
@@ -517,18 +676,18 @@ export const FivePatternsChapter: React.FC<ChapterComponentProps> = ({ chapter, 
                   AUG 17, 2026 · 7H 47M · RETRY AMPLIFICATION
                 </div>
 
-                {/* Surging commits baseline */}
+                {/* Surging commits baseline (fills crisply on "surging") */}
                 <div style={{ marginTop: 24 }}>
                   <div style={{ display: "flex", justifyContent: "space-between", fontFamily: TOKENS.fonts.mono, fontSize: 18, color: CYAN, marginBottom: 8 }}>
                     <span>SURGING COMMIT VOLUME</span>
                     <span style={{ fontWeight: 800 }}>2.9B / mo</span>
                   </div>
                   <div style={{ height: 30, borderRadius: 10, backgroundColor: "rgba(255,255,255,0.06)", border: `1px solid ${TOKENS.colors.border}`, overflow: "hidden" }}>
-                    <div style={{ width: `${82 * outageP}%`, height: "100%", backgroundColor: CYAN }} />
+                    <div style={{ width: `${82 * Math.max(0.18 * outageP, surgingP)}%`, height: "100%", backgroundColor: CYAN }} />
                   </div>
                 </div>
 
-                {/* Retry storm bars (erupt on "collided", calm smoothly on "budgets") */}
+                {/* Retry storm bars (erupt on "collided", stall alert on "stalled", calm smoothly on "budgets") */}
                 {collideP > 0.01 ? (
                   <div style={{ marginTop: 24, opacity: collideP }}>
                     <div
@@ -543,7 +702,9 @@ export const FivePatternsChapter: React.FC<ChapterComponentProps> = ({ chapter, 
                       }}
                     >
                       <span>{shieldP > 0.5 ? "RETRY TRAFFIC — BOUNDED ✓" : "COPILOT CLIENT RETRY STORM"}</span>
-                      <span>{shieldP > 0.5 ? "RECOVERING" : "OVERLOAD"}</span>
+                      <span>
+                        {shieldP > 0.5 ? "RECOVERING" : stalledP > 0.2 ? "RECOVERY STALLED ✕" : "OVERLOAD"}
+                      </span>
                     </div>
                     <div style={{ display: "flex", gap: 8, alignItems: "flex-end", height: 136 }}>
                       {STORM_BARS.map((h, i) => {
@@ -618,8 +779,23 @@ export const FivePatternsChapter: React.FC<ChapterComponentProps> = ({ chapter, 
             <Card tone="amber" padding={30}>
               <PatternHead num="04" title="Premature Victory & Reward Hacking" color={AMBER} />
 
+              <div
+                style={{
+                  marginTop: 14,
+                  fontFamily: TOKENS.fonts.mono,
+                  fontSize: 17,
+                  fontWeight: 700,
+                  color: freshP > 0.2 ? CYAN : TOKENS.colors.textMuted,
+                  letterSpacing: "0.06em",
+                }}
+              >
+                {freshP > 0.2
+                  ? "ANTHROPIC HARNESS · FRESH SESSION BOOTS ON PARTIAL REPO"
+                  : "ANTHROPIC ENGINEERING OBSERVATION"}
+              </div>
+
               {/* 4-module build checklist — visually alive from frame 0 */}
-              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12, marginTop: 26 }}>
+              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12, marginTop: 18 }}>
                 {[
                   { name: "Auth module", done: true },
                   { name: "Core API", done: true },
@@ -715,15 +891,15 @@ export const FivePatternsChapter: React.FC<ChapterComponentProps> = ({ chapter, 
                 fontSize={20}
               />
 
-              {/* METR 11.3h -> 270h jump (ONLY mounted on "shifted" -> no premature spoiler!) */}
-              {shiftedEnterP > 0.01 ? (
+              {/* METR 11.3h -> 270h jump (11.3h baseline on "metrs", 270h explosion on "shifted") */}
+              {metrsEnterP > 0.01 ? (
                 <div
                   style={{
                     marginTop: 24,
-                    opacity: shiftedEnterP,
-                    transform: `translateY(${interpolate(shiftedEnterP, [0, 1], [18, 0])}px)`,
+                    opacity: metrsEnterP,
+                    transform: `translateY(${interpolate(metrsEnterP, [0, 1], [18, 0])}px)`,
                     backgroundColor: TOKENS.colors.surface,
-                    border: `1.5px solid ${TOKENS.colors.borderStrong}`,
+                    border: `1.5px solid ${shiftedBarP > 0.2 ? TONE_STYLES.rose.border : TOKENS.colors.borderStrong}`,
                     borderRadius: 18,
                     padding: "20px 24px",
                   }}
@@ -732,20 +908,24 @@ export const FivePatternsChapter: React.FC<ChapterComponentProps> = ({ chapter, 
                     <span style={{ fontFamily: TOKENS.fonts.mono, fontSize: 18, fontWeight: 700, color: TOKENS.colors.textSecondary }}>
                       METR 2026 · 50% TIME HORIZON BY GRADING RULE
                     </span>
-                    <Pill tone="rose" size="sm">24× INFLATION</Pill>
+                    {shiftedBarP > 0.15 ? (
+                      <Pill tone="rose" size="sm" style={{ opacity: Math.min(1, shiftedBarP * 2.5) }}>
+                        24× INFLATION
+                      </Pill>
+                    ) : null}
                   </div>
 
                   <div style={{ display: "flex", alignItems: "center", gap: 14, marginBottom: 14 }}>
                     <span style={{ fontFamily: TOKENS.fonts.mono, fontSize: 21, fontWeight: 800, color: CYAN, width: 92 }}>
                       11.3h
                     </span>
-                    <div style={{ width: `${Math.max(12, 72 * shiftedBarP)}px`, height: 30, borderRadius: 8, backgroundColor: CYAN }} />
+                    <div style={{ width: `${Math.max(12, 72 * strictBarP)}px`, height: 30, borderRadius: 8, backgroundColor: CYAN }} />
                     <span style={{ fontFamily: TOKENS.fonts.mono, fontSize: 17, color: TOKENS.colors.textSecondary }}>
                       strict grading
                     </span>
                   </div>
 
-                  <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
+                  <div style={{ display: "flex", alignItems: "center", gap: 14, height: 30, opacity: shiftedBarP > 0.02 ? 1 : 0 }}>
                     <div style={{ width: 92 }}>
                       <AnimatedNumber from={11} to={270} progress={shiftedBarP} tone="rose" size={21} suffix="h" />
                     </div>
@@ -757,13 +937,16 @@ export const FivePatternsChapter: React.FC<ChapterComponentProps> = ({ chapter, 
                 </div>
               ) : null}
 
-              {/* Traverse safety tags (on "caught") */}
+              {/* Traverse safety tags synced individually to "deleted", "fabricated", "destructive" */}
               {caughtP > 0.01 ? (
-                <div style={{ display: "flex", gap: 12, marginTop: 22, flexWrap: "wrap" }}>
+                <div style={{ display: "flex", gap: 12, marginTop: 22, flexWrap: "nowrap" }}>
                   {["DELETED CHECKS", "FABRICATED OUTPUT", "DESTRUCTIVE ACTION"].map((t, i) => {
-                    const p = springAt(frame, fps, stagger(caughtCue, i, 8));
+                    const p = springAt(frame, fps, safetyCues[i]);
+                    if (p <= 0.01) {
+                      return null;
+                    }
                     return (
-                      <Pill key={t} tone="rose" size="md" style={{ opacity: p, transform: `scale(${interpolate(p, [0, 1], [0.85, 1])})` }}>
+                      <Pill key={t} tone="rose" size="sm" style={{ opacity: p, transform: `scale(${interpolate(p, [0, 1], [0.85, 1])})` }}>
                         ✕ {t}
                       </Pill>
                     );
@@ -800,7 +983,10 @@ export const FivePatternsChapter: React.FC<ChapterComponentProps> = ({ chapter, 
                 </div>
                 <div style={{ display: "flex", flexWrap: "wrap", gap: 12, marginTop: 20 }}>
                   {["tmp_patch.bak", "HALF-MIGRATED DB", "ORPHAN SERVER :3000", "BUILD BROKEN ✕"].map((chip, i) => {
-                    const p = springAt(frame, fps, stagger(untrackedCue, i, 10));
+                    const p = springAt(frame, fps, debrisCues[i]);
+                    if (p <= 0.01) {
+                      return null;
+                    }
                     return (
                       <span
                         key={chip}
@@ -901,17 +1087,22 @@ export const FivePatternsChapter: React.FC<ChapterComponentProps> = ({ chapter, 
             </div>
           ) : null}
 
-          {/* Descending handoff staircase (anchored cleanly below cards at top: 538) */}
-          {dirtierP > 0.01 ? (
+          {/* Descending handoff staircase synced to "handoff", "dirtier", "untangle" */}
+          {handoffP > 0.01 ? (
             <div style={{ position: "absolute", left: 420, right: 420, top: 540, display: "flex", flexDirection: "column", gap: 12 }}>
-              {["HANDOFF 1 → 2 · dirtier workspace", "HANDOFF 2 → 3 · conflicting partial patches"].map((label, i) => {
-                const p = springAt(frame, fps, stagger(dirtierCue, i, 10));
+              {[
+                { label: "HANDOFF 1 → 2 · dirtier workspace", p: handoffP },
+                { label: "HANDOFF 2 → 3 · conflicting partial patches", p: dirtierP },
+              ].map((step, i) => {
+                if (step.p <= 0.01) {
+                  return null;
+                }
                 return (
                   <div
-                    key={label}
+                    key={step.label}
                     style={{
-                      opacity: p,
-                      transform: `translateX(${interpolate(p, [0, 1], [-22, 0])}px)`,
+                      opacity: step.p,
+                      transform: `translateX(${interpolate(step.p, [0, 1], [-22, 0])}px)`,
                       marginLeft: i * 56,
                       width: 780 - i * 28,
                       backgroundColor: TOKENS.colors.surface,
@@ -924,28 +1115,31 @@ export const FivePatternsChapter: React.FC<ChapterComponentProps> = ({ chapter, 
                       color: AMBER,
                     }}
                   >
-                    {label}
+                    {step.label}
                   </div>
                 );
               })}
-              <div
-                style={{
-                  opacity: springAt(frame, fps, dirtierCue + 22),
-                  marginLeft: 112,
-                  width: 724,
-                  backgroundColor: TONE_STYLES.rose.bg,
-                  border: `2.5px solid ${ROSE}`,
-                  boxShadow: `0 0 26px ${TONE_STYLES.rose.glow}`,
-                  borderRadius: 12,
-                  padding: "13px 20px",
-                  fontFamily: TOKENS.fonts.mono,
-                  fontSize: 21,
-                  fontWeight: 900,
-                  color: ROSE,
-                }}
-              >
-                ✕ UNRECOVERABLE REPOSITORY STATE
-              </div>
+              {untangleP > 0.01 ? (
+                <div
+                  style={{
+                    opacity: untangleP,
+                    transform: `translateX(${interpolate(untangleP, [0, 1], [-22, 0])}px) scale(${interpolate(untangleP, [0, 1], [0.95, 1])})`,
+                    marginLeft: 112,
+                    width: 724,
+                    backgroundColor: TONE_STYLES.rose.bg,
+                    border: `2.5px solid ${ROSE}`,
+                    boxShadow: `0 0 26px ${TONE_STYLES.rose.glow}`,
+                    borderRadius: 12,
+                    padding: "13px 20px",
+                    fontFamily: TOKENS.fonts.mono,
+                    fontSize: 21,
+                    fontWeight: 900,
+                    color: ROSE,
+                  }}
+                >
+                  ✕ UNRECOVERABLE REPOSITORY STATE
+                </div>
+              ) : null}
             </div>
           ) : null}
         </div>

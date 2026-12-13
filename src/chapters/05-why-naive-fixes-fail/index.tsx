@@ -24,6 +24,16 @@ const CYAN = TONE_STYLES.cyan.main;
 
 const NEEDLE_IDX = 17; // Step 18 (0-based 17) inside 100-step 20x5 trace
 
+// Cubic bezier evaluator for the replayed derailment spur in P12
+const sampleReplaySpur = (t: number): { x: number; y: number } => {
+  const u = Math.max(0, Math.min(1, t));
+  const inv = 1 - u;
+  return {
+    x: inv * inv * inv * 180 + 3 * inv * inv * u * 390 + 3 * inv * u * u * 480 + u * u * u * 742,
+    y: inv * inv * inv * 74 + 3 * inv * inv * u * 80 + 3 * inv * u * u * 178 + u * u * u * 190,
+  };
+};
+
 export const NaiveFixesChapter: React.FC<ChapterComponentProps> = ({ chapter, clips }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -35,14 +45,21 @@ export const NaiveFixesChapter: React.FC<ChapterComponentProps> = ({ chapter, cl
   // P11 cues
   const reflectionCue = cueFrame(clip11, "reflection", 167, chapter.startFrame);
   const inspectCue = cueFrame(clip11, "inspect", 308, chapter.startFrame);
+  const struggleCue = cueFrame(clip11, "struggle", 386, chapter.startFrame);
+  const traverseCue = cueFrame(clip11, "traverse", 455, chapter.startFrame);
   const pinpointedCue = cueFrame(clip11, "pinpointed", 527, chapter.startFrame);
+  const scoringCue = cueFrame(clip11, "scoring", 655, chapter.startFrame);
   const sprawlingCue = cueFrame(clip11, "sprawling", 760, chapter.startFrame);
   const singleCue = cueFrame(clip11, "single", 813, chapter.startFrame);
 
   // P12 cues
   const snapshotsCue = cueFrame(clip12, "snapshots", 121, chapter.startFrame);
+  const rewindCue = cueFrame(clip12, "rewind", 160, chapter.startFrame, 0);
+  const corruptsCue = cueFrame(clip12, "corrupts", 266, chapter.startFrame);
   const catchCue = cueFrame(clip12, "catch", 327, chapter.startFrame);
   const localCue = cueFrame(clip12, "local", 428, chapter.startFrame);
+  const fiftyCue = cueFrame(clip12, "fifty", 512, chapter.startFrame);
+  const brokenCue = cueFrame(clip12, "broken", 596, chapter.startFrame);
   const policyCue = cueFrame(clip12, "policy", 710, chapter.startFrame);
   const invalidatingCue = cueFrame(clip12, "invalidating", 766, chapter.startFrame);
 
@@ -52,59 +69,71 @@ export const NaiveFixesChapter: React.FC<ChapterComponentProps> = ({ chapter, cl
   // P11 motion
   const reflectionP = springAt(frame, fps, reflectionCue);
   const inspectP = springAt(frame, fps, inspectCue);
-  const pinpointEnterP = springAt(frame, fps, pinpointedCue);
-  const pinpointBarP = progressBetween(frame, pinpointedCue + 6, pinpointedCue + 58);
+  const struggleP = springAt(frame, fps, struggleCue);
+  const traverseP = springAt(frame, fps, traverseCue);
+  const ceilingP = springAt(frame, fps, pinpointedCue);
+  const scoringBarP = progressBetween(frame, scoringCue, scoringCue + 54);
   const sprawlP = springAt(frame, fps, sprawlingCue);
   const singleP = springAt(frame, fps, singleCue);
   const needlePulse = pulse(frame, singleCue, 42);
 
   // P12 motion
-  const snapP = progressBetween(frame, snapshotsCue, snapshotsCue + 54);
+  const snapshotSaved = frame >= snapshotsCue;
+  const snapP = progressBetween(frame, rewindCue, rewindCue + 48);
+  const corruptsP = springAt(frame, fps, corruptsCue);
   const catchP = springAt(frame, fps, catchCue);
   const localP = springAt(frame, fps, localCue);
+  const fiftyP = progressBetween(frame, fiftyCue, fiftyCue + 36);
+  const brokenTierP = springAt(frame, fps, brokenCue);
   const policyP = springAt(frame, fps, policyCue);
   const replayP = progressBetween(frame, invalidatingCue, invalidatingCue + 78);
+  const replayDotT = frame >= invalidatingCue + 12 ? ((frame - (invalidatingCue + 12)) % 68) / 68 : 0;
+  const replayDot = sampleReplaySpur(replayDotT);
 
   return (
     <Stage chapterIndex="05" chapterTitle={chapter.title} tone="amber">
       <Sfx name="pop-in" from={reflectionCue} volume={0.3} />
       <Sfx name="click-subtle" from={inspectCue} volume={0.26} />
-      <Sfx name="thud-low" from={pinpointedCue} volume={0.34} />
+      <Sfx name="slide" from={traverseCue} volume={0.26} />
+      <Sfx name="thud-low" from={pinpointedCue} volume={0.32} />
+      <Sfx name="data-blip" from={scoringCue} volume={0.28} />
       <Sfx name="data-blip" from={sprawlingCue} volume={0.3} />
       <Sfx name="marker-draw" from={singleCue} durationInFrames={40} volume={0.3} />
-      <Sfx name="slide" from={snapshotsCue} volume={0.28} />
+      <Sfx name="click-subtle" from={snapshotsCue} volume={0.26} />
+      <Sfx name="slide" from={rewindCue} volume={0.28} />
       <Sfx name="ping-radar" from={catchCue} volume={0.26} />
-      <Sfx name="pop-in" from={localCue} volume={0.32} />
+      <Sfx name="pop-in" from={localCue} volume={0.3} />
+      <Sfx name="thud-low" from={fiftyCue} volume={0.32} />
       <Sfx name="error-buzz" from={policyCue} volume={0.34} />
       <Sfx name="glitch-short" from={invalidatingCue} volume={0.34} />
 
       {/* ---- P11: Self-Grading Blind Spot ---- */}
       <SceneBeat window={w11}>
         <div style={{ position: "relative", width: 1760, height: 880 }}>
-          {/* Left column (starts centered via translateX 440, glides smoothly to left=40 on "pinpointed") */}
+          {/* Left column (starts centered via translateX 440, glides smoothly to left=40 on "traverse") */}
           <div
             style={{
               position: "absolute",
               left: 40,
               top: 64,
               width: 800,
-              transform: `translateX(${interpolate(pinpointEnterP, [0, 1], [440, 0])}px)`,
+              transform: `translateX(${interpolate(traverseP, [0, 1], [440, 0])}px)`,
             }}
           >
             <Pill tone="amber" size="lg">
               INTUITIVE PATCH 1 · SELF-CRITIQUE &amp; LLM JUDGES
             </Pill>
 
-            {/* Agent + Reflection Loop + Frontier Judge card (always alive from frame 0) */}
+            {/* Agent + Reflection Loop + Frontier Judge card (arch sits cleanly BELOW label!) */}
             <div style={{ marginTop: 24 }}>
               <Card tone="amber" padding={24}>
-                <div style={{ position: "relative", height: 158 }}>
+                <div style={{ position: "relative", height: 172 }}>
                   {/* Agent Box */}
                   <div
                     style={{
                       position: "absolute",
                       left: 16,
-                      top: 44,
+                      top: 62,
                       width: 240,
                       height: 98,
                       borderRadius: 16,
@@ -124,19 +153,19 @@ export const NaiveFixesChapter: React.FC<ChapterComponentProps> = ({ chapter, cl
                     </span>
                   </div>
 
-                  {/* Self-reflection loop SVG curving cleanly OVER Agent + arrow to Judge */}
-                  <svg width={752} height={158} viewBox="0 0 752 158" style={{ position: "absolute", inset: 0 }}>
+                  {/* Self-reflection loop SVG curving cleanly BELOW label & OVER Agent + arrow to Judge */}
+                  <svg width={752} height={172} viewBox="0 0 752 172" style={{ position: "absolute", inset: 0 }}>
                     {reflectionP > 0.01 ? (
                       <>
-                        {/* Self-loop arching over top of Agent box (x: 80 -> 190) */}
+                        {/* Self-loop arching over top of Agent box (peak y ~ 34; label cleanly above at y = 16!) */}
                         <SvgPathDraw
-                          d="M 190 42 C 190 4, 82 4, 82 36"
+                          d="M 190 60 C 190 26, 82 26, 82 54"
                           progress={reflectionP}
                           tone="amber"
                           strokeWidth={3.5}
                         />
                         {reflectionP > 0.85 ? (
-                          <polygon points="75,32 89,32 82,44" fill={AMBER} />
+                          <polygon points="75,49 89,49 82,61" fill={AMBER} />
                         ) : null}
                         <text
                           x={136}
@@ -144,7 +173,7 @@ export const NaiveFixesChapter: React.FC<ChapterComponentProps> = ({ chapter, cl
                           textAnchor="middle"
                           fill={AMBER}
                           fontFamily={TOKENS.fonts.mono}
-                          fontSize={14}
+                          fontSize={15}
                           fontWeight={800}
                           opacity={reflectionP}
                         >
@@ -155,10 +184,10 @@ export const NaiveFixesChapter: React.FC<ChapterComponentProps> = ({ chapter, cl
 
                     {inspectP > 0.01 ? (
                       <>
-                        <SvgLink x1={262} y1={93} x2={466} y2={93} progress={inspectP} tone="cyan" strokeWidth={3} arrow />
+                        <SvgLink x1={262} y1={111} x2={466} y2={111} progress={inspectP} tone="cyan" strokeWidth={3} arrow />
                         <text
                           x={364}
-                          y={78}
+                          y={96}
                           textAnchor="middle"
                           fill={CYAN}
                           fontFamily={TOKENS.fonts.mono}
@@ -178,12 +207,12 @@ export const NaiveFixesChapter: React.FC<ChapterComponentProps> = ({ chapter, cl
                       style={{
                         position: "absolute",
                         left: 472,
-                        top: 44,
+                        top: 62,
                         width: 260,
                         height: 98,
                         borderRadius: 16,
                         backgroundColor: TOKENS.colors.surfaceElevated,
-                        border: `2px solid ${CYAN}`,
+                        border: `2px solid ${struggleP > 0.2 ? ROSE : CYAN}`,
                         display: "flex",
                         flexDirection: "column",
                         alignItems: "center",
@@ -193,27 +222,27 @@ export const NaiveFixesChapter: React.FC<ChapterComponentProps> = ({ chapter, cl
                       }}
                     >
                       <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                        <Search size={20} color={CYAN} />
+                        <Search size={20} color={struggleP > 0.2 ? ROSE : CYAN} />
                         <span style={{ fontFamily: TOKENS.fonts.display, fontSize: 23, fontWeight: 800, color: TOKENS.colors.textPrimary }}>
                           LLM Judge
                         </span>
                       </div>
-                      <span style={{ fontFamily: TOKENS.fonts.mono, fontSize: 15, color: TOKENS.colors.textSecondary, marginTop: 3 }}>
-                        inspects full transcript
+                      <span style={{ fontFamily: TOKENS.fonts.mono, fontSize: 15, color: struggleP > 0.2 ? ROSE : TOKENS.colors.textSecondary, marginTop: 3 }}>
+                        {struggleP > 0.2 ? "struggles on long traces" : "inspects full transcript"}
                       </span>
                     </div>
                   ) : null}
                 </div>
 
-                <div style={{ marginTop: 10, fontFamily: TOKENS.fonts.mono, fontSize: 18, color: TOKENS.colors.textMuted }}>
-                  {inspectP > 0.2
+                <div style={{ marginTop: 10, fontFamily: TOKENS.fonts.mono, fontSize: 18, color: struggleP > 0.2 ? AMBER : TOKENS.colors.textMuted }}>
+                  {struggleP > 0.2
                     ? "both approaches struggle to isolate the earliest silent fault"
                     : "intuitive fix: ask the model to review its own reasoning"}
                 </div>
               </Card>
             </div>
 
-            {/* Transcript CodePanel (enters on "inspect") */}
+            {/* Transcript CodePanel (enters on "inspect", flags hidden fault on "struggle") */}
             {inspectP > 0.01 ? (
               <div
                 style={{
@@ -224,11 +253,15 @@ export const NaiveFixesChapter: React.FC<ChapterComponentProps> = ({ chapter, cl
               >
                 <CodePanel
                   title="trajectory_trace.log · frontier judge scan"
-                  badge="100 STEPS"
-                  tone="amber"
+                  badge={struggleP > 0.2 ? "MISSED ROOT FAULT" : "100 STEPS"}
+                  tone={struggleP > 0.2 ? "rose" : "amber"}
                   lines={[
                     { text: "  step 001 · inspect repo structure ✓", tone: "neutral" },
-                    { text: "  step 018 · silent assumption: schema_v1", tone: "amber", highlight: true },
+                    {
+                      text: "  step 018 · silent assumption: schema_v1",
+                      tone: struggleP > 0.2 ? "rose" : "amber",
+                      highlight: struggleP > 0.2,
+                    },
                     { text: "  step 042 · migration generated from v1", tone: "neutral" },
                     { text: "  step 077 · tests patched to pass", tone: "neutral" },
                     { text: "  step 100 · agent declares “complete”", tone: "neutral" },
@@ -240,16 +273,16 @@ export const NaiveFixesChapter: React.FC<ChapterComponentProps> = ({ chapter, cl
             ) : null}
           </div>
 
-          {/* Right column: Traverse Localization Bars + Compact 20x5 Needle Grid (ONLY mounts on "pinpointed"!) */}
-          {pinpointEnterP > 0.01 ? (
+          {/* Right column: Traverse Localization Bars + Compact 20x5 Needle Grid (mounts on "traverse") */}
+          {traverseP > 0.01 ? (
             <div
               style={{
                 position: "absolute",
                 left: 896,
                 top: 64,
                 width: 824,
-                opacity: pinpointEnterP,
-                transform: `translateX(${interpolate(pinpointEnterP, [0, 1], [48, 0])}px)`,
+                opacity: traverseP,
+                transform: `translateX(${interpolate(traverseP, [0, 1], [48, 0])}px)`,
               }}
             >
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline" }}>
@@ -261,57 +294,78 @@ export const NaiveFixesChapter: React.FC<ChapterComponentProps> = ({ chapter, cl
                 </span>
               </div>
 
-              {/* MeterBars + clean non-colliding 33% ceiling line */}
+              {/* MeterBars + per-track 33% ceiling ticks (ZERO line slicing through labels!) */}
               <div
                 style={{
                   position: "relative",
                   marginTop: 24,
-                  paddingBottom: 34,
+                  paddingBottom: 38,
                   display: "flex",
                   flexDirection: "column",
                   gap: 24,
                 }}
               >
-                <MeterBar
-                  label="Gemini 3.1 Pro · SWE-bench"
-                  percent={26.8 * pinpointBarP}
-                  tone="amber"
-                  valueLabel={`${(26.8 * pinpointBarP).toFixed(1)}%`}
-                />
-                <MeterBar
-                  label="GPT-5.5 · TerminalBench"
-                  percent={32.3 * pinpointBarP}
-                  tone="amber"
-                  valueLabel={`${(32.3 * pinpointBarP).toFixed(1)}%`}
-                />
-                {/* Dashed 33% vertical ceiling line */}
-                <div
-                  style={{
-                    position: "absolute",
-                    left: "33%",
-                    top: 32,
-                    bottom: 24,
-                    borderLeft: `2.5px dashed ${ROSE}`,
-                    opacity: pinpointBarP,
-                  }}
-                />
-                {/* Label positioned cleanly BELOW the bars (zero collision with title!) */}
-                <div
-                  style={{
-                    position: "absolute",
-                    left: "33%",
-                    bottom: 0,
-                    transform: "translateX(-50%)",
-                    fontFamily: TOKENS.fonts.mono,
-                    fontSize: 17,
-                    fontWeight: 800,
-                    color: ROSE,
-                    opacity: pinpointBarP,
-                    whiteSpace: "nowrap",
-                  }}
-                >
-                  ▲ 33% ceiling (1 in 3)
+                <div style={{ position: "relative" }}>
+                  <MeterBar
+                    label="Gemini 3.1 Pro · SWE-bench"
+                    percent={26.8 * scoringBarP}
+                    tone="amber"
+                    valueLabel={scoringBarP > 0.05 ? `${(26.8 * scoringBarP).toFixed(1)}%` : "…"}
+                  />
+                  {ceilingP > 0.01 ? (
+                    <div
+                      style={{
+                        position: "absolute",
+                        left: "33%",
+                        bottom: -4,
+                        height: 36,
+                        borderLeft: `3px dashed ${ROSE}`,
+                        opacity: ceilingP,
+                      }}
+                    />
+                  ) : null}
                 </div>
+
+                <div style={{ position: "relative" }}>
+                  <MeterBar
+                    label="GPT-5.5 · TerminalBench"
+                    percent={32.3 * scoringBarP}
+                    tone="amber"
+                    valueLabel={scoringBarP > 0.05 ? `${(32.3 * scoringBarP).toFixed(1)}%` : "…"}
+                  />
+                  {ceilingP > 0.01 ? (
+                    <div
+                      style={{
+                        position: "absolute",
+                        left: "33%",
+                        bottom: -8,
+                        height: 40,
+                        borderLeft: `3px dashed ${ROSE}`,
+                        opacity: ceilingP,
+                      }}
+                    />
+                  ) : null}
+                </div>
+
+                {/* Ceiling label positioned cleanly BELOW the bars */}
+                {ceilingP > 0.01 ? (
+                  <div
+                    style={{
+                      position: "absolute",
+                      left: "33%",
+                      bottom: 0,
+                      transform: "translateX(-50%)",
+                      fontFamily: TOKENS.fonts.mono,
+                      fontSize: 17,
+                      fontWeight: 800,
+                      color: ROSE,
+                      opacity: ceilingP,
+                      whiteSpace: "nowrap",
+                    }}
+                  >
+                    ▲ 33% ceiling (less than 1 in 3)
+                  </div>
+                ) : null}
               </div>
 
               {/* Compact 20x5 100-step trace grid (height: 174px — fits comfortably inside 880!) */}
@@ -439,8 +493,9 @@ export const NaiveFixesChapter: React.FC<ChapterComponentProps> = ({ chapter, cl
                   width: 280,
                   height: 176,
                   borderRadius: 18,
-                  backgroundColor: TOKENS.colors.surfaceElevated,
-                  border: `2px solid ${TOKENS.colors.borderStrong}`,
+                  backgroundColor: snapshotSaved ? TONE_STYLES.cyan.bg : TOKENS.colors.surfaceElevated,
+                  border: `2px solid ${snapshotSaved ? CYAN : TOKENS.colors.borderStrong}`,
+                  boxShadow: snapshotSaved ? `0 0 22px ${TONE_STYLES.cyan.glow}` : "none",
                   padding: "20px 24px",
                   boxSizing: "border-box",
                   display: "flex",
@@ -454,44 +509,53 @@ export const NaiveFixesChapter: React.FC<ChapterComponentProps> = ({ chapter, cl
                     Git Snapshot
                   </span>
                 </div>
-                <span style={{ fontFamily: TOKENS.fonts.mono, fontSize: 17, color: EMERALD, marginTop: 8 }}>
-                  checkpoint ✓ saved
+                <span style={{ fontFamily: TOKENS.fonts.mono, fontSize: 17, color: snapshotSaved ? EMERALD : TOKENS.colors.textMuted, marginTop: 8 }}>
+                  {snapshotSaved ? "checkpoint ✓ saved" : "ready to snapshot"}
                 </span>
               </div>
             </div>
 
-            {/* Catch alert (enters on "catch" -> bridges to "local") */}
-            {catchP > 0.01 && policyP < 0.05 ? (
-              <div style={{ marginTop: 28, opacity: catchP, transform: `translateY(${interpolate(catchP, [0, 1], [14, 0])}px)` }}>
-                <Pill tone="rose" size="md">
-                  THE CATCH: WHAT IF THE BUG ISN&apos;T IN A FILE?
-                </Pill>
+            {/* File-corruption confirmation -> Catch alert (bridges rewind -> local cleanly!) */}
+            {corruptsP > 0.01 && brokenTierP < 0.05 ? (
+              <div style={{ marginTop: 28, display: "flex", flexDirection: "column", gap: 12, alignItems: "flex-start" }}>
+                <div style={{ opacity: corruptsP, transform: `translateY(${interpolate(corruptsP, [0, 1], [12, 0])}px)` }}>
+                  <Pill tone="emerald" size="md">
+                    ✓ HELPS WHEN A TOOL CALL CORRUPTS A FILE
+                  </Pill>
+                </div>
+                {catchP > 0.01 ? (
+                  <div style={{ opacity: catchP, transform: `translateY(${interpolate(catchP, [0, 1], [14, 0])}px)` }}>
+                    <Pill tone="rose" size="md">
+                      THE CATCH: WHAT IF THE BUG ISN&apos;T IN A FILE?
+                    </Pill>
+                  </div>
+                ) : null}
               </div>
             ) : null}
 
-            {/* Two-tier Plan vs Disk architecture (enters on "policy") */}
-            {policyP > 0.01 ? (
+            {/* Two-tier Plan vs Disk architecture (Disk tier enters on "broken", poisoned Plan tier ignites on "policy") */}
+            {brokenTierP > 0.01 ? (
               <div
                 style={{
                   marginTop: 32,
                   display: "flex",
                   flexDirection: "column",
                   gap: 14,
-                  opacity: policyP,
-                  transform: `translateY(${interpolate(policyP, [0, 1], [20, 0])}px)`,
                 }}
               >
                 <div
                   style={{
                     height: 112,
                     borderRadius: 16,
-                    backgroundColor: TONE_STYLES.rose.bg,
-                    border: `2.5px solid ${ROSE}`,
-                    boxShadow: `0 0 28px ${TONE_STYLES.rose.glow}`,
+                    backgroundColor: policyP > 0.1 ? TONE_STYLES.rose.bg : TOKENS.colors.surface,
+                    border: `2.5px solid ${policyP > 0.1 ? ROSE : TOKENS.colors.border}`,
+                    boxShadow: policyP > 0.1 ? `0 0 28px ${TONE_STYLES.rose.glow}` : "none",
                     padding: "0 26px",
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "space-between",
+                    opacity: policyP,
+                    transform: `translateY(${interpolate(policyP, [0, 1], [18, 0])}px)`,
                   }}
                 >
                   <div>
@@ -506,7 +570,7 @@ export const NaiveFixesChapter: React.FC<ChapterComponentProps> = ({ chapter, cl
                 </div>
 
                 {/* Snapshot boundary line */}
-                <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
+                <div style={{ display: "flex", alignItems: "center", gap: 14, opacity: brokenTierP }}>
                   <div style={{ flex: 1, borderTop: `2px dashed ${CYAN}` }} />
                   <span style={{ fontFamily: TOKENS.fonts.mono, fontSize: 16, fontWeight: 700, color: CYAN }}>
                     CHECKPOINT BOUNDARY (DISK ONLY)
@@ -524,6 +588,8 @@ export const NaiveFixesChapter: React.FC<ChapterComponentProps> = ({ chapter, cl
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "space-between",
+                    opacity: brokenTierP,
+                    transform: `translateY(${interpolate(brokenTierP, [0, 1], [18, 0])}px)`,
                   }}
                 >
                   <div>
@@ -540,7 +606,7 @@ export const NaiveFixesChapter: React.FC<ChapterComponentProps> = ({ chapter, cl
             ) : null}
           </div>
 
-          {/* Right column: 35 vs 56 Breakdown + Replay Rail (ONLY mounts on "local"!) */}
+          {/* Right column: 35 vs 56 Breakdown (35 on "local", 56 expands on "fifty"!) + Replay Rail */}
           {localP > 0.01 ? (
             <div
               style={{
@@ -558,25 +624,27 @@ export const NaiveFixesChapter: React.FC<ChapterComponentProps> = ({ chapter, cl
 
               <StackedBar
                 headerLeft="arXiv:2611.13254 · 95 FAILED RUNS"
-                headerRight="35 vs. 56 split"
+                headerRight={fiftyP > 0.15 ? "35 vs. 56 split" : "35 / 95 fixed"}
                 borderTone="amber"
                 height={146}
                 segments={[
                   { label: "35 FIXED", sublabel: "local rollback", widthPct: 36.8 * localP, tone: "emerald" },
-                  { label: "56 PLAN FAULTS", sublabel: "unchanged policy", widthPct: 58.9 * localP, tone: "rose" },
-                  { label: "4", widthPct: 4.3 * localP, tone: "neutral", dashed: true },
+                  { label: "56 PLAN FAULTS", sublabel: "unchanged policy", widthPct: 58.9 * fiftyP, tone: "rose" },
+                  { label: "4", widthPct: 4.3 * fiftyP, tone: "neutral", dashed: true },
                 ]}
               />
 
               <div style={{ fontFamily: TOKENS.fonts.mono, fontSize: 19, color: TOKENS.colors.textSecondary, marginTop: 14 }}>
-                backups repair corrupted files — not a poisoned plan
+                {fiftyP > 0.2
+                  ? "backups repair corrupted files — not a poisoned plan"
+                  : "local checkpoints only recover 35 of 95 failures"}
               </div>
 
-              {/* Replay Rail (enters on "invalidating") */}
+              {/* Replay Rail (zero text/arc collision + animated derailment packet!) */}
               {replayP > 0.01 ? (
                 <div
                   style={{
-                    marginTop: 42,
+                    marginTop: 36,
                     backgroundColor: TOKENS.colors.surface,
                     border: `1.5px solid ${TONE_STYLES.rose.border}`,
                     borderRadius: 20,
@@ -584,27 +652,56 @@ export const NaiveFixesChapter: React.FC<ChapterComponentProps> = ({ chapter, cl
                     opacity: Math.min(1, replayP * 3),
                   }}
                 >
-                  <div style={{ fontFamily: TOKENS.fonts.mono, fontSize: 19, fontWeight: 800, color: ROSE, marginBottom: 8 }}>
+                  <div style={{ fontFamily: TOKENS.fonts.mono, fontSize: 19, fontWeight: 800, color: ROSE, marginBottom: 6 }}>
                     REPLAY: SAME POISONED PLAN → SAME DERAILMENT
                   </div>
-                  <svg width={776} height={220} viewBox="0 0 776 220">
+                  <svg width={776} height={224} viewBox="0 0 776 224">
                     {/* Main emerald rail */}
-                    <line x1={26} y1={56} x2={750} y2={56} stroke={EMERALD} strokeWidth={6} strokeLinecap="round" opacity={0.45} />
-                    {/* Rewind arc back to Step 18 */}
-                    <path d="M 380 42 C 330 8, 230 8, 190 42" fill="none" stroke={CYAN} strokeWidth={3} strokeDasharray="6 5" />
-                    <text x={285} y={20} textAnchor="middle" fill={CYAN} fontFamily={TOKENS.fonts.mono} fontSize={15} fontWeight={700}>
+                    <line x1={26} y1={74} x2={750} y2={74} stroke={EMERALD} strokeWidth={6} strokeLinecap="round" opacity={0.45} />
+                    {/* Rewind arc back to Step 18 — peaks at y=38, cleanly BELOW "DISK REWOUND" at y=20! */}
+                    <path d="M 380 62 C 330 30, 230 30, 192 62" fill="none" stroke={CYAN} strokeWidth={3} strokeDasharray="6 5" />
+                    <polygon points="186,66 196,52 203,64" fill={CYAN} />
+                    <text x={285} y={20} textAnchor="middle" fill={CYAN} fontFamily={TOKENS.fonts.mono} fontSize={15} fontWeight={800}>
                       DISK REWOUND
                     </text>
 
                     {/* Rewound agent node */}
-                    <circle cx={180} cy={56} r={13} fill={AMBER} stroke={TOKENS.colors.textPrimary} strokeWidth={3} />
-                    <text x={180} y={96} textAnchor="middle" fill={AMBER} fontFamily={TOKENS.fonts.mono} fontSize={17} fontWeight={800}>
+                    <circle cx={180} cy={74} r={13} fill={AMBER} stroke={TOKENS.colors.textPrimary} strokeWidth={3} />
+                    <text x={180} y={114} textAnchor="middle" fill={AMBER} fontFamily={TOKENS.fonts.mono} fontSize={17} fontWeight={800}>
                       SAME PLAN
                     </text>
 
-                    {/* Identical rose derailed spur */}
-                    <SvgPathDraw d="M 180 56 C 390 62, 480 166, 742 178" progress={replayP} tone="rose" strokeWidth={7} />
-                    <text x={556} y={142} textAnchor="middle" fill={ROSE} fontFamily={TOKENS.fonts.mono} fontSize={21} fontWeight={900}>
+                    {/* Identical rose derailed spur + animated travelling packet */}
+                    <SvgPathDraw d="M 180 74 C 390 80, 480 178, 742 190" progress={replayP} tone="rose" strokeWidth={7} />
+                    {frame >= invalidatingCue + 12 ? (
+                      <g opacity={Math.min(1, replayP * 2)}>
+                        <circle cx={replayDot.x} cy={replayDot.y} r={16} fill={TONE_STYLES.rose.glow} />
+                        <circle cx={replayDot.x} cy={replayDot.y} r={7.5} fill={ROSE} stroke={TOKENS.colors.textPrimary} strokeWidth={2} />
+                      </g>
+                    ) : null}
+
+                    {/* Label seated cleanly in wide open pocket above spur & below rail */}
+                    <rect
+                      x={468}
+                      y={96}
+                      width={268}
+                      height={36}
+                      rx={10}
+                      fill={TONE_STYLES.rose.bg}
+                      stroke={ROSE}
+                      strokeWidth={1.6}
+                      opacity={Math.min(1, replayP * 2)}
+                    />
+                    <text
+                      x={602}
+                      y={120}
+                      textAnchor="middle"
+                      fill={ROSE}
+                      fontFamily={TOKENS.fonts.mono}
+                      fontSize={19}
+                      fontWeight={900}
+                      opacity={Math.min(1, replayP * 2)}
+                    >
                       identical derailment ↺
                     </text>
                   </svg>

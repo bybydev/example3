@@ -33,17 +33,22 @@ const pinAt = (n: number) => ({
   y: PLOT_Y0 - Math.pow(0.95, n) * PLOT_H,
 });
 
-const buildCurve = (): { line: string; area: string } => {
+const buildCurve = (): { line: string; area: string; statefulLine: string } => {
   const pts: string[] = [];
+  const statefulPts: string[] = [];
   for (let n = 1; n <= 100; n += 1) {
     const pt = pinAt(n);
     pts.push(`${n === 1 ? "M" : "L"} ${pt.x.toFixed(1)} ${pt.y.toFixed(1)}`);
+    // Steeper correlated stateful decay curve (visual contrast for "fail even faster than textbook independence")
+    const spY = PLOT_Y0 - Math.pow(0.87, n) * PLOT_H;
+    statefulPts.push(`${n === 1 ? "M" : "L"} ${pt.x.toFixed(1)} ${spY.toFixed(1)}`);
   }
   const last = pinAt(100);
   const first = pinAt(1);
   return {
     line: pts.join(" "),
     area: `${pts.join(" ")} L ${last.x.toFixed(1)} ${PLOT_Y0} L ${first.x.toFixed(1)} ${PLOT_Y0} Z`,
+    statefulLine: statefulPts.join(" "),
   };
 };
 const DECAY = buildCurve();
@@ -169,48 +174,62 @@ export const HorizonIllusionChapter: React.FC<ChapterComponentProps> = ({ chapte
 
   // P2 cues
   const metrCue = cueFrame(clip2, "metr", 162, chapter.startFrame);
+  const twelveCue = cueFrame(clip2, "twelve", 217, chapter.startFrame);
   const printCue = cueFrame(clip2, "print", 342, chapter.startFrame);
   const coinCue = cueFrame(clip2, "coin", 464, chapter.startFrame);
   const eightyCue = cueFrame(clip2, "eighty", 563, chapter.startFrame);
   const collapsesCue = cueFrame(clip2, "collapses", 670, chapter.startFrame);
   const messinessCue = cueFrame(clip2, "messiness", 764, chapter.startFrame);
+  const dropsMessyCue = cueFrame(clip2, "drops", 875, chapter.startFrame);
   const celebrateCue = cueFrame(clip2, "celebrate", 957, chapter.startFrame);
 
   // P3 cues
+  const probabilityCue = cueFrame(clip3, "probability", 52, chapter.startFrame);
   const accuracyCue = cueFrame(clip3, "accuracy", 216, chapter.startFrame);
   const dropsCue = cueFrame(clip3, "drops", 372, chapter.startFrame);
   const hundredCue = cueFrame(clip3, "hundred", 444, chapter.startFrame);
+  const fasterCue = cueFrame(clip3, "faster", 592, chapter.startFrame);
   const statefulCue = cueFrame(clip3, "stateful", 691, chapter.startFrame);
   const mutatesCue = cueFrame(clip3, "mutates", 745, chapter.startFrame);
+  const editsCue = cueFrame(clip3, "edits", 777, chapter.startFrame);
+  const injectsCue = cueFrame(clip3, "injects", 827, chapter.startFrame);
   const misstepCue = cueFrame(clip3, "misstep", 965, chapter.startFrame);
 
   const w2 = sceneWindow(frame, b2.start, b2.end);
   const w3 = sceneWindow(frame, b3.start, b3.end, { keepAtEnd: true });
 
   // P2 motion
-  const bar1Grow = progressBetween(frame, b2.start + 12, metrCue + 45);
-  const bar1Height = interpolate(bar1Grow, [0, 1], [110, 12 * PX_PER_HOUR]);
+  const bar1Grow = progressBetween(frame, metrCue, twelveCue + 28);
+  const bar1Height = interpolate(bar1Grow, [0, 1], [130, 12 * PX_PER_HOUR]);
+  const bar1Hours = interpolate(bar1Grow, [0, 1], [3.6, 12]);
   const printP = springAt(frame, fps, printCue);
   const coinP = springAt(frame, fps, coinCue);
   const eightyP = springAt(frame, fps, eightyCue);
   const collapseP = progressBetween(frame, collapsesCue, collapsesCue + 46);
   const messyP = springAt(frame, fps, messinessCue);
+  const messyDropP = progressBetween(frame, dropsMessyCue, dropsMessyCue + 42);
   const stripP = springAt(frame, fps, celebrateCue);
 
   // Self-centering 1 -> 2 -> 3 bar group (slots at 550, 880, 1210; center = 880)
   const barsShiftX =
     interpolate(eightyP, [0, 1], [330, 165]) - interpolate(messyP, [0, 1], [0, 165]);
   const bar2Height = interpolate(collapseP, [0, 1], [12 * PX_PER_HOUR, 1.5 * PX_PER_HOUR]);
-  const bar3Height = interpolate(messyP, [0, 1], [8, 6.4 * PX_PER_HOUR]);
+  const bar2Hours = interpolate(collapseP, [0, 1], [12, 1.5]);
+  const bar3Height = interpolate(messyDropP, [0, 1], [12 * PX_PER_HOUR, 6.4 * PX_PER_HOUR]) * messyP;
+  const bar3Hours = interpolate(messyDropP, [0, 1], [12, 6.4]);
 
   // P3 motion
+  const probP = springAt(frame, fps, probabilityCue);
   const curveP = progressBetween(frame, accuracyCue, accuracyCue + 64);
   const pin20P = springAt(frame, fps, dropsCue);
   const pin100P = springAt(frame, fps, hundredCue);
+  const fasterP = progressBetween(frame, fasterCue, fasterCue + 52);
   const statefulP = springAt(frame, fps, statefulCue);
   const mutatesActive = frame >= mutatesCue && frame < misstepCue;
   const mutPacketP = mutatesActive ? ((frame - mutatesCue) % 52) / 52 : 0;
   const poisonP = springAt(frame, fps, misstepCue);
+  const poisonPacketP = frame >= misstepCue ? ((frame - misstepCue) % 42) / 42 : 0;
+  const stateCardCues = [mutatesCue, editsCue, injectsCue];
 
   // Math column starts perfectly centered in 1760 (width 760 -> left=500) and glides to left=48 on "stateful"
   const mathShiftX = interpolate(statefulP, [0, 1], [452, 0]);
@@ -224,11 +243,13 @@ export const HorizonIllusionChapter: React.FC<ChapterComponentProps> = ({ chapte
       <Sfx name="pop-in" from={printCue} volume={0.3} />
       <Sfx name="click-subtle" from={eightyCue} volume={0.26} />
       <Sfx name="scale-down" from={collapsesCue} volume={0.34} />
-      <Sfx name="thud-low" from={messinessCue} volume={0.34} />
+      <Sfx name="pop-in" from={messinessCue} volume={0.28} />
+      <Sfx name="thud-low" from={dropsMessyCue} volume={0.34} />
       <Sfx name="slide" from={celebrateCue} volume={0.28} />
       <Sfx name="click-subtle" from={accuracyCue} volume={0.28} />
       <Sfx name="data-blip" from={dropsCue} volume={0.3} />
       <Sfx name="data-blip" from={hundredCue} volume={0.3} />
+      <Sfx name="glitch-short" from={fasterCue} durationInFrames={36} volume={0.24} />
       <Sfx name="slide" from={statefulCue} volume={0.28} />
       <Sfx name="error-buzz" from={misstepCue} volume={0.34} />
 
@@ -295,7 +316,7 @@ export const HorizonIllusionChapter: React.FC<ChapterComponentProps> = ({ chapte
               centerX={550}
               height={bar1Height}
               color={EMERALD}
-              label="12 hours"
+              label={bar1Grow >= 0.95 ? "12 hours" : `${bar1Hours.toFixed(1)} hours`}
               sub="Claude Opus 4.6"
               tag={coinP > 0.2 ? "50% SUCCESS · COIN FLIP" : "50% SUCCESS RATE"}
               tagColor={AMBER}
@@ -305,8 +326,8 @@ export const HorizonIllusionChapter: React.FC<ChapterComponentProps> = ({ chapte
 
             {eightyP > 0.01 ? (
               <>
-                {/* Drop indicator line showing 12h -> 1.5h collapse */}
-                {collapseP > 0.2 ? (
+                {/* Drop indicator arrow with masked pill so dashed line never slices text */}
+                {collapseP > 0.15 ? (
                   <svg
                     width={1760}
                     height={880}
@@ -315,21 +336,39 @@ export const HorizonIllusionChapter: React.FC<ChapterComponentProps> = ({ chapte
                   >
                     <line
                       x1={880}
-                      y1={BASELINE_Y - 12 * PX_PER_HOUR + 10}
+                      y1={BASELINE_Y - 12 * PX_PER_HOUR + 54}
                       x2={880}
-                      y2={BASELINE_Y - bar2Height - 66}
+                      y2={BASELINE_Y - bar2Height - 76}
                       stroke={AMBER}
                       strokeWidth={2.5}
                       strokeDasharray="6 6"
-                      opacity={collapseP * 0.7}
+                      opacity={collapseP * 0.8}
+                    />
+                    {collapseP > 0.45 ? (
+                      <polygon
+                        points={`872,${BASELINE_Y - bar2Height - 80} 888,${BASELINE_Y - bar2Height - 80} 880,${BASELINE_Y - bar2Height - 66}`}
+                        fill={AMBER}
+                        opacity={collapseP}
+                      />
+                    ) : null}
+                    <rect
+                      x={786}
+                      y={BASELINE_Y - 12 * PX_PER_HOUR + 12}
+                      width={188}
+                      height={36}
+                      rx={18}
+                      fill={TOKENS.colors.surface}
+                      stroke={AMBER}
+                      strokeWidth={1.8}
+                      opacity={collapseP}
                     />
                     <text
                       x={880}
-                      y={BASELINE_Y - 12 * PX_PER_HOUR + 42}
+                      y={BASELINE_Y - 12 * PX_PER_HOUR + 36}
                       textAnchor="middle"
                       fill={AMBER}
                       fontFamily={TOKENS.fonts.mono}
-                      fontSize={19}
+                      fontSize={18}
                       fontWeight={800}
                       opacity={collapseP}
                     >
@@ -341,7 +380,7 @@ export const HorizonIllusionChapter: React.FC<ChapterComponentProps> = ({ chapte
                   centerX={880}
                   height={bar2Height}
                   color={AMBER}
-                  label={collapseP > 0.35 ? "1.5 hours" : "90 min"}
+                  label={collapseP > 0.9 ? "90 min (1.5h)" : `${bar2Hours.toFixed(1)} hours`}
                   sub="80% reliability bar"
                   tag={collapseP > 0.45 ? "STILL FAILS 1 IN 5" : "RAISING TO 80%"}
                   tagColor={AMBER}
@@ -352,17 +391,43 @@ export const HorizonIllusionChapter: React.FC<ChapterComponentProps> = ({ chapte
             ) : null}
 
             {messyP > 0.01 ? (
-              <HorizonBar
-                centerX={1210}
-                height={bar3Height}
-                color={ROSE}
-                label="~6.4 hours"
-                sub="high-messiness tasks"
-                tag="~50% DROP"
-                tagColor={ROSE}
-                tagOpacity={messyP}
-                opacity={messyP}
-              />
+              <>
+                {messyDropP > 0.15 ? (
+                  <svg
+                    width={1760}
+                    height={880}
+                    viewBox="0 0 1760 880"
+                    style={{ position: "absolute", inset: 0, pointerEvents: "none" }}
+                  >
+                    <line
+                      x1={1210}
+                      y1={BASELINE_Y - 12 * PX_PER_HOUR + 16}
+                      x2={1210}
+                      y2={BASELINE_Y - bar3Height - 76}
+                      stroke={ROSE}
+                      strokeWidth={2.5}
+                      strokeDasharray="6 6"
+                      opacity={messyDropP * 0.75}
+                    />
+                    <polygon
+                      points={`1202,${BASELINE_Y - bar3Height - 80} 1218,${BASELINE_Y - bar3Height - 80} 1210,${BASELINE_Y - bar3Height - 66}`}
+                      fill={ROSE}
+                      opacity={messyDropP}
+                    />
+                  </svg>
+                ) : null}
+                <HorizonBar
+                  centerX={1210}
+                  height={bar3Height}
+                  color={ROSE}
+                  label={messyDropP > 0.85 ? "~6.4 hours" : `${bar3Hours.toFixed(1)} hours`}
+                  sub="ambiguous & legacy tasks"
+                  tag={messyDropP > 0.2 ? "~50% DROP" : "WORKPLACE MESSINESS"}
+                  tagColor={ROSE}
+                  tagOpacity={messyP}
+                  opacity={messyP}
+                />
+              </>
             ) : null}
           </div>
 
@@ -426,16 +491,32 @@ export const HorizonIllusionChapter: React.FC<ChapterComponentProps> = ({ chapte
               transformOrigin: "left top",
             }}
           >
-            <div style={{ display: "flex", alignItems: "center", gap: 22 }}>
+            <div
+              style={{
+                display: "flex",
+                alignItems: "center",
+                gap: 22,
+                transform: `translateY(${interpolate(probP, [0, 1], [10, 0])}px)`,
+              }}
+            >
               <Latex
                 tex={String.raw`P_{\mathrm{all}} \;=\; \textcolor{#34D399}{p}^{\,n}`}
                 display
                 size={62}
                 align="left"
               />
-              <Pill tone="emerald" size="md">
-                p = 0.95 / step
-              </Pill>
+              {curveP > 0.01 ? (
+                <Pill
+                  tone="emerald"
+                  size="md"
+                  style={{
+                    opacity: Math.min(1, curveP * 3),
+                    transform: `scale(${interpolate(Math.min(1, curveP * 3), [0, 1], [0.88, 1])})`,
+                  }}
+                >
+                  p = 0.95 / step
+                </Pill>
+              ) : null}
             </div>
             <div
               style={{
@@ -514,6 +595,38 @@ export const HorizonIllusionChapter: React.FC<ChapterComponentProps> = ({ chapte
                 <path d={DECAY.area} fill={TONE_STYLES.cyan.bg} opacity={curveP * 0.65} />
               ) : null}
               <SvgPathDraw d={DECAY.line} progress={curveP} tone="cyan" strokeWidth={4.5} />
+
+              {/* Steeper real stateful decay curve (on "faster" — bridges gap before "stateful"!) */}
+              {fasterP > 0.01 ? (
+                <g>
+                  <SvgPathDraw d={DECAY.statefulLine} progress={fasterP} tone="rose" strokeWidth={4} />
+                  {fasterP > 0.45 ? (
+                    <g opacity={Math.min(1, (fasterP - 0.45) * 2.5)}>
+                      <rect
+                        x={208}
+                        y={224}
+                        width={260}
+                        height={36}
+                        rx={10}
+                        fill={TOKENS.colors.surface}
+                        stroke={ROSE}
+                        strokeWidth={1.8}
+                      />
+                      <text
+                        x={338}
+                        y={247}
+                        textAnchor="middle"
+                        fill={ROSE}
+                        fontFamily={TOKENS.fonts.mono}
+                        fontSize={17}
+                        fontWeight={800}
+                      >
+                        real stateful agents ↓
+                      </text>
+                    </g>
+                  ) : null}
+                </g>
+              ) : null}
 
               {/* n = 20 pin (on "drops") */}
               {pin20P > 0.01 ? (
@@ -612,7 +725,7 @@ export const HorizonIllusionChapter: React.FC<ChapterComponentProps> = ({ chapte
                           dashed={!poisoned}
                           arrow
                         />
-                        {mutatesActive ? (
+                        {mutatesActive && frame >= stateCardCues[edge.idx] ? (
                           <SvgPacket
                             x1={edge.x1}
                             y1={98}
@@ -620,6 +733,17 @@ export const HorizonIllusionChapter: React.FC<ChapterComponentProps> = ({ chapte
                             y2={224}
                             progress={(mutPacketP + idx * 0.22) % 1}
                             tone="cyan"
+                            radius={7}
+                          />
+                        ) : null}
+                        {poisoned ? (
+                          <SvgPacket
+                            x1={edge.x1}
+                            y1={98}
+                            x2={edge.x2}
+                            y2={224}
+                            progress={(poisonPacketP + idx * 0.25) % 1}
+                            tone="rose"
                             radius={7}
                           />
                         ) : null}
@@ -680,6 +804,7 @@ export const HorizonIllusionChapter: React.FC<ChapterComponentProps> = ({ chapte
 
                 {/* 3 Non-overlapping Shared State cards (x = 20, 298, 576; width = 244; 34px gaps) */}
                 {STATE_CARDS.map(({ label, sub, x, Icon }, i) => {
+                  const activeLit = frame >= stateCardCues[i];
                   const poisoned = frame >= stagger(misstepCue + 4, i, 7);
                   return (
                     <div
@@ -691,9 +816,19 @@ export const HorizonIllusionChapter: React.FC<ChapterComponentProps> = ({ chapte
                         width: 244,
                         height: 112,
                         borderRadius: 16,
-                        backgroundColor: poisoned ? TONE_STYLES.rose.bg : TOKENS.colors.surface,
-                        border: `2.5px solid ${poisoned ? ROSE : TOKENS.colors.borderStrong}`,
-                        boxShadow: poisoned ? `0 0 24px ${TONE_STYLES.rose.glow}` : "none",
+                        backgroundColor: poisoned
+                          ? TONE_STYLES.rose.bg
+                          : activeLit
+                            ? TONE_STYLES.cyan.bg
+                            : TOKENS.colors.surface,
+                        border: `2.5px solid ${
+                          poisoned ? ROSE : activeLit ? CYAN : TOKENS.colors.borderStrong
+                        }`,
+                        boxShadow: poisoned
+                          ? `0 0 24px ${TONE_STYLES.rose.glow}`
+                          : activeLit
+                            ? `0 0 18px ${TONE_STYLES.cyan.glow}`
+                            : "none",
                         display: "flex",
                         flexDirection: "column",
                         alignItems: "center",
