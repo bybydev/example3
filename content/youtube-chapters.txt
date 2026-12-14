@@ -1,3 +1,6 @@
 00:00 Hook
-00:07 Main Point
-00:17 Outro
+00:32 Why Giant Context Windows Still Rot
+01:59 The Compaction Ladder
+04:04 The Hidden Trap: Compaction vs. the KV Cache
+05:26 Beyond Compaction: Disk Anchors & Subagents
+06:19 The 4-Rule Playbook & Outro

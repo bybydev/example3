@@ -1,0 +1,1081 @@
+{
+  "audio": "006.does-something-that.mp3",
+  "paragraph": 6,
+  "text": "Does something that simple really beat asking a model to summarize the past? In a paper called the complexity trap, JetBrains researchers tested both methods on coding benchmarks. Simple observation masking cut costs roughly in half and matched or slightly beat full model summarization. Why? Because written summaries tend to smooth over subtle failures, erasing the clues that keep an agent from repeating mistakes. On its developer platform, Anthropic reported similar gains, where clearing stale tool results alongside persistent memory slashed token usage by eighty four percent and lifted task performance by thirty nine percent.",
+  "transcript": "Does something that simple really beat asking a model to summarize the past? In a paper called The Complexity Trap, JetBrains researchers tested both methods on coding benchmarks. Simple observation masking cut costs roughly in half and matched or slightly beat full model summarization. Why? Because written summaries tend to smooth over subtle failures, erasing the clues that keep an agent from repeating mistakes. On its developer platform, Anthropic reported similar gains, where clearing stale tool results alongside persistent memory slash token usage by by 84% and lifted task performance by 39%.",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 3
+    }
+  ],
+  "duration": 33.32,
+  "failed_words": 3,
+  "failures": [
+    {
+      "index": 80,
+      "word": "slashed",
+      "match": "approx",
+      "heard": "slash",
+      "start": 28.46
+    },
+    {
+      "index": 84,
+      "word": "eighty",
+      "match": "approx",
+      "heard": "by 84",
+      "start": 29.82
+    },
+    {
+      "index": 85,
+      "word": "four",
+      "match": "approx",
+      "heard": "by 84",
+      "start": 30.02
+    }
+  ],
+  "extra_heard": [],
+  "words": [
+    {
+      "word": "Does",
+      "start": 0.0,
+      "end": 0.24,
+      "match": "exact"
+    },
+    {
+      "word": "something",
+      "start": 0.24,
+      "end": 0.48,
+      "match": "exact"
+    },
+    {
+      "word": "that",
+      "start": 0.48,
+      "end": 0.66,
+      "match": "exact"
+    },
+    {
+      "word": "simple",
+      "start": 0.66,
+      "end": 0.96,
+      "match": "exact"
+    },
+    {
+      "word": "really",
+      "start": 0.96,
+      "end": 1.24,
+      "match": "exact"
+    },
+    {
+      "word": "beat",
+      "start": 1.24,
+      "end": 1.52,
+      "match": "exact"
+    },
+    {
+      "word": "asking",
+      "start": 1.52,
+      "end": 1.8,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 1.8,
+      "end": 2.02,
+      "match": "exact"
+    },
+    {
+      "word": "model",
+      "start": 2.02,
+      "end": 2.22,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 2.22,
+      "end": 2.36,
+      "match": "exact"
+    },
+    {
+      "word": "summarize",
+      "start": 2.36,
+      "end": 2.64,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 2.64,
+      "end": 2.88,
+      "match": "exact"
+    },
+    {
+      "word": "past?",
+      "start": 2.88,
+      "end": 3.08,
+      "match": "exact"
+    },
+    {
+      "word": "In",
+      "start": 3.42,
+      "end": 3.88,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 3.88,
+      "end": 3.98,
+      "match": "exact"
+    },
+    {
+      "word": "paper",
+      "start": 3.98,
+      "end": 4.2,
+      "match": "exact"
+    },
+    {
+      "word": "called",
+      "start": 4.2,
+      "end": 4.44,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 4.44,
+      "end": 4.6,
+      "match": "exact"
+    },
+    {
+      "word": "complexity",
+      "start": 4.6,
+      "end": 5.14,
+      "match": "exact"
+    },
+    {
+      "word": "trap,",
+      "start": 5.14,
+      "end": 5.4,
+      "match": "exact"
+    },
+    {
+      "word": "JetBrains",
+      "start": 5.7,
+      "end": 6.26,
+      "match": "exact"
+    },
+    {
+      "word": "researchers",
+      "start": 6.26,
+      "end": 6.58,
+      "match": "exact"
+    },
+    {
+      "word": "tested",
+      "start": 6.58,
+      "end": 7.18,
+      "match": "exact"
+    },
+    {
+      "word": "both",
+      "start": 7.18,
+      "end": 7.46,
+      "match": "exact"
+    },
+    {
+      "word": "methods",
+      "start": 7.46,
+      "end": 7.84,
+      "match": "exact"
+    },
+    {
+      "word": "on",
+      "start": 7.84,
+      "end": 8.08,
+      "match": "exact"
+    },
+    {
+      "word": "coding",
+      "start": 8.08,
+      "end": 8.38,
+      "match": "exact"
+    },
+    {
+      "word": "benchmarks.",
+      "start": 8.38,
+      "end": 8.8,
+      "match": "exact"
+    },
+    {
+      "word": "Simple",
+      "start": 9.38,
+      "end": 9.88,
+      "match": "exact"
+    },
+    {
+      "word": "observation",
+      "start": 9.88,
+      "end": 10.26,
+      "match": "exact"
+    },
+    {
+      "word": "masking",
+      "start": 10.26,
+      "end": 10.74,
+      "match": "exact"
+    },
+    {
+      "word": "cut",
+      "start": 10.74,
+      "end": 11.08,
+      "match": "exact"
+    },
+    {
+      "word": "costs",
+      "start": 11.08,
+      "end": 11.44,
+      "match": "exact"
+    },
+    {
+      "word": "roughly",
+      "start": 11.44,
+      "end": 11.78,
+      "match": "exact"
+    },
+    {
+      "word": "in",
+      "start": 11.78,
+      "end": 11.96,
+      "match": "exact"
+    },
+    {
+      "word": "half",
+      "start": 11.96,
+      "end": 12.22,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 12.22,
+      "end": 12.76,
+      "match": "exact"
+    },
+    {
+      "word": "matched",
+      "start": 12.76,
+      "end": 13.12,
+      "match": "exact"
+    },
+    {
+      "word": "or",
+      "start": 13.12,
+      "end": 13.28,
+      "match": "exact"
+    },
+    {
+      "word": "slightly",
+      "start": 13.28,
+      "end": 13.52,
+      "match": "exact"
+    },
+    {
+      "word": "beat",
+      "start": 13.52,
+      "end": 13.86,
+      "match": "exact"
+    },
+    {
+      "word": "full",
+      "start": 13.86,
+      "end": 14.04,
+      "match": "exact"
+    },
+    {
+      "word": "model",
+      "start": 14.04,
+      "end": 14.3,
+      "match": "exact"
+    },
+    {
+      "word": "summarization.",
+      "start": 14.3,
+      "end": 14.96,
+      "match": "exact"
+    },
+    {
+      "word": "Why?",
+      "start": 15.24,
+      "end": 15.8,
+      "match": "exact"
+    },
+    {
+      "word": "Because",
+      "start": 16.14,
+      "end": 16.7,
+      "match": "exact"
+    },
+    {
+      "word": "written",
+      "start": 16.7,
+      "end": 16.96,
+      "match": "exact"
+    },
+    {
+      "word": "summaries",
+      "start": 16.96,
+      "end": 17.42,
+      "match": "exact"
+    },
+    {
+      "word": "tend",
+      "start": 17.42,
+      "end": 17.64,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 17.64,
+      "end": 17.82,
+      "match": "exact"
+    },
+    {
+      "word": "smooth",
+      "start": 17.82,
+      "end": 18.1,
+      "match": "exact"
+    },
+    {
+      "word": "over",
+      "start": 18.1,
+      "end": 18.34,
+      "match": "exact"
+    },
+    {
+      "word": "subtle",
+      "start": 18.34,
+      "end": 18.62,
+      "match": "exact"
+    },
+    {
+      "word": "failures,",
+      "start": 18.62,
+      "end": 19.04,
+      "match": "exact"
+    },
+    {
+      "word": "erasing",
+      "start": 19.3,
+      "end": 19.84,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 19.84,
+      "end": 19.98,
+      "match": "exact"
+    },
+    {
+      "word": "clues",
+      "start": 19.98,
+      "end": 20.24,
+      "match": "exact"
+    },
+    {
+      "word": "that",
+      "start": 20.24,
+      "end": 20.42,
+      "match": "exact"
+    },
+    {
+      "word": "keep",
+      "start": 20.42,
+      "end": 20.58,
+      "match": "exact"
+    },
+    {
+      "word": "an",
+      "start": 20.58,
+      "end": 20.72,
+      "match": "exact"
+    },
+    {
+      "word": "agent",
+      "start": 20.72,
+      "end": 20.96,
+      "match": "exact"
+    },
+    {
+      "word": "from",
+      "start": 20.96,
+      "end": 21.14,
+      "match": "exact"
+    },
+    {
+      "word": "repeating",
+      "start": 21.14,
+      "end": 21.38,
+      "match": "exact"
+    },
+    {
+      "word": "mistakes.",
+      "start": 21.38,
+      "end": 21.74,
+      "match": "exact"
+    },
+    {
+      "word": "On",
+      "start": 22.3,
+      "end": 22.86,
+      "match": "exact"
+    },
+    {
+      "word": "its",
+      "start": 22.86,
+      "end": 23.02,
+      "match": "exact"
+    },
+    {
+      "word": "developer",
+      "start": 23.02,
+      "end": 23.28,
+      "match": "exact"
+    },
+    {
+      "word": "platform,",
+      "start": 23.28,
+      "end": 23.76,
+      "match": "exact"
+    },
+    {
+      "word": "Anthropic",
+      "start": 23.98,
+      "end": 24.36,
+      "match": "exact"
+    },
+    {
+      "word": "reported",
+      "start": 24.36,
+      "end": 24.7,
+      "match": "exact"
+    },
+    {
+      "word": "similar",
+      "start": 24.7,
+      "end": 25.02,
+      "match": "exact"
+    },
+    {
+      "word": "gains,",
+      "start": 25.02,
+      "end": 25.5,
+      "match": "exact"
+    },
+    {
+      "word": "where",
+      "start": 25.64,
+      "end": 25.98,
+      "match": "exact"
+    },
+    {
+      "word": "clearing",
+      "start": 25.98,
+      "end": 26.28,
+      "match": "exact"
+    },
+    {
+      "word": "stale",
+      "start": 26.28,
+      "end": 26.6,
+      "match": "exact"
+    },
+    {
+      "word": "tool",
+      "start": 26.6,
+      "end": 26.8,
+      "match": "exact"
+    },
+    {
+      "word": "results",
+      "start": 26.8,
+      "end": 27.12,
+      "match": "exact"
+    },
+    {
+      "word": "alongside",
+      "start": 27.12,
+      "end": 27.46,
+      "match": "exact"
+    },
+    {
+      "word": "persistent",
+      "start": 27.46,
+      "end": 28.02,
+      "match": "exact"
+    },
+    {
+      "word": "memory",
+      "start": 28.02,
+      "end": 28.46,
+      "match": "exact"
+    },
+    {
+      "word": "slashed",
+      "start": 28.46,
+      "end": 28.8,
+      "match": "approx",
+      "heard": "slash"
+    },
+    {
+      "word": "token",
+      "start": 28.8,
+      "end": 29.14,
+      "match": "exact"
+    },
+    {
+      "word": "usage",
+      "start": 29.14,
+      "end": 29.5,
+      "match": "exact"
+    },
+    {
+      "word": "by",
+      "start": 29.5,
+      "end": 29.82,
+      "match": "exact"
+    },
+    {
+      "word": "eighty",
+      "start": 29.82,
+      "end": 30.02,
+      "match": "approx",
+      "heard": "by 84"
+    },
+    {
+      "word": "four",
+      "start": 30.02,
+      "end": 30.12,
+      "match": "approx",
+      "heard": "by 84"
+    },
+    {
+      "word": "percent",
+      "start": 30.12,
+      "end": 30.4,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 30.4,
+      "end": 30.8,
+      "match": "exact"
+    },
+    {
+      "word": "lifted",
+      "start": 30.8,
+      "end": 31.22,
+      "match": "exact"
+    },
+    {
+      "word": "task",
+      "start": 31.22,
+      "end": 31.5,
+      "match": "exact"
+    },
+    {
+      "word": "performance",
+      "start": 31.5,
+      "end": 31.96,
+      "match": "exact"
+    },
+    {
+      "word": "by",
+      "start": 31.96,
+      "end": 32.22,
+      "match": "exact"
+    },
+    {
+      "word": "thirty",
+      "start": 32.22,
+      "end": 32.393,
+      "match": "exact"
+    },
+    {
+      "word": "nine",
+      "start": 32.393,
+      "end": 32.48,
+      "match": "exact"
+    },
+    {
+      "word": "percent.",
+      "start": 32.48,
+      "end": 32.74,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "Does",
+      "start": 0.0,
+      "end": 0.24
+    },
+    {
+      "word": "something",
+      "start": 0.24,
+      "end": 0.48
+    },
+    {
+      "word": "that",
+      "start": 0.48,
+      "end": 0.66
+    },
+    {
+      "word": "simple",
+      "start": 0.66,
+      "end": 0.96
+    },
+    {
+      "word": "really",
+      "start": 0.96,
+      "end": 1.24
+    },
+    {
+      "word": "beat",
+      "start": 1.24,
+      "end": 1.52
+    },
+    {
+      "word": "asking",
+      "start": 1.52,
+      "end": 1.8
+    },
+    {
+      "word": "a",
+      "start": 1.8,
+      "end": 2.02
+    },
+    {
+      "word": "model",
+      "start": 2.02,
+      "end": 2.22
+    },
+    {
+      "word": "to",
+      "start": 2.22,
+      "end": 2.36
+    },
+    {
+      "word": "summarize",
+      "start": 2.36,
+      "end": 2.64
+    },
+    {
+      "word": "the",
+      "start": 2.64,
+      "end": 2.88
+    },
+    {
+      "word": "past?",
+      "start": 2.88,
+      "end": 3.08
+    },
+    {
+      "word": "In",
+      "start": 3.42,
+      "end": 3.88
+    },
+    {
+      "word": "a",
+      "start": 3.88,
+      "end": 3.98
+    },
+    {
+      "word": "paper",
+      "start": 3.98,
+      "end": 4.2
+    },
+    {
+      "word": "called",
+      "start": 4.2,
+      "end": 4.44
+    },
+    {
+      "word": "The",
+      "start": 4.44,
+      "end": 4.6
+    },
+    {
+      "word": "Complexity",
+      "start": 4.6,
+      "end": 5.14
+    },
+    {
+      "word": "Trap,",
+      "start": 5.14,
+      "end": 5.4
+    },
+    {
+      "word": "JetBrains",
+      "start": 5.7,
+      "end": 6.26
+    },
+    {
+      "word": "researchers",
+      "start": 6.26,
+      "end": 6.58
+    },
+    {
+      "word": "tested",
+      "start": 6.58,
+      "end": 7.18
+    },
+    {
+      "word": "both",
+      "start": 7.18,
+      "end": 7.46
+    },
+    {
+      "word": "methods",
+      "start": 7.46,
+      "end": 7.84
+    },
+    {
+      "word": "on",
+      "start": 7.84,
+      "end": 8.08
+    },
+    {
+      "word": "coding",
+      "start": 8.08,
+      "end": 8.38
+    },
+    {
+      "word": "benchmarks.",
+      "start": 8.38,
+      "end": 8.8
+    },
+    {
+      "word": "Simple",
+      "start": 9.38,
+      "end": 9.88
+    },
+    {
+      "word": "observation",
+      "start": 9.88,
+      "end": 10.26
+    },
+    {
+      "word": "masking",
+      "start": 10.26,
+      "end": 10.74
+    },
+    {
+      "word": "cut",
+      "start": 10.74,
+      "end": 11.08
+    },
+    {
+      "word": "costs",
+      "start": 11.08,
+      "end": 11.44
+    },
+    {
+      "word": "roughly",
+      "start": 11.44,
+      "end": 11.78
+    },
+    {
+      "word": "in",
+      "start": 11.78,
+      "end": 11.96
+    },
+    {
+      "word": "half",
+      "start": 11.96,
+      "end": 12.22
+    },
+    {
+      "word": "and",
+      "start": 12.22,
+      "end": 12.76
+    },
+    {
+      "word": "matched",
+      "start": 12.76,
+      "end": 13.12
+    },
+    {
+      "word": "or",
+      "start": 13.12,
+      "end": 13.28
+    },
+    {
+      "word": "slightly",
+      "start": 13.28,
+      "end": 13.52
+    },
+    {
+      "word": "beat",
+      "start": 13.52,
+      "end": 13.86
+    },
+    {
+      "word": "full",
+      "start": 13.86,
+      "end": 14.04
+    },
+    {
+      "word": "model",
+      "start": 14.04,
+      "end": 14.3
+    },
+    {
+      "word": "summarization.",
+      "start": 14.3,
+      "end": 14.96
+    },
+    {
+      "word": "Why?",
+      "start": 15.24,
+      "end": 15.8
+    },
+    {
+      "word": "Because",
+      "start": 16.14,
+      "end": 16.7
+    },
+    {
+      "word": "written",
+      "start": 16.7,
+      "end": 16.96
+    },
+    {
+      "word": "summaries",
+      "start": 16.96,
+      "end": 17.42
+    },
+    {
+      "word": "tend",
+      "start": 17.42,
+      "end": 17.64
+    },
+    {
+      "word": "to",
+      "start": 17.64,
+      "end": 17.82
+    },
+    {
+      "word": "smooth",
+      "start": 17.82,
+      "end": 18.1
+    },
+    {
+      "word": "over",
+      "start": 18.1,
+      "end": 18.34
+    },
+    {
+      "word": "subtle",
+      "start": 18.34,
+      "end": 18.62
+    },
+    {
+      "word": "failures,",
+      "start": 18.62,
+      "end": 19.04
+    },
+    {
+      "word": "erasing",
+      "start": 19.3,
+      "end": 19.84
+    },
+    {
+      "word": "the",
+      "start": 19.84,
+      "end": 19.98
+    },
+    {
+      "word": "clues",
+      "start": 19.98,
+      "end": 20.24
+    },
+    {
+      "word": "that",
+      "start": 20.24,
+      "end": 20.42
+    },
+    {
+      "word": "keep",
+      "start": 20.42,
+      "end": 20.58
+    },
+    {
+      "word": "an",
+      "start": 20.58,
+      "end": 20.72
+    },
+    {
+      "word": "agent",
+      "start": 20.72,
+      "end": 20.96
+    },
+    {
+      "word": "from",
+      "start": 20.96,
+      "end": 21.14
+    },
+    {
+      "word": "repeating",
+      "start": 21.14,
+      "end": 21.38
+    },
+    {
+      "word": "mistakes.",
+      "start": 21.38,
+      "end": 21.74
+    },
+    {
+      "word": "On",
+      "start": 22.3,
+      "end": 22.86
+    },
+    {
+      "word": "its",
+      "start": 22.86,
+      "end": 23.02
+    },
+    {
+      "word": "developer",
+      "start": 23.02,
+      "end": 23.28
+    },
+    {
+      "word": "platform,",
+      "start": 23.28,
+      "end": 23.76
+    },
+    {
+      "word": "Anthropic",
+      "start": 23.98,
+      "end": 24.36
+    },
+    {
+      "word": "reported",
+      "start": 24.36,
+      "end": 24.7
+    },
+    {
+      "word": "similar",
+      "start": 24.7,
+      "end": 25.02
+    },
+    {
+      "word": "gains,",
+      "start": 25.02,
+      "end": 25.5
+    },
+    {
+      "word": "where",
+      "start": 25.64,
+      "end": 25.98
+    },
+    {
+      "word": "clearing",
+      "start": 25.98,
+      "end": 26.28
+    },
+    {
+      "word": "stale",
+      "start": 26.28,
+      "end": 26.6
+    },
+    {
+      "word": "tool",
+      "start": 26.6,
+      "end": 26.8
+    },
+    {
+      "word": "results",
+      "start": 26.8,
+      "end": 27.12
+    },
+    {
+      "word": "alongside",
+      "start": 27.12,
+      "end": 27.46
+    },
+    {
+      "word": "persistent",
+      "start": 27.46,
+      "end": 28.02
+    },
+    {
+      "word": "memory",
+      "start": 28.02,
+      "end": 28.46
+    },
+    {
+      "word": "slash",
+      "start": 28.46,
+      "end": 28.8
+    },
+    {
+      "word": "token",
+      "start": 28.8,
+      "end": 29.14
+    },
+    {
+      "word": "usage",
+      "start": 29.14,
+      "end": 29.5
+    },
+    {
+      "word": "by",
+      "start": 29.5,
+      "end": 29.82
+    },
+    {
+      "word": "by",
+      "start": 29.82,
+      "end": 29.9
+    },
+    {
+      "word": "84",
+      "start": 29.9,
+      "end": 30.12
+    },
+    {
+      "word": "%",
+      "start": 30.12,
+      "end": 30.4
+    },
+    {
+      "word": "and",
+      "start": 30.4,
+      "end": 30.8
+    },
+    {
+      "word": "lifted",
+      "start": 30.8,
+      "end": 31.22
+    },
+    {
+      "word": "task",
+      "start": 31.22,
+      "end": 31.5
+    },
+    {
+      "word": "performance",
+      "start": 31.5,
+      "end": 31.96
+    },
+    {
+      "word": "by",
+      "start": 31.96,
+      "end": 32.22
+    },
+    {
+      "word": "39%.",
+      "start": 32.22,
+      "end": 32.74
+    }
+  ]
+}

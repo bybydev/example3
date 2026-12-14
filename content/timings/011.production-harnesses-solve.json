@@ -1,0 +1,866 @@
+{
+  "audio": "011.production-harnesses-solve.mp3",
+  "paragraph": 11,
+  "text": "Production harnesses solve this tension with discipline. First, they freeze the system prompt and full tool definitions at the very front so the base prefix never shifts. Next, they keep the working transcript strictly additive across turns, letting the model ride a warm cache near ninety percent hit rates. Compaction happens only in deliberate bursts once the context crosses a chosen threshold, paying a single cache rebuild cost to buy dozens of fast, cheap turns afterward.",
+  "transcript": "Production harnesses solve this tension with discipline. First, they freeze the system prompt and full tool definitions at the very front so the base prefix never shifts. Next, they keep the working transcript strictly additive across turns, letting the model write a warm cache near 90% hit rates. Compaction happens only in deliberate bursts once the context crosses a chosen threshold, paying a single cache rebuild cost to buy dozens of fast, cheap turns afterward.",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 1
+    }
+  ],
+  "duration": 24.36,
+  "failed_words": 1,
+  "failures": [
+    {
+      "index": 40,
+      "word": "ride",
+      "match": "approx",
+      "heard": "write",
+      "start": 12.34
+    }
+  ],
+  "extra_heard": [],
+  "words": [
+    {
+      "word": "Production",
+      "start": 0.0,
+      "end": 0.46,
+      "match": "exact"
+    },
+    {
+      "word": "harnesses",
+      "start": 0.46,
+      "end": 1.02,
+      "match": "exact"
+    },
+    {
+      "word": "solve",
+      "start": 1.02,
+      "end": 1.18,
+      "match": "exact"
+    },
+    {
+      "word": "this",
+      "start": 1.18,
+      "end": 1.4,
+      "match": "exact"
+    },
+    {
+      "word": "tension",
+      "start": 1.4,
+      "end": 1.68,
+      "match": "exact"
+    },
+    {
+      "word": "with",
+      "start": 1.68,
+      "end": 1.9,
+      "match": "exact"
+    },
+    {
+      "word": "discipline.",
+      "start": 1.9,
+      "end": 2.24,
+      "match": "exact"
+    },
+    {
+      "word": "First,",
+      "start": 2.5,
+      "end": 2.9,
+      "match": "exact"
+    },
+    {
+      "word": "they",
+      "start": 3.12,
+      "end": 3.4,
+      "match": "exact"
+    },
+    {
+      "word": "freeze",
+      "start": 3.4,
+      "end": 3.66,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 3.66,
+      "end": 3.84,
+      "match": "exact"
+    },
+    {
+      "word": "system",
+      "start": 3.84,
+      "end": 4.12,
+      "match": "exact"
+    },
+    {
+      "word": "prompt",
+      "start": 4.12,
+      "end": 4.38,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 4.38,
+      "end": 4.68,
+      "match": "exact"
+    },
+    {
+      "word": "full",
+      "start": 4.68,
+      "end": 4.86,
+      "match": "exact"
+    },
+    {
+      "word": "tool",
+      "start": 4.86,
+      "end": 5.08,
+      "match": "exact"
+    },
+    {
+      "word": "definitions",
+      "start": 5.08,
+      "end": 5.56,
+      "match": "exact"
+    },
+    {
+      "word": "at",
+      "start": 5.56,
+      "end": 5.88,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 5.88,
+      "end": 5.94,
+      "match": "exact"
+    },
+    {
+      "word": "very",
+      "start": 5.94,
+      "end": 6.14,
+      "match": "exact"
+    },
+    {
+      "word": "front",
+      "start": 6.14,
+      "end": 6.44,
+      "match": "exact"
+    },
+    {
+      "word": "so",
+      "start": 6.44,
+      "end": 6.62,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 6.62,
+      "end": 6.72,
+      "match": "exact"
+    },
+    {
+      "word": "base",
+      "start": 6.72,
+      "end": 6.9,
+      "match": "exact"
+    },
+    {
+      "word": "prefix",
+      "start": 6.9,
+      "end": 7.14,
+      "match": "exact"
+    },
+    {
+      "word": "never",
+      "start": 7.14,
+      "end": 7.44,
+      "match": "exact"
+    },
+    {
+      "word": "shifts.",
+      "start": 7.44,
+      "end": 7.76,
+      "match": "exact"
+    },
+    {
+      "word": "Next,",
+      "start": 8.04,
+      "end": 8.52,
+      "match": "exact"
+    },
+    {
+      "word": "they",
+      "start": 8.74,
+      "end": 8.96,
+      "match": "exact"
+    },
+    {
+      "word": "keep",
+      "start": 8.96,
+      "end": 9.16,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 9.16,
+      "end": 9.26,
+      "match": "exact"
+    },
+    {
+      "word": "working",
+      "start": 9.26,
+      "end": 9.48,
+      "match": "exact"
+    },
+    {
+      "word": "transcript",
+      "start": 9.48,
+      "end": 9.96,
+      "match": "exact"
+    },
+    {
+      "word": "strictly",
+      "start": 9.96,
+      "end": 10.18,
+      "match": "exact"
+    },
+    {
+      "word": "additive",
+      "start": 10.18,
+      "end": 10.7,
+      "match": "exact"
+    },
+    {
+      "word": "across",
+      "start": 10.7,
+      "end": 11.0,
+      "match": "exact"
+    },
+    {
+      "word": "turns,",
+      "start": 11.0,
+      "end": 11.42,
+      "match": "exact"
+    },
+    {
+      "word": "letting",
+      "start": 11.6,
+      "end": 11.96,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 11.96,
+      "end": 12.08,
+      "match": "exact"
+    },
+    {
+      "word": "model",
+      "start": 12.08,
+      "end": 12.34,
+      "match": "exact"
+    },
+    {
+      "word": "ride",
+      "start": 12.34,
+      "end": 12.52,
+      "match": "approx",
+      "heard": "write"
+    },
+    {
+      "word": "a",
+      "start": 12.52,
+      "end": 12.64,
+      "match": "exact"
+    },
+    {
+      "word": "warm",
+      "start": 12.64,
+      "end": 12.82,
+      "match": "exact"
+    },
+    {
+      "word": "cache",
+      "start": 12.82,
+      "end": 13.06,
+      "match": "exact"
+    },
+    {
+      "word": "near",
+      "start": 13.06,
+      "end": 13.36,
+      "match": "exact"
+    },
+    {
+      "word": "ninety",
+      "start": 13.36,
+      "end": 13.64,
+      "match": "exact"
+    },
+    {
+      "word": "percent",
+      "start": 13.64,
+      "end": 13.9,
+      "match": "exact"
+    },
+    {
+      "word": "hit",
+      "start": 13.9,
+      "end": 14.16,
+      "match": "exact"
+    },
+    {
+      "word": "rates.",
+      "start": 14.16,
+      "end": 14.4,
+      "match": "exact"
+    },
+    {
+      "word": "Compaction",
+      "start": 15.64,
+      "end": 16.16,
+      "match": "exact"
+    },
+    {
+      "word": "happens",
+      "start": 16.16,
+      "end": 16.36,
+      "match": "exact"
+    },
+    {
+      "word": "only",
+      "start": 16.36,
+      "end": 16.8,
+      "match": "exact"
+    },
+    {
+      "word": "in",
+      "start": 16.8,
+      "end": 16.92,
+      "match": "exact"
+    },
+    {
+      "word": "deliberate",
+      "start": 16.92,
+      "end": 17.18,
+      "match": "exact"
+    },
+    {
+      "word": "bursts",
+      "start": 17.18,
+      "end": 17.64,
+      "match": "exact"
+    },
+    {
+      "word": "once",
+      "start": 17.64,
+      "end": 17.98,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 17.98,
+      "end": 18.12,
+      "match": "exact"
+    },
+    {
+      "word": "context",
+      "start": 18.12,
+      "end": 18.48,
+      "match": "exact"
+    },
+    {
+      "word": "crosses",
+      "start": 18.48,
+      "end": 18.84,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 18.84,
+      "end": 19.02,
+      "match": "exact"
+    },
+    {
+      "word": "chosen",
+      "start": 19.02,
+      "end": 19.22,
+      "match": "exact"
+    },
+    {
+      "word": "threshold,",
+      "start": 19.22,
+      "end": 19.52,
+      "match": "exact"
+    },
+    {
+      "word": "paying",
+      "start": 19.86,
+      "end": 20.22,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 20.22,
+      "end": 20.36,
+      "match": "exact"
+    },
+    {
+      "word": "single",
+      "start": 20.36,
+      "end": 20.62,
+      "match": "exact"
+    },
+    {
+      "word": "cache",
+      "start": 20.62,
+      "end": 20.86,
+      "match": "exact"
+    },
+    {
+      "word": "rebuild",
+      "start": 20.86,
+      "end": 21.14,
+      "match": "exact"
+    },
+    {
+      "word": "cost",
+      "start": 21.14,
+      "end": 21.52,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 21.52,
+      "end": 21.76,
+      "match": "exact"
+    },
+    {
+      "word": "buy",
+      "start": 21.76,
+      "end": 21.84,
+      "match": "exact"
+    },
+    {
+      "word": "dozens",
+      "start": 21.84,
+      "end": 22.14,
+      "match": "exact"
+    },
+    {
+      "word": "of",
+      "start": 22.14,
+      "end": 22.4,
+      "match": "exact"
+    },
+    {
+      "word": "fast,",
+      "start": 22.4,
+      "end": 22.6,
+      "match": "exact"
+    },
+    {
+      "word": "cheap",
+      "start": 22.7,
+      "end": 22.96,
+      "match": "exact"
+    },
+    {
+      "word": "turns",
+      "start": 22.96,
+      "end": 23.26,
+      "match": "exact"
+    },
+    {
+      "word": "afterward.",
+      "start": 23.26,
+      "end": 23.64,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "Production",
+      "start": 0.0,
+      "end": 0.46
+    },
+    {
+      "word": "harnesses",
+      "start": 0.46,
+      "end": 1.02
+    },
+    {
+      "word": "solve",
+      "start": 1.02,
+      "end": 1.18
+    },
+    {
+      "word": "this",
+      "start": 1.18,
+      "end": 1.4
+    },
+    {
+      "word": "tension",
+      "start": 1.4,
+      "end": 1.68
+    },
+    {
+      "word": "with",
+      "start": 1.68,
+      "end": 1.9
+    },
+    {
+      "word": "discipline.",
+      "start": 1.9,
+      "end": 2.24
+    },
+    {
+      "word": "First,",
+      "start": 2.5,
+      "end": 2.9
+    },
+    {
+      "word": "they",
+      "start": 3.12,
+      "end": 3.4
+    },
+    {
+      "word": "freeze",
+      "start": 3.4,
+      "end": 3.66
+    },
+    {
+      "word": "the",
+      "start": 3.66,
+      "end": 3.84
+    },
+    {
+      "word": "system",
+      "start": 3.84,
+      "end": 4.12
+    },
+    {
+      "word": "prompt",
+      "start": 4.12,
+      "end": 4.38
+    },
+    {
+      "word": "and",
+      "start": 4.38,
+      "end": 4.68
+    },
+    {
+      "word": "full",
+      "start": 4.68,
+      "end": 4.86
+    },
+    {
+      "word": "tool",
+      "start": 4.86,
+      "end": 5.08
+    },
+    {
+      "word": "definitions",
+      "start": 5.08,
+      "end": 5.56
+    },
+    {
+      "word": "at",
+      "start": 5.56,
+      "end": 5.88
+    },
+    {
+      "word": "the",
+      "start": 5.88,
+      "end": 5.94
+    },
+    {
+      "word": "very",
+      "start": 5.94,
+      "end": 6.14
+    },
+    {
+      "word": "front",
+      "start": 6.14,
+      "end": 6.44
+    },
+    {
+      "word": "so",
+      "start": 6.44,
+      "end": 6.62
+    },
+    {
+      "word": "the",
+      "start": 6.62,
+      "end": 6.72
+    },
+    {
+      "word": "base",
+      "start": 6.72,
+      "end": 6.9
+    },
+    {
+      "word": "prefix",
+      "start": 6.9,
+      "end": 7.14
+    },
+    {
+      "word": "never",
+      "start": 7.14,
+      "end": 7.44
+    },
+    {
+      "word": "shifts.",
+      "start": 7.44,
+      "end": 7.76
+    },
+    {
+      "word": "Next,",
+      "start": 8.04,
+      "end": 8.52
+    },
+    {
+      "word": "they",
+      "start": 8.74,
+      "end": 8.96
+    },
+    {
+      "word": "keep",
+      "start": 8.96,
+      "end": 9.16
+    },
+    {
+      "word": "the",
+      "start": 9.16,
+      "end": 9.26
+    },
+    {
+      "word": "working",
+      "start": 9.26,
+      "end": 9.48
+    },
+    {
+      "word": "transcript",
+      "start": 9.48,
+      "end": 9.96
+    },
+    {
+      "word": "strictly",
+      "start": 9.96,
+      "end": 10.18
+    },
+    {
+      "word": "additive",
+      "start": 10.18,
+      "end": 10.7
+    },
+    {
+      "word": "across",
+      "start": 10.7,
+      "end": 11.0
+    },
+    {
+      "word": "turns,",
+      "start": 11.0,
+      "end": 11.42
+    },
+    {
+      "word": "letting",
+      "start": 11.6,
+      "end": 11.96
+    },
+    {
+      "word": "the",
+      "start": 11.96,
+      "end": 12.08
+    },
+    {
+      "word": "model",
+      "start": 12.08,
+      "end": 12.34
+    },
+    {
+      "word": "write",
+      "start": 12.34,
+      "end": 12.52
+    },
+    {
+      "word": "a",
+      "start": 12.52,
+      "end": 12.64
+    },
+    {
+      "word": "warm",
+      "start": 12.64,
+      "end": 12.82
+    },
+    {
+      "word": "cache",
+      "start": 12.82,
+      "end": 13.06
+    },
+    {
+      "word": "near",
+      "start": 13.06,
+      "end": 13.36
+    },
+    {
+      "word": "90",
+      "start": 13.36,
+      "end": 13.64
+    },
+    {
+      "word": "%",
+      "start": 13.64,
+      "end": 13.9
+    },
+    {
+      "word": "hit",
+      "start": 13.9,
+      "end": 14.16
+    },
+    {
+      "word": "rates.",
+      "start": 14.16,
+      "end": 14.4
+    },
+    {
+      "word": "Compaction",
+      "start": 15.64,
+      "end": 16.16
+    },
+    {
+      "word": "happens",
+      "start": 16.16,
+      "end": 16.36
+    },
+    {
+      "word": "only",
+      "start": 16.36,
+      "end": 16.8
+    },
+    {
+      "word": "in",
+      "start": 16.8,
+      "end": 16.92
+    },
+    {
+      "word": "deliberate",
+      "start": 16.92,
+      "end": 17.18
+    },
+    {
+      "word": "bursts",
+      "start": 17.18,
+      "end": 17.64
+    },
+    {
+      "word": "once",
+      "start": 17.64,
+      "end": 17.98
+    },
+    {
+      "word": "the",
+      "start": 17.98,
+      "end": 18.12
+    },
+    {
+      "word": "context",
+      "start": 18.12,
+      "end": 18.48
+    },
+    {
+      "word": "crosses",
+      "start": 18.48,
+      "end": 18.84
+    },
+    {
+      "word": "a",
+      "start": 18.84,
+      "end": 19.02
+    },
+    {
+      "word": "chosen",
+      "start": 19.02,
+      "end": 19.22
+    },
+    {
+      "word": "threshold,",
+      "start": 19.22,
+      "end": 19.52
+    },
+    {
+      "word": "paying",
+      "start": 19.86,
+      "end": 20.22
+    },
+    {
+      "word": "a",
+      "start": 20.22,
+      "end": 20.36
+    },
+    {
+      "word": "single",
+      "start": 20.36,
+      "end": 20.62
+    },
+    {
+      "word": "cache",
+      "start": 20.62,
+      "end": 20.86
+    },
+    {
+      "word": "rebuild",
+      "start": 20.86,
+      "end": 21.14
+    },
+    {
+      "word": "cost",
+      "start": 21.14,
+      "end": 21.52
+    },
+    {
+      "word": "to",
+      "start": 21.52,
+      "end": 21.76
+    },
+    {
+      "word": "buy",
+      "start": 21.76,
+      "end": 21.84
+    },
+    {
+      "word": "dozens",
+      "start": 21.84,
+      "end": 22.14
+    },
+    {
+      "word": "of",
+      "start": 22.14,
+      "end": 22.4
+    },
+    {
+      "word": "fast,",
+      "start": 22.4,
+      "end": 22.6
+    },
+    {
+      "word": "cheap",
+      "start": 22.7,
+      "end": 22.96
+    },
+    {
+      "word": "turns",
+      "start": 22.96,
+      "end": 23.26
+    },
+    {
+      "word": "afterward.",
+      "start": 23.26,
+      "end": 23.64
+    }
+  ]
+}

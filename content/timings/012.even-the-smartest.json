@@ -1,0 +1,879 @@
+{
+  "audio": "012.even-the-smartest.mp3",
+  "paragraph": 12,
+  "text": "Even the smartest compaction algorithm is still lossy compression. Anything mentioned casually thirty turns ago can vanish when the transcript resets. That is why coding agents never rely on chat history alone for durable rules. After every reset, modern harnesses automatically pull project instruction files straight from disk so core constraints are reloaded fresh into the new prompt. For massive tool outputs, agents save the raw payload into a scratch folder and leave lightweight pointers in memory instead.",
+  "transcript": "Even the smartest compaction algorithm is still lossy compression. Anything mentioned casually 30 turns ago can vanish when the transcript resets. That is why coding agents never rely on chat history alone for durable rules. After every reset, modern harnesses automatically pull project instruction files straight from disk, so core constraints are reloaded fresh into the new prompt. For massive tool outputs, agents save the raw payload into a scratch folder and leave lightweight pointers in memory instead.",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 0
+    }
+  ],
+  "duration": 25.44,
+  "failed_words": 0,
+  "failures": [],
+  "extra_heard": [],
+  "words": [
+    {
+      "word": "Even",
+      "start": 0.0,
+      "end": 0.24,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 0.24,
+      "end": 0.34,
+      "match": "exact"
+    },
+    {
+      "word": "smartest",
+      "start": 0.34,
+      "end": 0.64,
+      "match": "exact"
+    },
+    {
+      "word": "compaction",
+      "start": 0.64,
+      "end": 1.18,
+      "match": "exact"
+    },
+    {
+      "word": "algorithm",
+      "start": 1.18,
+      "end": 1.5,
+      "match": "exact"
+    },
+    {
+      "word": "is",
+      "start": 1.5,
+      "end": 1.9,
+      "match": "exact"
+    },
+    {
+      "word": "still",
+      "start": 1.9,
+      "end": 2.16,
+      "match": "exact"
+    },
+    {
+      "word": "lossy",
+      "start": 2.16,
+      "end": 2.56,
+      "match": "exact"
+    },
+    {
+      "word": "compression.",
+      "start": 2.56,
+      "end": 2.78,
+      "match": "exact"
+    },
+    {
+      "word": "Anything",
+      "start": 3.22,
+      "end": 3.7,
+      "match": "exact"
+    },
+    {
+      "word": "mentioned",
+      "start": 3.7,
+      "end": 4.08,
+      "match": "exact"
+    },
+    {
+      "word": "casually",
+      "start": 4.08,
+      "end": 4.48,
+      "match": "exact"
+    },
+    {
+      "word": "thirty",
+      "start": 4.48,
+      "end": 4.8,
+      "match": "exact"
+    },
+    {
+      "word": "turns",
+      "start": 4.8,
+      "end": 5.1,
+      "match": "exact"
+    },
+    {
+      "word": "ago",
+      "start": 5.1,
+      "end": 5.32,
+      "match": "exact"
+    },
+    {
+      "word": "can",
+      "start": 5.32,
+      "end": 5.58,
+      "match": "exact"
+    },
+    {
+      "word": "vanish",
+      "start": 5.58,
+      "end": 5.9,
+      "match": "exact"
+    },
+    {
+      "word": "when",
+      "start": 5.9,
+      "end": 6.06,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 6.06,
+      "end": 6.16,
+      "match": "exact"
+    },
+    {
+      "word": "transcript",
+      "start": 6.16,
+      "end": 6.44,
+      "match": "exact"
+    },
+    {
+      "word": "resets.",
+      "start": 6.44,
+      "end": 6.98,
+      "match": "exact"
+    },
+    {
+      "word": "That",
+      "start": 7.12,
+      "end": 7.5,
+      "match": "exact"
+    },
+    {
+      "word": "is",
+      "start": 7.5,
+      "end": 7.64,
+      "match": "exact"
+    },
+    {
+      "word": "why",
+      "start": 7.64,
+      "end": 7.74,
+      "match": "exact"
+    },
+    {
+      "word": "coding",
+      "start": 7.74,
+      "end": 8.02,
+      "match": "exact"
+    },
+    {
+      "word": "agents",
+      "start": 8.02,
+      "end": 8.28,
+      "match": "exact"
+    },
+    {
+      "word": "never",
+      "start": 8.28,
+      "end": 8.52,
+      "match": "exact"
+    },
+    {
+      "word": "rely",
+      "start": 8.52,
+      "end": 8.8,
+      "match": "exact"
+    },
+    {
+      "word": "on",
+      "start": 8.8,
+      "end": 9.06,
+      "match": "exact"
+    },
+    {
+      "word": "chat",
+      "start": 9.06,
+      "end": 9.22,
+      "match": "exact"
+    },
+    {
+      "word": "history",
+      "start": 9.22,
+      "end": 9.44,
+      "match": "exact"
+    },
+    {
+      "word": "alone",
+      "start": 9.44,
+      "end": 9.8,
+      "match": "exact"
+    },
+    {
+      "word": "for",
+      "start": 9.8,
+      "end": 10.14,
+      "match": "exact"
+    },
+    {
+      "word": "durable",
+      "start": 10.14,
+      "end": 10.44,
+      "match": "exact"
+    },
+    {
+      "word": "rules.",
+      "start": 10.44,
+      "end": 10.72,
+      "match": "exact"
+    },
+    {
+      "word": "After",
+      "start": 11.1,
+      "end": 11.66,
+      "match": "exact"
+    },
+    {
+      "word": "every",
+      "start": 11.66,
+      "end": 11.94,
+      "match": "exact"
+    },
+    {
+      "word": "reset,",
+      "start": 11.94,
+      "end": 12.3,
+      "match": "exact"
+    },
+    {
+      "word": "modern",
+      "start": 12.5,
+      "end": 12.92,
+      "match": "exact"
+    },
+    {
+      "word": "harnesses",
+      "start": 12.92,
+      "end": 13.36,
+      "match": "exact"
+    },
+    {
+      "word": "automatically",
+      "start": 13.36,
+      "end": 13.62,
+      "match": "exact"
+    },
+    {
+      "word": "pull",
+      "start": 13.62,
+      "end": 14.06,
+      "match": "exact"
+    },
+    {
+      "word": "project",
+      "start": 14.06,
+      "end": 14.4,
+      "match": "exact"
+    },
+    {
+      "word": "instruction",
+      "start": 14.4,
+      "end": 14.7,
+      "match": "exact"
+    },
+    {
+      "word": "files",
+      "start": 14.7,
+      "end": 15.18,
+      "match": "exact"
+    },
+    {
+      "word": "straight",
+      "start": 15.18,
+      "end": 15.44,
+      "match": "exact"
+    },
+    {
+      "word": "from",
+      "start": 15.44,
+      "end": 15.64,
+      "match": "exact"
+    },
+    {
+      "word": "disk",
+      "start": 15.64,
+      "end": 15.9,
+      "match": "exact"
+    },
+    {
+      "word": "so",
+      "start": 16.04,
+      "end": 16.3,
+      "match": "exact"
+    },
+    {
+      "word": "core",
+      "start": 16.3,
+      "end": 16.52,
+      "match": "exact"
+    },
+    {
+      "word": "constraints",
+      "start": 16.52,
+      "end": 16.84,
+      "match": "exact"
+    },
+    {
+      "word": "are",
+      "start": 16.84,
+      "end": 17.12,
+      "match": "exact"
+    },
+    {
+      "word": "reloaded",
+      "start": 17.12,
+      "end": 17.52,
+      "match": "exact"
+    },
+    {
+      "word": "fresh",
+      "start": 17.52,
+      "end": 17.68,
+      "match": "exact"
+    },
+    {
+      "word": "into",
+      "start": 17.68,
+      "end": 17.94,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 17.94,
+      "end": 18.06,
+      "match": "exact"
+    },
+    {
+      "word": "new",
+      "start": 18.06,
+      "end": 18.16,
+      "match": "exact"
+    },
+    {
+      "word": "prompt.",
+      "start": 18.16,
+      "end": 18.44,
+      "match": "exact"
+    },
+    {
+      "word": "For",
+      "start": 18.84,
+      "end": 19.4,
+      "match": "exact"
+    },
+    {
+      "word": "massive",
+      "start": 19.4,
+      "end": 19.7,
+      "match": "exact"
+    },
+    {
+      "word": "tool",
+      "start": 19.7,
+      "end": 19.9,
+      "match": "exact"
+    },
+    {
+      "word": "outputs,",
+      "start": 19.9,
+      "end": 20.22,
+      "match": "exact"
+    },
+    {
+      "word": "agents",
+      "start": 20.46,
+      "end": 20.76,
+      "match": "exact"
+    },
+    {
+      "word": "save",
+      "start": 20.76,
+      "end": 21.04,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 21.04,
+      "end": 21.18,
+      "match": "exact"
+    },
+    {
+      "word": "raw",
+      "start": 21.18,
+      "end": 21.34,
+      "match": "exact"
+    },
+    {
+      "word": "payload",
+      "start": 21.34,
+      "end": 21.7,
+      "match": "exact"
+    },
+    {
+      "word": "into",
+      "start": 21.7,
+      "end": 22.0,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 22.0,
+      "end": 22.14,
+      "match": "exact"
+    },
+    {
+      "word": "scratch",
+      "start": 22.14,
+      "end": 22.34,
+      "match": "exact"
+    },
+    {
+      "word": "folder",
+      "start": 22.34,
+      "end": 22.68,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 22.68,
+      "end": 23.1,
+      "match": "exact"
+    },
+    {
+      "word": "leave",
+      "start": 23.1,
+      "end": 23.28,
+      "match": "exact"
+    },
+    {
+      "word": "lightweight",
+      "start": 23.28,
+      "end": 23.58,
+      "match": "exact"
+    },
+    {
+      "word": "pointers",
+      "start": 23.58,
+      "end": 23.98,
+      "match": "exact"
+    },
+    {
+      "word": "in",
+      "start": 23.98,
+      "end": 24.2,
+      "match": "exact"
+    },
+    {
+      "word": "memory",
+      "start": 24.2,
+      "end": 24.4,
+      "match": "exact"
+    },
+    {
+      "word": "instead.",
+      "start": 24.4,
+      "end": 24.8,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "Even",
+      "start": 0.0,
+      "end": 0.24
+    },
+    {
+      "word": "the",
+      "start": 0.24,
+      "end": 0.34
+    },
+    {
+      "word": "smartest",
+      "start": 0.34,
+      "end": 0.64
+    },
+    {
+      "word": "compaction",
+      "start": 0.64,
+      "end": 1.18
+    },
+    {
+      "word": "algorithm",
+      "start": 1.18,
+      "end": 1.5
+    },
+    {
+      "word": "is",
+      "start": 1.5,
+      "end": 1.9
+    },
+    {
+      "word": "still",
+      "start": 1.9,
+      "end": 2.16
+    },
+    {
+      "word": "lossy",
+      "start": 2.16,
+      "end": 2.56
+    },
+    {
+      "word": "compression.",
+      "start": 2.56,
+      "end": 2.78
+    },
+    {
+      "word": "Anything",
+      "start": 3.22,
+      "end": 3.7
+    },
+    {
+      "word": "mentioned",
+      "start": 3.7,
+      "end": 4.08
+    },
+    {
+      "word": "casually",
+      "start": 4.08,
+      "end": 4.48
+    },
+    {
+      "word": "30",
+      "start": 4.48,
+      "end": 4.8
+    },
+    {
+      "word": "turns",
+      "start": 4.8,
+      "end": 5.1
+    },
+    {
+      "word": "ago",
+      "start": 5.1,
+      "end": 5.32
+    },
+    {
+      "word": "can",
+      "start": 5.32,
+      "end": 5.58
+    },
+    {
+      "word": "vanish",
+      "start": 5.58,
+      "end": 5.9
+    },
+    {
+      "word": "when",
+      "start": 5.9,
+      "end": 6.06
+    },
+    {
+      "word": "the",
+      "start": 6.06,
+      "end": 6.16
+    },
+    {
+      "word": "transcript",
+      "start": 6.16,
+      "end": 6.44
+    },
+    {
+      "word": "resets.",
+      "start": 6.44,
+      "end": 6.98
+    },
+    {
+      "word": "That",
+      "start": 7.12,
+      "end": 7.5
+    },
+    {
+      "word": "is",
+      "start": 7.5,
+      "end": 7.64
+    },
+    {
+      "word": "why",
+      "start": 7.64,
+      "end": 7.74
+    },
+    {
+      "word": "coding",
+      "start": 7.74,
+      "end": 8.02
+    },
+    {
+      "word": "agents",
+      "start": 8.02,
+      "end": 8.28
+    },
+    {
+      "word": "never",
+      "start": 8.28,
+      "end": 8.52
+    },
+    {
+      "word": "rely",
+      "start": 8.52,
+      "end": 8.8
+    },
+    {
+      "word": "on",
+      "start": 8.8,
+      "end": 9.06
+    },
+    {
+      "word": "chat",
+      "start": 9.06,
+      "end": 9.22
+    },
+    {
+      "word": "history",
+      "start": 9.22,
+      "end": 9.44
+    },
+    {
+      "word": "alone",
+      "start": 9.44,
+      "end": 9.8
+    },
+    {
+      "word": "for",
+      "start": 9.8,
+      "end": 10.14
+    },
+    {
+      "word": "durable",
+      "start": 10.14,
+      "end": 10.44
+    },
+    {
+      "word": "rules.",
+      "start": 10.44,
+      "end": 10.72
+    },
+    {
+      "word": "After",
+      "start": 11.1,
+      "end": 11.66
+    },
+    {
+      "word": "every",
+      "start": 11.66,
+      "end": 11.94
+    },
+    {
+      "word": "reset,",
+      "start": 11.94,
+      "end": 12.3
+    },
+    {
+      "word": "modern",
+      "start": 12.5,
+      "end": 12.92
+    },
+    {
+      "word": "harnesses",
+      "start": 12.92,
+      "end": 13.36
+    },
+    {
+      "word": "automatically",
+      "start": 13.36,
+      "end": 13.62
+    },
+    {
+      "word": "pull",
+      "start": 13.62,
+      "end": 14.06
+    },
+    {
+      "word": "project",
+      "start": 14.06,
+      "end": 14.4
+    },
+    {
+      "word": "instruction",
+      "start": 14.4,
+      "end": 14.7
+    },
+    {
+      "word": "files",
+      "start": 14.7,
+      "end": 15.18
+    },
+    {
+      "word": "straight",
+      "start": 15.18,
+      "end": 15.44
+    },
+    {
+      "word": "from",
+      "start": 15.44,
+      "end": 15.64
+    },
+    {
+      "word": "disk,",
+      "start": 15.64,
+      "end": 15.9
+    },
+    {
+      "word": "so",
+      "start": 16.04,
+      "end": 16.3
+    },
+    {
+      "word": "core",
+      "start": 16.3,
+      "end": 16.52
+    },
+    {
+      "word": "constraints",
+      "start": 16.52,
+      "end": 16.84
+    },
+    {
+      "word": "are",
+      "start": 16.84,
+      "end": 17.12
+    },
+    {
+      "word": "reloaded",
+      "start": 17.12,
+      "end": 17.52
+    },
+    {
+      "word": "fresh",
+      "start": 17.52,
+      "end": 17.68
+    },
+    {
+      "word": "into",
+      "start": 17.68,
+      "end": 17.94
+    },
+    {
+      "word": "the",
+      "start": 17.94,
+      "end": 18.06
+    },
+    {
+      "word": "new",
+      "start": 18.06,
+      "end": 18.16
+    },
+    {
+      "word": "prompt.",
+      "start": 18.16,
+      "end": 18.44
+    },
+    {
+      "word": "For",
+      "start": 18.84,
+      "end": 19.4
+    },
+    {
+      "word": "massive",
+      "start": 19.4,
+      "end": 19.7
+    },
+    {
+      "word": "tool",
+      "start": 19.7,
+      "end": 19.9
+    },
+    {
+      "word": "outputs,",
+      "start": 19.9,
+      "end": 20.22
+    },
+    {
+      "word": "agents",
+      "start": 20.46,
+      "end": 20.76
+    },
+    {
+      "word": "save",
+      "start": 20.76,
+      "end": 21.04
+    },
+    {
+      "word": "the",
+      "start": 21.04,
+      "end": 21.18
+    },
+    {
+      "word": "raw",
+      "start": 21.18,
+      "end": 21.34
+    },
+    {
+      "word": "payload",
+      "start": 21.34,
+      "end": 21.7
+    },
+    {
+      "word": "into",
+      "start": 21.7,
+      "end": 22.0
+    },
+    {
+      "word": "a",
+      "start": 22.0,
+      "end": 22.14
+    },
+    {
+      "word": "scratch",
+      "start": 22.14,
+      "end": 22.34
+    },
+    {
+      "word": "folder",
+      "start": 22.34,
+      "end": 22.68
+    },
+    {
+      "word": "and",
+      "start": 22.68,
+      "end": 23.1
+    },
+    {
+      "word": "leave",
+      "start": 23.1,
+      "end": 23.28
+    },
+    {
+      "word": "lightweight",
+      "start": 23.28,
+      "end": 23.58
+    },
+    {
+      "word": "pointers",
+      "start": 23.58,
+      "end": 23.98
+    },
+    {
+      "word": "in",
+      "start": 23.98,
+      "end": 24.2
+    },
+    {
+      "word": "memory",
+      "start": 24.2,
+      "end": 24.4
+    },
+    {
+      "word": "instead.",
+      "start": 24.4,
+      "end": 24.8
+    }
+  ]
+}

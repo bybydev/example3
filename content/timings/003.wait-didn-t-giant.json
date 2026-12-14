@@ -1,0 +1,978 @@
+{
+  "audio": "003.wait-didn-t-giant.mp3",
+  "paragraph": 3,
+  "text": "Wait, didn't giant models already ace the famous needle in a haystack benchmark? Yes, because standard needle tests mostly measure exact keywords. When the query asks for a phrase that looks identical to the hidden fact, retrieval stays easy. Real agent transcripts are much harder, full of semantic leaps and noisy distractors. Inside a transformer, self attention compares every token against earlier ones, so interactions explode as length grows. That leaves the model with a finite attention budget that gets spread thinner and diluted across irrelevant clutter.",
+  "transcript": "Wait, didn't giant models already ace the famous needle in a haystack benchmark? Yes, because standard needle tests mostly measure exact keywords. When the query asks for a phrase that looks identical to the hidden fact, retrieval stays easy. Real agent transcripts are much harder, full of semantic leaps and noisy distractors. Inside a transformer, self-attention compares every token against earlier ones, so interactions explode as length grows. That leaves the model with a finite attention budget that gets spread thinner and diluted across irrelevant clutter.",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 0
+    }
+  ],
+  "duration": 28.44,
+  "failed_words": 0,
+  "failures": [],
+  "extra_heard": [],
+  "words": [
+    {
+      "word": "Wait,",
+      "start": 0.0,
+      "end": 0.22,
+      "match": "exact"
+    },
+    {
+      "word": "didn't",
+      "start": 0.32,
+      "end": 0.76,
+      "match": "exact"
+    },
+    {
+      "word": "giant",
+      "start": 0.76,
+      "end": 0.94,
+      "match": "exact"
+    },
+    {
+      "word": "models",
+      "start": 0.94,
+      "end": 1.34,
+      "match": "exact"
+    },
+    {
+      "word": "already",
+      "start": 1.34,
+      "end": 1.72,
+      "match": "exact"
+    },
+    {
+      "word": "ace",
+      "start": 1.72,
+      "end": 2.08,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 2.08,
+      "end": 2.24,
+      "match": "exact"
+    },
+    {
+      "word": "famous",
+      "start": 2.24,
+      "end": 2.48,
+      "match": "exact"
+    },
+    {
+      "word": "needle",
+      "start": 2.48,
+      "end": 2.8,
+      "match": "exact"
+    },
+    {
+      "word": "in",
+      "start": 2.8,
+      "end": 3.02,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 3.02,
+      "end": 3.08,
+      "match": "exact"
+    },
+    {
+      "word": "haystack",
+      "start": 3.08,
+      "end": 3.44,
+      "match": "exact"
+    },
+    {
+      "word": "benchmark?",
+      "start": 3.44,
+      "end": 3.78,
+      "match": "exact"
+    },
+    {
+      "word": "Yes,",
+      "start": 4.16,
+      "end": 4.58,
+      "match": "exact"
+    },
+    {
+      "word": "because",
+      "start": 4.76,
+      "end": 4.98,
+      "match": "exact"
+    },
+    {
+      "word": "standard",
+      "start": 4.98,
+      "end": 5.34,
+      "match": "exact"
+    },
+    {
+      "word": "needle",
+      "start": 5.34,
+      "end": 5.62,
+      "match": "exact"
+    },
+    {
+      "word": "tests",
+      "start": 5.62,
+      "end": 5.88,
+      "match": "exact"
+    },
+    {
+      "word": "mostly",
+      "start": 5.88,
+      "end": 6.3,
+      "match": "exact"
+    },
+    {
+      "word": "measure",
+      "start": 6.3,
+      "end": 6.74,
+      "match": "exact"
+    },
+    {
+      "word": "exact",
+      "start": 6.74,
+      "end": 7.04,
+      "match": "exact"
+    },
+    {
+      "word": "keywords.",
+      "start": 7.04,
+      "end": 7.58,
+      "match": "exact"
+    },
+    {
+      "word": "When",
+      "start": 7.92,
+      "end": 8.42,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 8.42,
+      "end": 8.52,
+      "match": "exact"
+    },
+    {
+      "word": "query",
+      "start": 8.52,
+      "end": 8.7,
+      "match": "exact"
+    },
+    {
+      "word": "asks",
+      "start": 8.7,
+      "end": 9.02,
+      "match": "exact"
+    },
+    {
+      "word": "for",
+      "start": 9.02,
+      "end": 9.28,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 9.28,
+      "end": 9.36,
+      "match": "exact"
+    },
+    {
+      "word": "phrase",
+      "start": 9.36,
+      "end": 9.66,
+      "match": "exact"
+    },
+    {
+      "word": "that",
+      "start": 9.66,
+      "end": 9.84,
+      "match": "exact"
+    },
+    {
+      "word": "looks",
+      "start": 9.84,
+      "end": 9.96,
+      "match": "exact"
+    },
+    {
+      "word": "identical",
+      "start": 9.96,
+      "end": 10.3,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 10.3,
+      "end": 10.58,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 10.58,
+      "end": 10.64,
+      "match": "exact"
+    },
+    {
+      "word": "hidden",
+      "start": 10.64,
+      "end": 10.82,
+      "match": "exact"
+    },
+    {
+      "word": "fact,",
+      "start": 10.82,
+      "end": 11.1,
+      "match": "exact"
+    },
+    {
+      "word": "retrieval",
+      "start": 11.3,
+      "end": 11.8,
+      "match": "exact"
+    },
+    {
+      "word": "stays",
+      "start": 11.8,
+      "end": 11.94,
+      "match": "exact"
+    },
+    {
+      "word": "easy.",
+      "start": 11.94,
+      "end": 12.3,
+      "match": "exact"
+    },
+    {
+      "word": "Real",
+      "start": 12.7,
+      "end": 13.14,
+      "match": "exact"
+    },
+    {
+      "word": "agent",
+      "start": 13.14,
+      "end": 13.46,
+      "match": "exact"
+    },
+    {
+      "word": "transcripts",
+      "start": 13.46,
+      "end": 14.14,
+      "match": "exact"
+    },
+    {
+      "word": "are",
+      "start": 14.14,
+      "end": 14.22,
+      "match": "exact"
+    },
+    {
+      "word": "much",
+      "start": 14.22,
+      "end": 14.4,
+      "match": "exact"
+    },
+    {
+      "word": "harder,",
+      "start": 14.4,
+      "end": 14.72,
+      "match": "exact"
+    },
+    {
+      "word": "full",
+      "start": 14.84,
+      "end": 15.06,
+      "match": "exact"
+    },
+    {
+      "word": "of",
+      "start": 15.06,
+      "end": 15.2,
+      "match": "exact"
+    },
+    {
+      "word": "semantic",
+      "start": 15.2,
+      "end": 15.42,
+      "match": "exact"
+    },
+    {
+      "word": "leaps",
+      "start": 15.42,
+      "end": 15.9,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 15.9,
+      "end": 16.04,
+      "match": "exact"
+    },
+    {
+      "word": "noisy",
+      "start": 16.04,
+      "end": 16.3,
+      "match": "exact"
+    },
+    {
+      "word": "distractors.",
+      "start": 16.3,
+      "end": 16.92,
+      "match": "exact"
+    },
+    {
+      "word": "Inside",
+      "start": 17.12,
+      "end": 17.64,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 17.64,
+      "end": 17.82,
+      "match": "exact"
+    },
+    {
+      "word": "transformer,",
+      "start": 17.82,
+      "end": 18.12,
+      "match": "exact"
+    },
+    {
+      "word": "self",
+      "start": 18.44,
+      "end": 18.66,
+      "match": "exact"
+    },
+    {
+      "word": "attention",
+      "start": 18.66,
+      "end": 19.0,
+      "match": "exact"
+    },
+    {
+      "word": "compares",
+      "start": 19.0,
+      "end": 19.28,
+      "match": "exact"
+    },
+    {
+      "word": "every",
+      "start": 19.28,
+      "end": 19.74,
+      "match": "exact"
+    },
+    {
+      "word": "token",
+      "start": 19.74,
+      "end": 20.06,
+      "match": "exact"
+    },
+    {
+      "word": "against",
+      "start": 20.06,
+      "end": 20.3,
+      "match": "exact"
+    },
+    {
+      "word": "earlier",
+      "start": 20.3,
+      "end": 20.6,
+      "match": "exact"
+    },
+    {
+      "word": "ones,",
+      "start": 20.6,
+      "end": 20.92,
+      "match": "exact"
+    },
+    {
+      "word": "so",
+      "start": 21.1,
+      "end": 21.38,
+      "match": "exact"
+    },
+    {
+      "word": "interactions",
+      "start": 21.38,
+      "end": 21.74,
+      "match": "exact"
+    },
+    {
+      "word": "explode",
+      "start": 21.74,
+      "end": 22.28,
+      "match": "exact"
+    },
+    {
+      "word": "as",
+      "start": 22.28,
+      "end": 22.58,
+      "match": "exact"
+    },
+    {
+      "word": "length",
+      "start": 22.58,
+      "end": 22.78,
+      "match": "exact"
+    },
+    {
+      "word": "grows.",
+      "start": 22.78,
+      "end": 23.08,
+      "match": "exact"
+    },
+    {
+      "word": "That",
+      "start": 23.38,
+      "end": 23.74,
+      "match": "exact"
+    },
+    {
+      "word": "leaves",
+      "start": 23.74,
+      "end": 23.92,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 23.92,
+      "end": 24.08,
+      "match": "exact"
+    },
+    {
+      "word": "model",
+      "start": 24.08,
+      "end": 24.24,
+      "match": "exact"
+    },
+    {
+      "word": "with",
+      "start": 24.24,
+      "end": 24.46,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 24.46,
+      "end": 24.54,
+      "match": "exact"
+    },
+    {
+      "word": "finite",
+      "start": 24.54,
+      "end": 24.82,
+      "match": "exact"
+    },
+    {
+      "word": "attention",
+      "start": 24.82,
+      "end": 25.08,
+      "match": "exact"
+    },
+    {
+      "word": "budget",
+      "start": 25.08,
+      "end": 25.48,
+      "match": "exact"
+    },
+    {
+      "word": "that",
+      "start": 25.48,
+      "end": 25.76,
+      "match": "exact"
+    },
+    {
+      "word": "gets",
+      "start": 25.76,
+      "end": 25.92,
+      "match": "exact"
+    },
+    {
+      "word": "spread",
+      "start": 25.92,
+      "end": 26.1,
+      "match": "exact"
+    },
+    {
+      "word": "thinner",
+      "start": 26.1,
+      "end": 26.48,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 26.48,
+      "end": 26.72,
+      "match": "exact"
+    },
+    {
+      "word": "diluted",
+      "start": 26.72,
+      "end": 27.12,
+      "match": "exact"
+    },
+    {
+      "word": "across",
+      "start": 27.12,
+      "end": 27.3,
+      "match": "exact"
+    },
+    {
+      "word": "irrelevant",
+      "start": 27.3,
+      "end": 27.62,
+      "match": "exact"
+    },
+    {
+      "word": "clutter.",
+      "start": 27.62,
+      "end": 28.08,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "Wait,",
+      "start": 0.0,
+      "end": 0.22
+    },
+    {
+      "word": "didn't",
+      "start": 0.32,
+      "end": 0.76
+    },
+    {
+      "word": "giant",
+      "start": 0.76,
+      "end": 0.94
+    },
+    {
+      "word": "models",
+      "start": 0.94,
+      "end": 1.34
+    },
+    {
+      "word": "already",
+      "start": 1.34,
+      "end": 1.72
+    },
+    {
+      "word": "ace",
+      "start": 1.72,
+      "end": 2.08
+    },
+    {
+      "word": "the",
+      "start": 2.08,
+      "end": 2.24
+    },
+    {
+      "word": "famous",
+      "start": 2.24,
+      "end": 2.48
+    },
+    {
+      "word": "needle",
+      "start": 2.48,
+      "end": 2.8
+    },
+    {
+      "word": "in",
+      "start": 2.8,
+      "end": 3.02
+    },
+    {
+      "word": "a",
+      "start": 3.02,
+      "end": 3.08
+    },
+    {
+      "word": "haystack",
+      "start": 3.08,
+      "end": 3.44
+    },
+    {
+      "word": "benchmark?",
+      "start": 3.44,
+      "end": 3.78
+    },
+    {
+      "word": "Yes,",
+      "start": 4.16,
+      "end": 4.58
+    },
+    {
+      "word": "because",
+      "start": 4.76,
+      "end": 4.98
+    },
+    {
+      "word": "standard",
+      "start": 4.98,
+      "end": 5.34
+    },
+    {
+      "word": "needle",
+      "start": 5.34,
+      "end": 5.62
+    },
+    {
+      "word": "tests",
+      "start": 5.62,
+      "end": 5.88
+    },
+    {
+      "word": "mostly",
+      "start": 5.88,
+      "end": 6.3
+    },
+    {
+      "word": "measure",
+      "start": 6.3,
+      "end": 6.74
+    },
+    {
+      "word": "exact",
+      "start": 6.74,
+      "end": 7.04
+    },
+    {
+      "word": "keywords.",
+      "start": 7.04,
+      "end": 7.58
+    },
+    {
+      "word": "When",
+      "start": 7.92,
+      "end": 8.42
+    },
+    {
+      "word": "the",
+      "start": 8.42,
+      "end": 8.52
+    },
+    {
+      "word": "query",
+      "start": 8.52,
+      "end": 8.7
+    },
+    {
+      "word": "asks",
+      "start": 8.7,
+      "end": 9.02
+    },
+    {
+      "word": "for",
+      "start": 9.02,
+      "end": 9.28
+    },
+    {
+      "word": "a",
+      "start": 9.28,
+      "end": 9.36
+    },
+    {
+      "word": "phrase",
+      "start": 9.36,
+      "end": 9.66
+    },
+    {
+      "word": "that",
+      "start": 9.66,
+      "end": 9.84
+    },
+    {
+      "word": "looks",
+      "start": 9.84,
+      "end": 9.96
+    },
+    {
+      "word": "identical",
+      "start": 9.96,
+      "end": 10.3
+    },
+    {
+      "word": "to",
+      "start": 10.3,
+      "end": 10.58
+    },
+    {
+      "word": "the",
+      "start": 10.58,
+      "end": 10.64
+    },
+    {
+      "word": "hidden",
+      "start": 10.64,
+      "end": 10.82
+    },
+    {
+      "word": "fact,",
+      "start": 10.82,
+      "end": 11.1
+    },
+    {
+      "word": "retrieval",
+      "start": 11.3,
+      "end": 11.8
+    },
+    {
+      "word": "stays",
+      "start": 11.8,
+      "end": 11.94
+    },
+    {
+      "word": "easy.",
+      "start": 11.94,
+      "end": 12.3
+    },
+    {
+      "word": "Real",
+      "start": 12.7,
+      "end": 13.14
+    },
+    {
+      "word": "agent",
+      "start": 13.14,
+      "end": 13.46
+    },
+    {
+      "word": "transcripts",
+      "start": 13.46,
+      "end": 14.14
+    },
+    {
+      "word": "are",
+      "start": 14.14,
+      "end": 14.22
+    },
+    {
+      "word": "much",
+      "start": 14.22,
+      "end": 14.4
+    },
+    {
+      "word": "harder,",
+      "start": 14.4,
+      "end": 14.72
+    },
+    {
+      "word": "full",
+      "start": 14.84,
+      "end": 15.06
+    },
+    {
+      "word": "of",
+      "start": 15.06,
+      "end": 15.2
+    },
+    {
+      "word": "semantic",
+      "start": 15.2,
+      "end": 15.42
+    },
+    {
+      "word": "leaps",
+      "start": 15.42,
+      "end": 15.9
+    },
+    {
+      "word": "and",
+      "start": 15.9,
+      "end": 16.04
+    },
+    {
+      "word": "noisy",
+      "start": 16.04,
+      "end": 16.3
+    },
+    {
+      "word": "distractors.",
+      "start": 16.3,
+      "end": 16.92
+    },
+    {
+      "word": "Inside",
+      "start": 17.12,
+      "end": 17.64
+    },
+    {
+      "word": "a",
+      "start": 17.64,
+      "end": 17.82
+    },
+    {
+      "word": "transformer,",
+      "start": 17.82,
+      "end": 18.12
+    },
+    {
+      "word": "self",
+      "start": 18.44,
+      "end": 18.66
+    },
+    {
+      "word": "-attention",
+      "start": 18.66,
+      "end": 19.0
+    },
+    {
+      "word": "compares",
+      "start": 19.0,
+      "end": 19.28
+    },
+    {
+      "word": "every",
+      "start": 19.28,
+      "end": 19.74
+    },
+    {
+      "word": "token",
+      "start": 19.74,
+      "end": 20.06
+    },
+    {
+      "word": "against",
+      "start": 20.06,
+      "end": 20.3
+    },
+    {
+      "word": "earlier",
+      "start": 20.3,
+      "end": 20.6
+    },
+    {
+      "word": "ones,",
+      "start": 20.6,
+      "end": 20.92
+    },
+    {
+      "word": "so",
+      "start": 21.1,
+      "end": 21.38
+    },
+    {
+      "word": "interactions",
+      "start": 21.38,
+      "end": 21.74
+    },
+    {
+      "word": "explode",
+      "start": 21.74,
+      "end": 22.28
+    },
+    {
+      "word": "as",
+      "start": 22.28,
+      "end": 22.58
+    },
+    {
+      "word": "length",
+      "start": 22.58,
+      "end": 22.78
+    },
+    {
+      "word": "grows.",
+      "start": 22.78,
+      "end": 23.08
+    },
+    {
+      "word": "That",
+      "start": 23.38,
+      "end": 23.74
+    },
+    {
+      "word": "leaves",
+      "start": 23.74,
+      "end": 23.92
+    },
+    {
+      "word": "the",
+      "start": 23.92,
+      "end": 24.08
+    },
+    {
+      "word": "model",
+      "start": 24.08,
+      "end": 24.24
+    },
+    {
+      "word": "with",
+      "start": 24.24,
+      "end": 24.46
+    },
+    {
+      "word": "a",
+      "start": 24.46,
+      "end": 24.54
+    },
+    {
+      "word": "finite",
+      "start": 24.54,
+      "end": 24.82
+    },
+    {
+      "word": "attention",
+      "start": 24.82,
+      "end": 25.08
+    },
+    {
+      "word": "budget",
+      "start": 25.08,
+      "end": 25.48
+    },
+    {
+      "word": "that",
+      "start": 25.48,
+      "end": 25.76
+    },
+    {
+      "word": "gets",
+      "start": 25.76,
+      "end": 25.92
+    },
+    {
+      "word": "spread",
+      "start": 25.92,
+      "end": 26.1
+    },
+    {
+      "word": "thinner",
+      "start": 26.1,
+      "end": 26.48
+    },
+    {
+      "word": "and",
+      "start": 26.48,
+      "end": 26.72
+    },
+    {
+      "word": "diluted",
+      "start": 26.72,
+      "end": 27.12
+    },
+    {
+      "word": "across",
+      "start": 27.12,
+      "end": 27.3
+    },
+    {
+      "word": "irrelevant",
+      "start": 27.3,
+      "end": 27.62
+    },
+    {
+      "word": "clutter.",
+      "start": 27.62,
+      "end": 28.08
+    }
+  ]
+}

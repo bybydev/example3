@@ -1,0 +1,1009 @@
+{
+  "audio": "009.there-is-a.mp3",
+  "paragraph": 9,
+  "text": "There is a hidden systems trap that catches almost every team building compaction for the first time, and it lives inside the key value cache. As the Manus engineering team documented, autonomous agents hit roughly a hundred to one token ratio because they replay their entire growing history on every single turn. Frontier APIs offset this with a steep prefix caching discount, charging up to ninety percent less for reused tokens while slashing response latency. That means keeping warm prefixes is often the single biggest lever on your bill.",
+  "transcript": "There is a hidden systems trap that catches almost every team building compaction for the first time, and it lives inside the key value cache. As the Manus engineering team documented, autonomous agents hit roughly a 100 to 1 token ratio because they replay their entire growing history on every single turn. Frontier APIs offset this with a steep prefix caching discount, charging up to 90% less for reused tokens while slashing response latency. That means keeping warm prefixes is often the single biggest lever on your bill.",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 1
+    }
+  ],
+  "duration": 25.68,
+  "failed_words": 1,
+  "failures": [
+    {
+      "index": 36,
+      "word": "hundred",
+      "match": "approx",
+      "heard": "100",
+      "start": 9.78
+    }
+  ],
+  "extra_heard": [],
+  "words": [
+    {
+      "word": "There",
+      "start": 0.0,
+      "end": 0.26,
+      "match": "exact"
+    },
+    {
+      "word": "is",
+      "start": 0.26,
+      "end": 0.34,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 0.34,
+      "end": 0.44,
+      "match": "exact"
+    },
+    {
+      "word": "hidden",
+      "start": 0.44,
+      "end": 0.6,
+      "match": "exact"
+    },
+    {
+      "word": "systems",
+      "start": 0.6,
+      "end": 0.9,
+      "match": "exact"
+    },
+    {
+      "word": "trap",
+      "start": 0.9,
+      "end": 1.22,
+      "match": "exact"
+    },
+    {
+      "word": "that",
+      "start": 1.22,
+      "end": 1.42,
+      "match": "exact"
+    },
+    {
+      "word": "catches",
+      "start": 1.42,
+      "end": 1.66,
+      "match": "exact"
+    },
+    {
+      "word": "almost",
+      "start": 1.66,
+      "end": 1.86,
+      "match": "exact"
+    },
+    {
+      "word": "every",
+      "start": 1.86,
+      "end": 2.16,
+      "match": "exact"
+    },
+    {
+      "word": "team",
+      "start": 2.16,
+      "end": 2.44,
+      "match": "exact"
+    },
+    {
+      "word": "building",
+      "start": 2.44,
+      "end": 2.64,
+      "match": "exact"
+    },
+    {
+      "word": "compaction",
+      "start": 2.64,
+      "end": 3.12,
+      "match": "exact"
+    },
+    {
+      "word": "for",
+      "start": 3.12,
+      "end": 3.28,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 3.28,
+      "end": 3.36,
+      "match": "exact"
+    },
+    {
+      "word": "first",
+      "start": 3.36,
+      "end": 3.56,
+      "match": "exact"
+    },
+    {
+      "word": "time,",
+      "start": 3.56,
+      "end": 3.9,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 4.02,
+      "end": 4.4,
+      "match": "exact"
+    },
+    {
+      "word": "it",
+      "start": 4.4,
+      "end": 4.5,
+      "match": "exact"
+    },
+    {
+      "word": "lives",
+      "start": 4.5,
+      "end": 4.68,
+      "match": "exact"
+    },
+    {
+      "word": "inside",
+      "start": 4.68,
+      "end": 4.94,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 4.94,
+      "end": 5.1,
+      "match": "exact"
+    },
+    {
+      "word": "key",
+      "start": 5.1,
+      "end": 5.22,
+      "match": "exact"
+    },
+    {
+      "word": "value",
+      "start": 5.22,
+      "end": 5.44,
+      "match": "exact"
+    },
+    {
+      "word": "cache.",
+      "start": 5.44,
+      "end": 5.76,
+      "match": "exact"
+    },
+    {
+      "word": "As",
+      "start": 6.16,
+      "end": 6.64,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 6.64,
+      "end": 6.8,
+      "match": "exact"
+    },
+    {
+      "word": "Manus",
+      "start": 6.8,
+      "end": 7.04,
+      "match": "exact"
+    },
+    {
+      "word": "engineering",
+      "start": 7.04,
+      "end": 7.24,
+      "match": "exact"
+    },
+    {
+      "word": "team",
+      "start": 7.24,
+      "end": 7.6,
+      "match": "exact"
+    },
+    {
+      "word": "documented,",
+      "start": 7.6,
+      "end": 8.04,
+      "match": "exact"
+    },
+    {
+      "word": "autonomous",
+      "start": 8.36,
+      "end": 8.78,
+      "match": "exact"
+    },
+    {
+      "word": "agents",
+      "start": 8.78,
+      "end": 9.18,
+      "match": "exact"
+    },
+    {
+      "word": "hit",
+      "start": 9.18,
+      "end": 9.36,
+      "match": "exact"
+    },
+    {
+      "word": "roughly",
+      "start": 9.36,
+      "end": 9.56,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 9.56,
+      "end": 9.78,
+      "match": "exact"
+    },
+    {
+      "word": "hundred",
+      "start": 9.78,
+      "end": 9.94,
+      "match": "approx",
+      "heard": "100"
+    },
+    {
+      "word": "to",
+      "start": 9.94,
+      "end": 10.1,
+      "match": "exact"
+    },
+    {
+      "word": "one",
+      "start": 10.1,
+      "end": 10.2,
+      "match": "exact"
+    },
+    {
+      "word": "token",
+      "start": 10.2,
+      "end": 10.48,
+      "match": "exact"
+    },
+    {
+      "word": "ratio",
+      "start": 10.48,
+      "end": 10.76,
+      "match": "exact"
+    },
+    {
+      "word": "because",
+      "start": 10.76,
+      "end": 11.2,
+      "match": "exact"
+    },
+    {
+      "word": "they",
+      "start": 11.2,
+      "end": 11.4,
+      "match": "exact"
+    },
+    {
+      "word": "replay",
+      "start": 11.4,
+      "end": 11.66,
+      "match": "exact"
+    },
+    {
+      "word": "their",
+      "start": 11.66,
+      "end": 11.88,
+      "match": "exact"
+    },
+    {
+      "word": "entire",
+      "start": 11.88,
+      "end": 12.1,
+      "match": "exact"
+    },
+    {
+      "word": "growing",
+      "start": 12.1,
+      "end": 12.42,
+      "match": "exact"
+    },
+    {
+      "word": "history",
+      "start": 12.42,
+      "end": 12.8,
+      "match": "exact"
+    },
+    {
+      "word": "on",
+      "start": 12.8,
+      "end": 13.0,
+      "match": "exact"
+    },
+    {
+      "word": "every",
+      "start": 13.0,
+      "end": 13.2,
+      "match": "exact"
+    },
+    {
+      "word": "single",
+      "start": 13.2,
+      "end": 13.44,
+      "match": "exact"
+    },
+    {
+      "word": "turn.",
+      "start": 13.44,
+      "end": 13.76,
+      "match": "exact"
+    },
+    {
+      "word": "Frontier",
+      "start": 14.36,
+      "end": 14.84,
+      "match": "exact"
+    },
+    {
+      "word": "APIs",
+      "start": 14.84,
+      "end": 15.14,
+      "match": "exact"
+    },
+    {
+      "word": "offset",
+      "start": 15.14,
+      "end": 15.66,
+      "match": "exact"
+    },
+    {
+      "word": "this",
+      "start": 15.66,
+      "end": 15.94,
+      "match": "exact"
+    },
+    {
+      "word": "with",
+      "start": 15.94,
+      "end": 16.12,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 16.12,
+      "end": 16.2,
+      "match": "exact"
+    },
+    {
+      "word": "steep",
+      "start": 16.2,
+      "end": 16.42,
+      "match": "exact"
+    },
+    {
+      "word": "prefix",
+      "start": 16.42,
+      "end": 16.72,
+      "match": "exact"
+    },
+    {
+      "word": "caching",
+      "start": 16.72,
+      "end": 17.26,
+      "match": "exact"
+    },
+    {
+      "word": "discount,",
+      "start": 17.26,
+      "end": 17.56,
+      "match": "exact"
+    },
+    {
+      "word": "charging",
+      "start": 17.82,
+      "end": 18.3,
+      "match": "exact"
+    },
+    {
+      "word": "up",
+      "start": 18.3,
+      "end": 18.46,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 18.46,
+      "end": 18.56,
+      "match": "exact"
+    },
+    {
+      "word": "ninety",
+      "start": 18.56,
+      "end": 18.76,
+      "match": "exact"
+    },
+    {
+      "word": "percent",
+      "start": 18.76,
+      "end": 18.94,
+      "match": "exact"
+    },
+    {
+      "word": "less",
+      "start": 18.94,
+      "end": 19.22,
+      "match": "exact"
+    },
+    {
+      "word": "for",
+      "start": 19.22,
+      "end": 19.46,
+      "match": "exact"
+    },
+    {
+      "word": "reused",
+      "start": 19.46,
+      "end": 19.7,
+      "match": "exact"
+    },
+    {
+      "word": "tokens",
+      "start": 19.7,
+      "end": 20.04,
+      "match": "exact"
+    },
+    {
+      "word": "while",
+      "start": 20.04,
+      "end": 20.26,
+      "match": "exact"
+    },
+    {
+      "word": "slashing",
+      "start": 20.26,
+      "end": 20.62,
+      "match": "exact"
+    },
+    {
+      "word": "response",
+      "start": 20.62,
+      "end": 20.8,
+      "match": "exact"
+    },
+    {
+      "word": "latency.",
+      "start": 20.8,
+      "end": 21.28,
+      "match": "exact"
+    },
+    {
+      "word": "That",
+      "start": 21.66,
+      "end": 22.14,
+      "match": "exact"
+    },
+    {
+      "word": "means",
+      "start": 22.14,
+      "end": 22.3,
+      "match": "exact"
+    },
+    {
+      "word": "keeping",
+      "start": 22.3,
+      "end": 22.54,
+      "match": "exact"
+    },
+    {
+      "word": "warm",
+      "start": 22.54,
+      "end": 22.82,
+      "match": "exact"
+    },
+    {
+      "word": "prefixes",
+      "start": 22.82,
+      "end": 23.36,
+      "match": "exact"
+    },
+    {
+      "word": "is",
+      "start": 23.36,
+      "end": 23.54,
+      "match": "exact"
+    },
+    {
+      "word": "often",
+      "start": 23.54,
+      "end": 23.78,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 23.78,
+      "end": 23.98,
+      "match": "exact"
+    },
+    {
+      "word": "single",
+      "start": 23.98,
+      "end": 24.22,
+      "match": "exact"
+    },
+    {
+      "word": "biggest",
+      "start": 24.22,
+      "end": 24.48,
+      "match": "exact"
+    },
+    {
+      "word": "lever",
+      "start": 24.48,
+      "end": 24.78,
+      "match": "exact"
+    },
+    {
+      "word": "on",
+      "start": 24.78,
+      "end": 24.96,
+      "match": "exact"
+    },
+    {
+      "word": "your",
+      "start": 24.96,
+      "end": 25.08,
+      "match": "exact"
+    },
+    {
+      "word": "bill.",
+      "start": 25.08,
+      "end": 25.28,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "There",
+      "start": 0.0,
+      "end": 0.26
+    },
+    {
+      "word": "is",
+      "start": 0.26,
+      "end": 0.34
+    },
+    {
+      "word": "a",
+      "start": 0.34,
+      "end": 0.44
+    },
+    {
+      "word": "hidden",
+      "start": 0.44,
+      "end": 0.6
+    },
+    {
+      "word": "systems",
+      "start": 0.6,
+      "end": 0.9
+    },
+    {
+      "word": "trap",
+      "start": 0.9,
+      "end": 1.22
+    },
+    {
+      "word": "that",
+      "start": 1.22,
+      "end": 1.42
+    },
+    {
+      "word": "catches",
+      "start": 1.42,
+      "end": 1.66
+    },
+    {
+      "word": "almost",
+      "start": 1.66,
+      "end": 1.86
+    },
+    {
+      "word": "every",
+      "start": 1.86,
+      "end": 2.16
+    },
+    {
+      "word": "team",
+      "start": 2.16,
+      "end": 2.44
+    },
+    {
+      "word": "building",
+      "start": 2.44,
+      "end": 2.64
+    },
+    {
+      "word": "compaction",
+      "start": 2.64,
+      "end": 3.12
+    },
+    {
+      "word": "for",
+      "start": 3.12,
+      "end": 3.28
+    },
+    {
+      "word": "the",
+      "start": 3.28,
+      "end": 3.36
+    },
+    {
+      "word": "first",
+      "start": 3.36,
+      "end": 3.56
+    },
+    {
+      "word": "time,",
+      "start": 3.56,
+      "end": 3.9
+    },
+    {
+      "word": "and",
+      "start": 4.02,
+      "end": 4.4
+    },
+    {
+      "word": "it",
+      "start": 4.4,
+      "end": 4.5
+    },
+    {
+      "word": "lives",
+      "start": 4.5,
+      "end": 4.68
+    },
+    {
+      "word": "inside",
+      "start": 4.68,
+      "end": 4.94
+    },
+    {
+      "word": "the",
+      "start": 4.94,
+      "end": 5.1
+    },
+    {
+      "word": "key",
+      "start": 5.1,
+      "end": 5.22
+    },
+    {
+      "word": "value",
+      "start": 5.22,
+      "end": 5.44
+    },
+    {
+      "word": "cache.",
+      "start": 5.44,
+      "end": 5.76
+    },
+    {
+      "word": "As",
+      "start": 6.16,
+      "end": 6.64
+    },
+    {
+      "word": "the",
+      "start": 6.64,
+      "end": 6.8
+    },
+    {
+      "word": "Manus",
+      "start": 6.8,
+      "end": 7.04
+    },
+    {
+      "word": "engineering",
+      "start": 7.04,
+      "end": 7.24
+    },
+    {
+      "word": "team",
+      "start": 7.24,
+      "end": 7.6
+    },
+    {
+      "word": "documented,",
+      "start": 7.6,
+      "end": 8.04
+    },
+    {
+      "word": "autonomous",
+      "start": 8.36,
+      "end": 8.78
+    },
+    {
+      "word": "agents",
+      "start": 8.78,
+      "end": 9.18
+    },
+    {
+      "word": "hit",
+      "start": 9.18,
+      "end": 9.36
+    },
+    {
+      "word": "roughly",
+      "start": 9.36,
+      "end": 9.56
+    },
+    {
+      "word": "a",
+      "start": 9.56,
+      "end": 9.78
+    },
+    {
+      "word": "100",
+      "start": 9.78,
+      "end": 9.94
+    },
+    {
+      "word": "to",
+      "start": 9.94,
+      "end": 10.1
+    },
+    {
+      "word": "1",
+      "start": 10.1,
+      "end": 10.2
+    },
+    {
+      "word": "token",
+      "start": 10.2,
+      "end": 10.48
+    },
+    {
+      "word": "ratio",
+      "start": 10.48,
+      "end": 10.76
+    },
+    {
+      "word": "because",
+      "start": 10.76,
+      "end": 11.2
+    },
+    {
+      "word": "they",
+      "start": 11.2,
+      "end": 11.4
+    },
+    {
+      "word": "replay",
+      "start": 11.4,
+      "end": 11.66
+    },
+    {
+      "word": "their",
+      "start": 11.66,
+      "end": 11.88
+    },
+    {
+      "word": "entire",
+      "start": 11.88,
+      "end": 12.1
+    },
+    {
+      "word": "growing",
+      "start": 12.1,
+      "end": 12.42
+    },
+    {
+      "word": "history",
+      "start": 12.42,
+      "end": 12.8
+    },
+    {
+      "word": "on",
+      "start": 12.8,
+      "end": 13.0
+    },
+    {
+      "word": "every",
+      "start": 13.0,
+      "end": 13.2
+    },
+    {
+      "word": "single",
+      "start": 13.2,
+      "end": 13.44
+    },
+    {
+      "word": "turn.",
+      "start": 13.44,
+      "end": 13.76
+    },
+    {
+      "word": "Frontier",
+      "start": 14.36,
+      "end": 14.84
+    },
+    {
+      "word": "APIs",
+      "start": 14.84,
+      "end": 15.14
+    },
+    {
+      "word": "offset",
+      "start": 15.14,
+      "end": 15.66
+    },
+    {
+      "word": "this",
+      "start": 15.66,
+      "end": 15.94
+    },
+    {
+      "word": "with",
+      "start": 15.94,
+      "end": 16.12
+    },
+    {
+      "word": "a",
+      "start": 16.12,
+      "end": 16.2
+    },
+    {
+      "word": "steep",
+      "start": 16.2,
+      "end": 16.42
+    },
+    {
+      "word": "prefix",
+      "start": 16.42,
+      "end": 16.72
+    },
+    {
+      "word": "caching",
+      "start": 16.72,
+      "end": 17.26
+    },
+    {
+      "word": "discount,",
+      "start": 17.26,
+      "end": 17.56
+    },
+    {
+      "word": "charging",
+      "start": 17.82,
+      "end": 18.3
+    },
+    {
+      "word": "up",
+      "start": 18.3,
+      "end": 18.46
+    },
+    {
+      "word": "to",
+      "start": 18.46,
+      "end": 18.56
+    },
+    {
+      "word": "90",
+      "start": 18.56,
+      "end": 18.76
+    },
+    {
+      "word": "%",
+      "start": 18.76,
+      "end": 18.94
+    },
+    {
+      "word": "less",
+      "start": 18.94,
+      "end": 19.22
+    },
+    {
+      "word": "for",
+      "start": 19.22,
+      "end": 19.46
+    },
+    {
+      "word": "reused",
+      "start": 19.46,
+      "end": 19.7
+    },
+    {
+      "word": "tokens",
+      "start": 19.7,
+      "end": 20.04
+    },
+    {
+      "word": "while",
+      "start": 20.04,
+      "end": 20.26
+    },
+    {
+      "word": "slashing",
+      "start": 20.26,
+      "end": 20.62
+    },
+    {
+      "word": "response",
+      "start": 20.62,
+      "end": 20.8
+    },
+    {
+      "word": "latency.",
+      "start": 20.8,
+      "end": 21.28
+    },
+    {
+      "word": "That",
+      "start": 21.66,
+      "end": 22.14
+    },
+    {
+      "word": "means",
+      "start": 22.14,
+      "end": 22.3
+    },
+    {
+      "word": "keeping",
+      "start": 22.3,
+      "end": 22.54
+    },
+    {
+      "word": "warm",
+      "start": 22.54,
+      "end": 22.82
+    },
+    {
+      "word": "prefixes",
+      "start": 22.82,
+      "end": 23.36
+    },
+    {
+      "word": "is",
+      "start": 23.36,
+      "end": 23.54
+    },
+    {
+      "word": "often",
+      "start": 23.54,
+      "end": 23.78
+    },
+    {
+      "word": "the",
+      "start": 23.78,
+      "end": 23.98
+    },
+    {
+      "word": "single",
+      "start": 23.98,
+      "end": 24.22
+    },
+    {
+      "word": "biggest",
+      "start": 24.22,
+      "end": 24.48
+    },
+    {
+      "word": "lever",
+      "start": 24.48,
+      "end": 24.78
+    },
+    {
+      "word": "on",
+      "start": 24.78,
+      "end": 24.96
+    },
+    {
+      "word": "your",
+      "start": 24.96,
+      "end": 25.08
+    },
+    {
+      "word": "bill.",
+      "start": 25.08,
+      "end": 25.28
+    }
+  ]
+}

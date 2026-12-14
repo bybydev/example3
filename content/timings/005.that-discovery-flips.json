@@ -1,0 +1,945 @@
+{
+  "audio": "005.that-discovery-flips.mp3",
+  "paragraph": 5,
+  "text": "That discovery flips how we should design compaction. Rather than jumping straight to an expensive rewrite, top agent harnesses climb a three rung ladder, starting with observation masking. Whenever a tool result ages past the last few turns, the harness leaves the conversation intact but swaps the bulky raw payload for a tiny placeholder tag. Crucially, it keeps the original file paths and commands visible. Because the agent can always inspect a file again later, this cleanup step is fast, free, and completely reversible.",
+  "transcript": "That discovery flips how we should design compaction. Rather than jumping straight to an expensive rewrite, top agent harnesses climb a three-rung ladder, starting with observation masking. Whenever a tool result ages past the last few turns, the harness leaves the conversation intact, but swaps the bulky raw payload for a tiny placeholder tag. Crucially, it keeps the original file paths and commands visible. Because the agent can always inspect a file again later, this cleanup step is fast, free, and completely reversible.",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 0
+    }
+  ],
+  "duration": 27.88,
+  "failed_words": 0,
+  "failures": [],
+  "extra_heard": [],
+  "words": [
+    {
+      "word": "That",
+      "start": 0.0,
+      "end": 0.26,
+      "match": "exact"
+    },
+    {
+      "word": "discovery",
+      "start": 0.26,
+      "end": 0.62,
+      "match": "exact"
+    },
+    {
+      "word": "flips",
+      "start": 0.62,
+      "end": 0.98,
+      "match": "exact"
+    },
+    {
+      "word": "how",
+      "start": 0.98,
+      "end": 1.22,
+      "match": "exact"
+    },
+    {
+      "word": "we",
+      "start": 1.22,
+      "end": 1.34,
+      "match": "exact"
+    },
+    {
+      "word": "should",
+      "start": 1.34,
+      "end": 1.48,
+      "match": "exact"
+    },
+    {
+      "word": "design",
+      "start": 1.48,
+      "end": 1.76,
+      "match": "exact"
+    },
+    {
+      "word": "compaction.",
+      "start": 1.76,
+      "end": 2.32,
+      "match": "exact"
+    },
+    {
+      "word": "Rather",
+      "start": 2.68,
+      "end": 3.2,
+      "match": "exact"
+    },
+    {
+      "word": "than",
+      "start": 3.2,
+      "end": 3.42,
+      "match": "exact"
+    },
+    {
+      "word": "jumping",
+      "start": 3.42,
+      "end": 3.62,
+      "match": "exact"
+    },
+    {
+      "word": "straight",
+      "start": 3.62,
+      "end": 3.96,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 3.96,
+      "end": 4.16,
+      "match": "exact"
+    },
+    {
+      "word": "an",
+      "start": 4.16,
+      "end": 4.26,
+      "match": "exact"
+    },
+    {
+      "word": "expensive",
+      "start": 4.26,
+      "end": 4.56,
+      "match": "exact"
+    },
+    {
+      "word": "rewrite,",
+      "start": 4.56,
+      "end": 4.94,
+      "match": "exact"
+    },
+    {
+      "word": "top",
+      "start": 5.32,
+      "end": 5.68,
+      "match": "exact"
+    },
+    {
+      "word": "agent",
+      "start": 5.68,
+      "end": 5.94,
+      "match": "exact"
+    },
+    {
+      "word": "harnesses",
+      "start": 5.94,
+      "end": 6.48,
+      "match": "exact"
+    },
+    {
+      "word": "climb",
+      "start": 6.48,
+      "end": 6.62,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 6.62,
+      "end": 6.94,
+      "match": "exact"
+    },
+    {
+      "word": "three",
+      "start": 6.94,
+      "end": 7.16,
+      "match": "exact"
+    },
+    {
+      "word": "rung",
+      "start": 7.16,
+      "end": 7.4,
+      "match": "exact"
+    },
+    {
+      "word": "ladder,",
+      "start": 7.4,
+      "end": 7.64,
+      "match": "exact"
+    },
+    {
+      "word": "starting",
+      "start": 7.86,
+      "end": 8.28,
+      "match": "exact"
+    },
+    {
+      "word": "with",
+      "start": 8.28,
+      "end": 8.48,
+      "match": "exact"
+    },
+    {
+      "word": "observation",
+      "start": 8.48,
+      "end": 8.8,
+      "match": "exact"
+    },
+    {
+      "word": "masking.",
+      "start": 8.8,
+      "end": 9.34,
+      "match": "exact"
+    },
+    {
+      "word": "Whenever",
+      "start": 9.86,
+      "end": 10.38,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 10.38,
+      "end": 10.62,
+      "match": "exact"
+    },
+    {
+      "word": "tool",
+      "start": 10.62,
+      "end": 10.82,
+      "match": "exact"
+    },
+    {
+      "word": "result",
+      "start": 10.82,
+      "end": 11.1,
+      "match": "exact"
+    },
+    {
+      "word": "ages",
+      "start": 11.1,
+      "end": 11.4,
+      "match": "exact"
+    },
+    {
+      "word": "past",
+      "start": 11.4,
+      "end": 11.64,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 11.64,
+      "end": 11.88,
+      "match": "exact"
+    },
+    {
+      "word": "last",
+      "start": 11.88,
+      "end": 12.06,
+      "match": "exact"
+    },
+    {
+      "word": "few",
+      "start": 12.06,
+      "end": 12.2,
+      "match": "exact"
+    },
+    {
+      "word": "turns,",
+      "start": 12.2,
+      "end": 12.5,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 12.74,
+      "end": 12.98,
+      "match": "exact"
+    },
+    {
+      "word": "harness",
+      "start": 12.98,
+      "end": 13.2,
+      "match": "exact"
+    },
+    {
+      "word": "leaves",
+      "start": 13.2,
+      "end": 13.48,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 13.48,
+      "end": 13.64,
+      "match": "exact"
+    },
+    {
+      "word": "conversation",
+      "start": 13.64,
+      "end": 13.96,
+      "match": "exact"
+    },
+    {
+      "word": "intact",
+      "start": 13.96,
+      "end": 14.44,
+      "match": "exact"
+    },
+    {
+      "word": "but",
+      "start": 14.78,
+      "end": 15.1,
+      "match": "exact"
+    },
+    {
+      "word": "swaps",
+      "start": 15.1,
+      "end": 15.42,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 15.42,
+      "end": 15.52,
+      "match": "exact"
+    },
+    {
+      "word": "bulky",
+      "start": 15.52,
+      "end": 15.78,
+      "match": "exact"
+    },
+    {
+      "word": "raw",
+      "start": 15.78,
+      "end": 16.02,
+      "match": "exact"
+    },
+    {
+      "word": "payload",
+      "start": 16.02,
+      "end": 16.4,
+      "match": "exact"
+    },
+    {
+      "word": "for",
+      "start": 16.4,
+      "end": 16.66,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 16.66,
+      "end": 16.74,
+      "match": "exact"
+    },
+    {
+      "word": "tiny",
+      "start": 16.74,
+      "end": 16.98,
+      "match": "exact"
+    },
+    {
+      "word": "placeholder",
+      "start": 16.98,
+      "end": 17.44,
+      "match": "exact"
+    },
+    {
+      "word": "tag.",
+      "start": 17.44,
+      "end": 17.7,
+      "match": "exact"
+    },
+    {
+      "word": "Crucially,",
+      "start": 18.36,
+      "end": 18.88,
+      "match": "exact"
+    },
+    {
+      "word": "it",
+      "start": 19.0,
+      "end": 19.2,
+      "match": "exact"
+    },
+    {
+      "word": "keeps",
+      "start": 19.2,
+      "end": 19.4,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 19.4,
+      "end": 19.52,
+      "match": "exact"
+    },
+    {
+      "word": "original",
+      "start": 19.52,
+      "end": 19.76,
+      "match": "exact"
+    },
+    {
+      "word": "file",
+      "start": 19.76,
+      "end": 20.14,
+      "match": "exact"
+    },
+    {
+      "word": "paths",
+      "start": 20.14,
+      "end": 20.38,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 20.38,
+      "end": 20.66,
+      "match": "exact"
+    },
+    {
+      "word": "commands",
+      "start": 20.66,
+      "end": 20.92,
+      "match": "exact"
+    },
+    {
+      "word": "visible.",
+      "start": 20.92,
+      "end": 21.28,
+      "match": "exact"
+    },
+    {
+      "word": "Because",
+      "start": 21.78,
+      "end": 22.3,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 22.3,
+      "end": 22.46,
+      "match": "exact"
+    },
+    {
+      "word": "agent",
+      "start": 22.46,
+      "end": 22.72,
+      "match": "exact"
+    },
+    {
+      "word": "can",
+      "start": 22.72,
+      "end": 22.9,
+      "match": "exact"
+    },
+    {
+      "word": "always",
+      "start": 22.9,
+      "end": 23.12,
+      "match": "exact"
+    },
+    {
+      "word": "inspect",
+      "start": 23.12,
+      "end": 23.46,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 23.46,
+      "end": 23.64,
+      "match": "exact"
+    },
+    {
+      "word": "file",
+      "start": 23.64,
+      "end": 23.84,
+      "match": "exact"
+    },
+    {
+      "word": "again",
+      "start": 23.84,
+      "end": 24.02,
+      "match": "exact"
+    },
+    {
+      "word": "later,",
+      "start": 24.02,
+      "end": 24.3,
+      "match": "exact"
+    },
+    {
+      "word": "this",
+      "start": 24.56,
+      "end": 24.88,
+      "match": "exact"
+    },
+    {
+      "word": "cleanup",
+      "start": 24.88,
+      "end": 25.14,
+      "match": "exact"
+    },
+    {
+      "word": "step",
+      "start": 25.14,
+      "end": 25.34,
+      "match": "exact"
+    },
+    {
+      "word": "is",
+      "start": 25.34,
+      "end": 25.54,
+      "match": "exact"
+    },
+    {
+      "word": "fast,",
+      "start": 25.54,
+      "end": 25.82,
+      "match": "exact"
+    },
+    {
+      "word": "free,",
+      "start": 26.0,
+      "end": 26.24,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 26.4,
+      "end": 26.54,
+      "match": "exact"
+    },
+    {
+      "word": "completely",
+      "start": 26.54,
+      "end": 26.8,
+      "match": "exact"
+    },
+    {
+      "word": "reversible.",
+      "start": 26.8,
+      "end": 27.22,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "That",
+      "start": 0.0,
+      "end": 0.26
+    },
+    {
+      "word": "discovery",
+      "start": 0.26,
+      "end": 0.62
+    },
+    {
+      "word": "flips",
+      "start": 0.62,
+      "end": 0.98
+    },
+    {
+      "word": "how",
+      "start": 0.98,
+      "end": 1.22
+    },
+    {
+      "word": "we",
+      "start": 1.22,
+      "end": 1.34
+    },
+    {
+      "word": "should",
+      "start": 1.34,
+      "end": 1.48
+    },
+    {
+      "word": "design",
+      "start": 1.48,
+      "end": 1.76
+    },
+    {
+      "word": "compaction.",
+      "start": 1.76,
+      "end": 2.32
+    },
+    {
+      "word": "Rather",
+      "start": 2.68,
+      "end": 3.2
+    },
+    {
+      "word": "than",
+      "start": 3.2,
+      "end": 3.42
+    },
+    {
+      "word": "jumping",
+      "start": 3.42,
+      "end": 3.62
+    },
+    {
+      "word": "straight",
+      "start": 3.62,
+      "end": 3.96
+    },
+    {
+      "word": "to",
+      "start": 3.96,
+      "end": 4.16
+    },
+    {
+      "word": "an",
+      "start": 4.16,
+      "end": 4.26
+    },
+    {
+      "word": "expensive",
+      "start": 4.26,
+      "end": 4.56
+    },
+    {
+      "word": "rewrite,",
+      "start": 4.56,
+      "end": 4.94
+    },
+    {
+      "word": "top",
+      "start": 5.32,
+      "end": 5.68
+    },
+    {
+      "word": "agent",
+      "start": 5.68,
+      "end": 5.94
+    },
+    {
+      "word": "harnesses",
+      "start": 5.94,
+      "end": 6.48
+    },
+    {
+      "word": "climb",
+      "start": 6.48,
+      "end": 6.62
+    },
+    {
+      "word": "a",
+      "start": 6.62,
+      "end": 6.94
+    },
+    {
+      "word": "three",
+      "start": 6.94,
+      "end": 7.16
+    },
+    {
+      "word": "-rung",
+      "start": 7.16,
+      "end": 7.4
+    },
+    {
+      "word": "ladder,",
+      "start": 7.4,
+      "end": 7.64
+    },
+    {
+      "word": "starting",
+      "start": 7.86,
+      "end": 8.28
+    },
+    {
+      "word": "with",
+      "start": 8.28,
+      "end": 8.48
+    },
+    {
+      "word": "observation",
+      "start": 8.48,
+      "end": 8.8
+    },
+    {
+      "word": "masking.",
+      "start": 8.8,
+      "end": 9.34
+    },
+    {
+      "word": "Whenever",
+      "start": 9.86,
+      "end": 10.38
+    },
+    {
+      "word": "a",
+      "start": 10.38,
+      "end": 10.62
+    },
+    {
+      "word": "tool",
+      "start": 10.62,
+      "end": 10.82
+    },
+    {
+      "word": "result",
+      "start": 10.82,
+      "end": 11.1
+    },
+    {
+      "word": "ages",
+      "start": 11.1,
+      "end": 11.4
+    },
+    {
+      "word": "past",
+      "start": 11.4,
+      "end": 11.64
+    },
+    {
+      "word": "the",
+      "start": 11.64,
+      "end": 11.88
+    },
+    {
+      "word": "last",
+      "start": 11.88,
+      "end": 12.06
+    },
+    {
+      "word": "few",
+      "start": 12.06,
+      "end": 12.2
+    },
+    {
+      "word": "turns,",
+      "start": 12.2,
+      "end": 12.5
+    },
+    {
+      "word": "the",
+      "start": 12.74,
+      "end": 12.98
+    },
+    {
+      "word": "harness",
+      "start": 12.98,
+      "end": 13.2
+    },
+    {
+      "word": "leaves",
+      "start": 13.2,
+      "end": 13.48
+    },
+    {
+      "word": "the",
+      "start": 13.48,
+      "end": 13.64
+    },
+    {
+      "word": "conversation",
+      "start": 13.64,
+      "end": 13.96
+    },
+    {
+      "word": "intact,",
+      "start": 13.96,
+      "end": 14.44
+    },
+    {
+      "word": "but",
+      "start": 14.78,
+      "end": 15.1
+    },
+    {
+      "word": "swaps",
+      "start": 15.1,
+      "end": 15.42
+    },
+    {
+      "word": "the",
+      "start": 15.42,
+      "end": 15.52
+    },
+    {
+      "word": "bulky",
+      "start": 15.52,
+      "end": 15.78
+    },
+    {
+      "word": "raw",
+      "start": 15.78,
+      "end": 16.02
+    },
+    {
+      "word": "payload",
+      "start": 16.02,
+      "end": 16.4
+    },
+    {
+      "word": "for",
+      "start": 16.4,
+      "end": 16.66
+    },
+    {
+      "word": "a",
+      "start": 16.66,
+      "end": 16.74
+    },
+    {
+      "word": "tiny",
+      "start": 16.74,
+      "end": 16.98
+    },
+    {
+      "word": "placeholder",
+      "start": 16.98,
+      "end": 17.44
+    },
+    {
+      "word": "tag.",
+      "start": 17.44,
+      "end": 17.7
+    },
+    {
+      "word": "Crucially,",
+      "start": 18.36,
+      "end": 18.88
+    },
+    {
+      "word": "it",
+      "start": 19.0,
+      "end": 19.2
+    },
+    {
+      "word": "keeps",
+      "start": 19.2,
+      "end": 19.4
+    },
+    {
+      "word": "the",
+      "start": 19.4,
+      "end": 19.52
+    },
+    {
+      "word": "original",
+      "start": 19.52,
+      "end": 19.76
+    },
+    {
+      "word": "file",
+      "start": 19.76,
+      "end": 20.14
+    },
+    {
+      "word": "paths",
+      "start": 20.14,
+      "end": 20.38
+    },
+    {
+      "word": "and",
+      "start": 20.38,
+      "end": 20.66
+    },
+    {
+      "word": "commands",
+      "start": 20.66,
+      "end": 20.92
+    },
+    {
+      "word": "visible.",
+      "start": 20.92,
+      "end": 21.28
+    },
+    {
+      "word": "Because",
+      "start": 21.78,
+      "end": 22.3
+    },
+    {
+      "word": "the",
+      "start": 22.3,
+      "end": 22.46
+    },
+    {
+      "word": "agent",
+      "start": 22.46,
+      "end": 22.72
+    },
+    {
+      "word": "can",
+      "start": 22.72,
+      "end": 22.9
+    },
+    {
+      "word": "always",
+      "start": 22.9,
+      "end": 23.12
+    },
+    {
+      "word": "inspect",
+      "start": 23.12,
+      "end": 23.46
+    },
+    {
+      "word": "a",
+      "start": 23.46,
+      "end": 23.64
+    },
+    {
+      "word": "file",
+      "start": 23.64,
+      "end": 23.84
+    },
+    {
+      "word": "again",
+      "start": 23.84,
+      "end": 24.02
+    },
+    {
+      "word": "later,",
+      "start": 24.02,
+      "end": 24.3
+    },
+    {
+      "word": "this",
+      "start": 24.56,
+      "end": 24.88
+    },
+    {
+      "word": "cleanup",
+      "start": 24.88,
+      "end": 25.14
+    },
+    {
+      "word": "step",
+      "start": 25.14,
+      "end": 25.34
+    },
+    {
+      "word": "is",
+      "start": 25.34,
+      "end": 25.54
+    },
+    {
+      "word": "fast,",
+      "start": 25.54,
+      "end": 25.82
+    },
+    {
+      "word": "free,",
+      "start": 26.0,
+      "end": 26.24
+    },
+    {
+      "word": "and",
+      "start": 26.4,
+      "end": 26.54
+    },
+    {
+      "word": "completely",
+      "start": 26.54,
+      "end": 26.8
+    },
+    {
+      "word": "reversible.",
+      "start": 26.8,
+      "end": 27.22
+    }
+  ]
+}

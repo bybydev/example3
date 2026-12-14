@@ -1,0 +1,879 @@
+{
+  "audio": "014.so-if-you.mp3",
+  "paragraph": 14,
+  "text": "So if you are building or tuning an agent today, keep four practical rules in mind. First, freeze your system instructions and tool definitions so you protect cache hits. Second, mask stale tool outputs before ever reaching for model summarization. Third, when you do compact, merge into a strict state schema and reload durable rules from disk. And fourth, isolate noisy search or debugging loops inside disposable subagents so your main window stays crisp from start to finish.",
+  "transcript": "So, if you are building or tuning an agent today, keep four practical rules in mind. First, freeze your system instructions and tool definitions so you protect cache hits. Second, mask stale tool outputs before ever reaching for model summarization. Third, when you do compact, merge into a strict state schema and reload durable rules from disk. And fourth, isolate noisy search or debugging loops inside disposable subagents so your main window stays crisp from start to finish.",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 0
+    }
+  ],
+  "duration": 25.4,
+  "failed_words": 0,
+  "failures": [],
+  "extra_heard": [],
+  "words": [
+    {
+      "word": "So",
+      "start": 0.0,
+      "end": 0.34,
+      "match": "exact"
+    },
+    {
+      "word": "if",
+      "start": 0.38,
+      "end": 0.52,
+      "match": "exact"
+    },
+    {
+      "word": "you",
+      "start": 0.52,
+      "end": 0.64,
+      "match": "exact"
+    },
+    {
+      "word": "are",
+      "start": 0.64,
+      "end": 0.74,
+      "match": "exact"
+    },
+    {
+      "word": "building",
+      "start": 0.74,
+      "end": 1.04,
+      "match": "exact"
+    },
+    {
+      "word": "or",
+      "start": 1.04,
+      "end": 1.16,
+      "match": "exact"
+    },
+    {
+      "word": "tuning",
+      "start": 1.16,
+      "end": 1.38,
+      "match": "exact"
+    },
+    {
+      "word": "an",
+      "start": 1.38,
+      "end": 1.54,
+      "match": "exact"
+    },
+    {
+      "word": "agent",
+      "start": 1.54,
+      "end": 1.8,
+      "match": "exact"
+    },
+    {
+      "word": "today,",
+      "start": 1.8,
+      "end": 2.04,
+      "match": "exact"
+    },
+    {
+      "word": "keep",
+      "start": 2.18,
+      "end": 2.62,
+      "match": "exact"
+    },
+    {
+      "word": "four",
+      "start": 2.62,
+      "end": 2.82,
+      "match": "exact"
+    },
+    {
+      "word": "practical",
+      "start": 2.82,
+      "end": 3.22,
+      "match": "exact"
+    },
+    {
+      "word": "rules",
+      "start": 3.22,
+      "end": 3.5,
+      "match": "exact"
+    },
+    {
+      "word": "in",
+      "start": 3.5,
+      "end": 3.68,
+      "match": "exact"
+    },
+    {
+      "word": "mind.",
+      "start": 3.68,
+      "end": 3.94,
+      "match": "exact"
+    },
+    {
+      "word": "First,",
+      "start": 4.18,
+      "end": 4.6,
+      "match": "exact"
+    },
+    {
+      "word": "freeze",
+      "start": 4.84,
+      "end": 5.22,
+      "match": "exact"
+    },
+    {
+      "word": "your",
+      "start": 5.22,
+      "end": 5.4,
+      "match": "exact"
+    },
+    {
+      "word": "system",
+      "start": 5.4,
+      "end": 5.7,
+      "match": "exact"
+    },
+    {
+      "word": "instructions",
+      "start": 5.7,
+      "end": 6.1,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 6.1,
+      "end": 6.36,
+      "match": "exact"
+    },
+    {
+      "word": "tool",
+      "start": 6.36,
+      "end": 6.48,
+      "match": "exact"
+    },
+    {
+      "word": "definitions",
+      "start": 6.48,
+      "end": 6.92,
+      "match": "exact"
+    },
+    {
+      "word": "so",
+      "start": 6.92,
+      "end": 7.2,
+      "match": "exact"
+    },
+    {
+      "word": "you",
+      "start": 7.2,
+      "end": 7.3,
+      "match": "exact"
+    },
+    {
+      "word": "protect",
+      "start": 7.3,
+      "end": 7.5,
+      "match": "exact"
+    },
+    {
+      "word": "cache",
+      "start": 7.5,
+      "end": 7.86,
+      "match": "exact"
+    },
+    {
+      "word": "hits.",
+      "start": 7.86,
+      "end": 8.14,
+      "match": "exact"
+    },
+    {
+      "word": "Second,",
+      "start": 8.44,
+      "end": 8.96,
+      "match": "exact"
+    },
+    {
+      "word": "mask",
+      "start": 9.18,
+      "end": 9.54,
+      "match": "exact"
+    },
+    {
+      "word": "stale",
+      "start": 9.54,
+      "end": 9.98,
+      "match": "exact"
+    },
+    {
+      "word": "tool",
+      "start": 9.98,
+      "end": 10.12,
+      "match": "exact"
+    },
+    {
+      "word": "outputs",
+      "start": 10.12,
+      "end": 10.52,
+      "match": "exact"
+    },
+    {
+      "word": "before",
+      "start": 10.52,
+      "end": 10.8,
+      "match": "exact"
+    },
+    {
+      "word": "ever",
+      "start": 10.8,
+      "end": 11.04,
+      "match": "exact"
+    },
+    {
+      "word": "reaching",
+      "start": 11.04,
+      "end": 11.34,
+      "match": "exact"
+    },
+    {
+      "word": "for",
+      "start": 11.34,
+      "end": 11.52,
+      "match": "exact"
+    },
+    {
+      "word": "model",
+      "start": 11.52,
+      "end": 11.72,
+      "match": "exact"
+    },
+    {
+      "word": "summarization.",
+      "start": 11.72,
+      "end": 12.3,
+      "match": "exact"
+    },
+    {
+      "word": "Third,",
+      "start": 12.84,
+      "end": 13.36,
+      "match": "exact"
+    },
+    {
+      "word": "when",
+      "start": 13.54,
+      "end": 13.8,
+      "match": "exact"
+    },
+    {
+      "word": "you",
+      "start": 13.8,
+      "end": 13.92,
+      "match": "exact"
+    },
+    {
+      "word": "do",
+      "start": 13.92,
+      "end": 14.0,
+      "match": "exact"
+    },
+    {
+      "word": "compact,",
+      "start": 14.0,
+      "end": 14.38,
+      "match": "exact"
+    },
+    {
+      "word": "merge",
+      "start": 14.64,
+      "end": 15.0,
+      "match": "exact"
+    },
+    {
+      "word": "into",
+      "start": 15.0,
+      "end": 15.2,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 15.2,
+      "end": 15.34,
+      "match": "exact"
+    },
+    {
+      "word": "strict",
+      "start": 15.34,
+      "end": 15.58,
+      "match": "exact"
+    },
+    {
+      "word": "state",
+      "start": 15.58,
+      "end": 15.86,
+      "match": "exact"
+    },
+    {
+      "word": "schema",
+      "start": 15.86,
+      "end": 16.2,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 16.2,
+      "end": 16.5,
+      "match": "exact"
+    },
+    {
+      "word": "reload",
+      "start": 16.5,
+      "end": 16.72,
+      "match": "exact"
+    },
+    {
+      "word": "durable",
+      "start": 16.72,
+      "end": 17.16,
+      "match": "exact"
+    },
+    {
+      "word": "rules",
+      "start": 17.16,
+      "end": 17.44,
+      "match": "exact"
+    },
+    {
+      "word": "from",
+      "start": 17.44,
+      "end": 17.62,
+      "match": "exact"
+    },
+    {
+      "word": "disk.",
+      "start": 17.62,
+      "end": 17.88,
+      "match": "exact"
+    },
+    {
+      "word": "And",
+      "start": 18.14,
+      "end": 18.58,
+      "match": "exact"
+    },
+    {
+      "word": "fourth,",
+      "start": 18.58,
+      "end": 18.82,
+      "match": "exact"
+    },
+    {
+      "word": "isolate",
+      "start": 18.98,
+      "end": 19.44,
+      "match": "exact"
+    },
+    {
+      "word": "noisy",
+      "start": 19.44,
+      "end": 19.82,
+      "match": "exact"
+    },
+    {
+      "word": "search",
+      "start": 19.82,
+      "end": 20.18,
+      "match": "exact"
+    },
+    {
+      "word": "or",
+      "start": 20.18,
+      "end": 20.38,
+      "match": "exact"
+    },
+    {
+      "word": "debugging",
+      "start": 20.38,
+      "end": 20.64,
+      "match": "exact"
+    },
+    {
+      "word": "loops",
+      "start": 20.64,
+      "end": 20.98,
+      "match": "exact"
+    },
+    {
+      "word": "inside",
+      "start": 20.98,
+      "end": 21.28,
+      "match": "exact"
+    },
+    {
+      "word": "disposable",
+      "start": 21.28,
+      "end": 21.64,
+      "match": "exact"
+    },
+    {
+      "word": "subagents",
+      "start": 21.64,
+      "end": 22.42,
+      "match": "exact"
+    },
+    {
+      "word": "so",
+      "start": 22.42,
+      "end": 22.66,
+      "match": "exact"
+    },
+    {
+      "word": "your",
+      "start": 22.66,
+      "end": 22.8,
+      "match": "exact"
+    },
+    {
+      "word": "main",
+      "start": 22.8,
+      "end": 23.02,
+      "match": "exact"
+    },
+    {
+      "word": "window",
+      "start": 23.02,
+      "end": 23.3,
+      "match": "exact"
+    },
+    {
+      "word": "stays",
+      "start": 23.3,
+      "end": 23.54,
+      "match": "exact"
+    },
+    {
+      "word": "crisp",
+      "start": 23.54,
+      "end": 23.88,
+      "match": "exact"
+    },
+    {
+      "word": "from",
+      "start": 23.88,
+      "end": 24.14,
+      "match": "exact"
+    },
+    {
+      "word": "start",
+      "start": 24.14,
+      "end": 24.36,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 24.36,
+      "end": 24.54,
+      "match": "exact"
+    },
+    {
+      "word": "finish.",
+      "start": 24.54,
+      "end": 24.78,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "So,",
+      "start": 0.0,
+      "end": 0.34
+    },
+    {
+      "word": "if",
+      "start": 0.38,
+      "end": 0.52
+    },
+    {
+      "word": "you",
+      "start": 0.52,
+      "end": 0.64
+    },
+    {
+      "word": "are",
+      "start": 0.64,
+      "end": 0.74
+    },
+    {
+      "word": "building",
+      "start": 0.74,
+      "end": 1.04
+    },
+    {
+      "word": "or",
+      "start": 1.04,
+      "end": 1.16
+    },
+    {
+      "word": "tuning",
+      "start": 1.16,
+      "end": 1.38
+    },
+    {
+      "word": "an",
+      "start": 1.38,
+      "end": 1.54
+    },
+    {
+      "word": "agent",
+      "start": 1.54,
+      "end": 1.8
+    },
+    {
+      "word": "today,",
+      "start": 1.8,
+      "end": 2.04
+    },
+    {
+      "word": "keep",
+      "start": 2.18,
+      "end": 2.62
+    },
+    {
+      "word": "four",
+      "start": 2.62,
+      "end": 2.82
+    },
+    {
+      "word": "practical",
+      "start": 2.82,
+      "end": 3.22
+    },
+    {
+      "word": "rules",
+      "start": 3.22,
+      "end": 3.5
+    },
+    {
+      "word": "in",
+      "start": 3.5,
+      "end": 3.68
+    },
+    {
+      "word": "mind.",
+      "start": 3.68,
+      "end": 3.94
+    },
+    {
+      "word": "First,",
+      "start": 4.18,
+      "end": 4.6
+    },
+    {
+      "word": "freeze",
+      "start": 4.84,
+      "end": 5.22
+    },
+    {
+      "word": "your",
+      "start": 5.22,
+      "end": 5.4
+    },
+    {
+      "word": "system",
+      "start": 5.4,
+      "end": 5.7
+    },
+    {
+      "word": "instructions",
+      "start": 5.7,
+      "end": 6.1
+    },
+    {
+      "word": "and",
+      "start": 6.1,
+      "end": 6.36
+    },
+    {
+      "word": "tool",
+      "start": 6.36,
+      "end": 6.48
+    },
+    {
+      "word": "definitions",
+      "start": 6.48,
+      "end": 6.92
+    },
+    {
+      "word": "so",
+      "start": 6.92,
+      "end": 7.2
+    },
+    {
+      "word": "you",
+      "start": 7.2,
+      "end": 7.3
+    },
+    {
+      "word": "protect",
+      "start": 7.3,
+      "end": 7.5
+    },
+    {
+      "word": "cache",
+      "start": 7.5,
+      "end": 7.86
+    },
+    {
+      "word": "hits.",
+      "start": 7.86,
+      "end": 8.14
+    },
+    {
+      "word": "Second,",
+      "start": 8.44,
+      "end": 8.96
+    },
+    {
+      "word": "mask",
+      "start": 9.18,
+      "end": 9.54
+    },
+    {
+      "word": "stale",
+      "start": 9.54,
+      "end": 9.98
+    },
+    {
+      "word": "tool",
+      "start": 9.98,
+      "end": 10.12
+    },
+    {
+      "word": "outputs",
+      "start": 10.12,
+      "end": 10.52
+    },
+    {
+      "word": "before",
+      "start": 10.52,
+      "end": 10.8
+    },
+    {
+      "word": "ever",
+      "start": 10.8,
+      "end": 11.04
+    },
+    {
+      "word": "reaching",
+      "start": 11.04,
+      "end": 11.34
+    },
+    {
+      "word": "for",
+      "start": 11.34,
+      "end": 11.52
+    },
+    {
+      "word": "model",
+      "start": 11.52,
+      "end": 11.72
+    },
+    {
+      "word": "summarization.",
+      "start": 11.72,
+      "end": 12.3
+    },
+    {
+      "word": "Third,",
+      "start": 12.84,
+      "end": 13.36
+    },
+    {
+      "word": "when",
+      "start": 13.54,
+      "end": 13.8
+    },
+    {
+      "word": "you",
+      "start": 13.8,
+      "end": 13.92
+    },
+    {
+      "word": "do",
+      "start": 13.92,
+      "end": 14.0
+    },
+    {
+      "word": "compact,",
+      "start": 14.0,
+      "end": 14.38
+    },
+    {
+      "word": "merge",
+      "start": 14.64,
+      "end": 15.0
+    },
+    {
+      "word": "into",
+      "start": 15.0,
+      "end": 15.2
+    },
+    {
+      "word": "a",
+      "start": 15.2,
+      "end": 15.34
+    },
+    {
+      "word": "strict",
+      "start": 15.34,
+      "end": 15.58
+    },
+    {
+      "word": "state",
+      "start": 15.58,
+      "end": 15.86
+    },
+    {
+      "word": "schema",
+      "start": 15.86,
+      "end": 16.2
+    },
+    {
+      "word": "and",
+      "start": 16.2,
+      "end": 16.5
+    },
+    {
+      "word": "reload",
+      "start": 16.5,
+      "end": 16.72
+    },
+    {
+      "word": "durable",
+      "start": 16.72,
+      "end": 17.16
+    },
+    {
+      "word": "rules",
+      "start": 17.16,
+      "end": 17.44
+    },
+    {
+      "word": "from",
+      "start": 17.44,
+      "end": 17.62
+    },
+    {
+      "word": "disk.",
+      "start": 17.62,
+      "end": 17.88
+    },
+    {
+      "word": "And",
+      "start": 18.14,
+      "end": 18.58
+    },
+    {
+      "word": "fourth,",
+      "start": 18.58,
+      "end": 18.82
+    },
+    {
+      "word": "isolate",
+      "start": 18.98,
+      "end": 19.44
+    },
+    {
+      "word": "noisy",
+      "start": 19.44,
+      "end": 19.82
+    },
+    {
+      "word": "search",
+      "start": 19.82,
+      "end": 20.18
+    },
+    {
+      "word": "or",
+      "start": 20.18,
+      "end": 20.38
+    },
+    {
+      "word": "debugging",
+      "start": 20.38,
+      "end": 20.64
+    },
+    {
+      "word": "loops",
+      "start": 20.64,
+      "end": 20.98
+    },
+    {
+      "word": "inside",
+      "start": 20.98,
+      "end": 21.28
+    },
+    {
+      "word": "disposable",
+      "start": 21.28,
+      "end": 21.64
+    },
+    {
+      "word": "subagents",
+      "start": 21.64,
+      "end": 22.42
+    },
+    {
+      "word": "so",
+      "start": 22.42,
+      "end": 22.66
+    },
+    {
+      "word": "your",
+      "start": 22.66,
+      "end": 22.8
+    },
+    {
+      "word": "main",
+      "start": 22.8,
+      "end": 23.02
+    },
+    {
+      "word": "window",
+      "start": 23.02,
+      "end": 23.3
+    },
+    {
+      "word": "stays",
+      "start": 23.3,
+      "end": 23.54
+    },
+    {
+      "word": "crisp",
+      "start": 23.54,
+      "end": 23.88
+    },
+    {
+      "word": "from",
+      "start": 23.88,
+      "end": 24.14
+    },
+    {
+      "word": "start",
+      "start": 24.14,
+      "end": 24.36
+    },
+    {
+      "word": "to",
+      "start": 24.36,
+      "end": 24.54
+    },
+    {
+      "word": "finish.",
+      "start": 24.54,
+      "end": 24.78
+    }
+  ]
+}

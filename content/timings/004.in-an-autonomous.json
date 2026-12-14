@@ -1,0 +1,896 @@
+{
+  "audio": "004.in-an-autonomous.mp3",
+  "paragraph": 4,
+  "text": "In an autonomous coding loop, that clutter piles up astonishingly fast. Picture the active prompt as a horizontal strip of token blocks. Researchers at JetBrains measured real software engineering agents and found that roughly eighty four percent of the entire history comes from raw environment feedback. Giant file reads, verbose terminal logs, and failing test dumps flood the strip on every turn. Meanwhile, the actual user goals and careful reasoning occupy only a tiny fraction, drowning inside stale tool output.",
+  "transcript": "In an autonomous coding loop, that clutter piles up astonishingly fast. Picture the active prompt as a horizontal strip of token blocks. Researchers at JetBrains measured real software engineering agents and found that roughly 84% of the entire history comes from raw environment feedback. Giant file reads, verbose terminal logs, and failing test dumps flood the strip on every turn. Meanwhile, the actual user goals and careful reasoning occupy only a tiny fraction, drowning inside stale tool output.",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 0
+    }
+  ],
+  "duration": 27.32,
+  "failed_words": 0,
+  "failures": [],
+  "extra_heard": [],
+  "words": [
+    {
+      "word": "In",
+      "start": 0.0,
+      "end": 0.3,
+      "match": "exact"
+    },
+    {
+      "word": "an",
+      "start": 0.3,
+      "end": 0.38,
+      "match": "exact"
+    },
+    {
+      "word": "autonomous",
+      "start": 0.38,
+      "end": 0.78,
+      "match": "exact"
+    },
+    {
+      "word": "coding",
+      "start": 0.78,
+      "end": 1.04,
+      "match": "exact"
+    },
+    {
+      "word": "loop,",
+      "start": 1.04,
+      "end": 1.38,
+      "match": "exact"
+    },
+    {
+      "word": "that",
+      "start": 1.56,
+      "end": 1.98,
+      "match": "exact"
+    },
+    {
+      "word": "clutter",
+      "start": 1.98,
+      "end": 2.26,
+      "match": "exact"
+    },
+    {
+      "word": "piles",
+      "start": 2.26,
+      "end": 2.52,
+      "match": "exact"
+    },
+    {
+      "word": "up",
+      "start": 2.52,
+      "end": 2.86,
+      "match": "exact"
+    },
+    {
+      "word": "astonishingly",
+      "start": 2.86,
+      "end": 3.52,
+      "match": "exact"
+    },
+    {
+      "word": "fast.",
+      "start": 3.52,
+      "end": 3.76,
+      "match": "exact"
+    },
+    {
+      "word": "Picture",
+      "start": 4.9,
+      "end": 5.46,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 5.46,
+      "end": 5.6,
+      "match": "exact"
+    },
+    {
+      "word": "active",
+      "start": 5.6,
+      "end": 5.86,
+      "match": "exact"
+    },
+    {
+      "word": "prompt",
+      "start": 5.86,
+      "end": 6.16,
+      "match": "exact"
+    },
+    {
+      "word": "as",
+      "start": 6.16,
+      "end": 6.44,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 6.44,
+      "end": 6.54,
+      "match": "exact"
+    },
+    {
+      "word": "horizontal",
+      "start": 6.54,
+      "end": 6.84,
+      "match": "exact"
+    },
+    {
+      "word": "strip",
+      "start": 6.84,
+      "end": 7.24,
+      "match": "exact"
+    },
+    {
+      "word": "of",
+      "start": 7.24,
+      "end": 7.44,
+      "match": "exact"
+    },
+    {
+      "word": "token",
+      "start": 7.44,
+      "end": 7.62,
+      "match": "exact"
+    },
+    {
+      "word": "blocks.",
+      "start": 7.62,
+      "end": 7.88,
+      "match": "exact"
+    },
+    {
+      "word": "Researchers",
+      "start": 8.36,
+      "end": 8.92,
+      "match": "exact"
+    },
+    {
+      "word": "at",
+      "start": 8.92,
+      "end": 9.24,
+      "match": "exact"
+    },
+    {
+      "word": "JetBrains",
+      "start": 9.24,
+      "end": 9.66,
+      "match": "exact"
+    },
+    {
+      "word": "measured",
+      "start": 9.66,
+      "end": 9.96,
+      "match": "exact"
+    },
+    {
+      "word": "real",
+      "start": 9.96,
+      "end": 10.24,
+      "match": "exact"
+    },
+    {
+      "word": "software",
+      "start": 10.24,
+      "end": 10.6,
+      "match": "exact"
+    },
+    {
+      "word": "engineering",
+      "start": 10.6,
+      "end": 10.92,
+      "match": "exact"
+    },
+    {
+      "word": "agents",
+      "start": 10.92,
+      "end": 11.42,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 11.42,
+      "end": 11.66,
+      "match": "exact"
+    },
+    {
+      "word": "found",
+      "start": 11.66,
+      "end": 11.88,
+      "match": "exact"
+    },
+    {
+      "word": "that",
+      "start": 11.88,
+      "end": 12.04,
+      "match": "exact"
+    },
+    {
+      "word": "roughly",
+      "start": 12.04,
+      "end": 12.2,
+      "match": "exact"
+    },
+    {
+      "word": "eighty",
+      "start": 12.2,
+      "end": 12.467,
+      "match": "exact"
+    },
+    {
+      "word": "four",
+      "start": 12.467,
+      "end": 12.6,
+      "match": "exact"
+    },
+    {
+      "word": "percent",
+      "start": 12.6,
+      "end": 13.0,
+      "match": "exact"
+    },
+    {
+      "word": "of",
+      "start": 13.0,
+      "end": 13.26,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 13.26,
+      "end": 13.32,
+      "match": "exact"
+    },
+    {
+      "word": "entire",
+      "start": 13.32,
+      "end": 13.54,
+      "match": "exact"
+    },
+    {
+      "word": "history",
+      "start": 13.54,
+      "end": 14.0,
+      "match": "exact"
+    },
+    {
+      "word": "comes",
+      "start": 14.0,
+      "end": 14.28,
+      "match": "exact"
+    },
+    {
+      "word": "from",
+      "start": 14.28,
+      "end": 14.56,
+      "match": "exact"
+    },
+    {
+      "word": "raw",
+      "start": 14.56,
+      "end": 14.76,
+      "match": "exact"
+    },
+    {
+      "word": "environment",
+      "start": 14.76,
+      "end": 15.12,
+      "match": "exact"
+    },
+    {
+      "word": "feedback.",
+      "start": 15.12,
+      "end": 15.52,
+      "match": "exact"
+    },
+    {
+      "word": "Giant",
+      "start": 16.0,
+      "end": 16.56,
+      "match": "exact"
+    },
+    {
+      "word": "file",
+      "start": 16.56,
+      "end": 16.72,
+      "match": "exact"
+    },
+    {
+      "word": "reads,",
+      "start": 16.72,
+      "end": 17.04,
+      "match": "exact"
+    },
+    {
+      "word": "verbose",
+      "start": 17.26,
+      "end": 17.62,
+      "match": "exact"
+    },
+    {
+      "word": "terminal",
+      "start": 17.62,
+      "end": 17.84,
+      "match": "exact"
+    },
+    {
+      "word": "logs,",
+      "start": 17.84,
+      "end": 18.16,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 18.32,
+      "end": 18.46,
+      "match": "exact"
+    },
+    {
+      "word": "failing",
+      "start": 18.46,
+      "end": 18.74,
+      "match": "exact"
+    },
+    {
+      "word": "test",
+      "start": 18.74,
+      "end": 18.98,
+      "match": "exact"
+    },
+    {
+      "word": "dumps",
+      "start": 18.98,
+      "end": 19.36,
+      "match": "exact"
+    },
+    {
+      "word": "flood",
+      "start": 19.36,
+      "end": 19.52,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 19.52,
+      "end": 19.7,
+      "match": "exact"
+    },
+    {
+      "word": "strip",
+      "start": 19.7,
+      "end": 19.9,
+      "match": "exact"
+    },
+    {
+      "word": "on",
+      "start": 19.9,
+      "end": 20.06,
+      "match": "exact"
+    },
+    {
+      "word": "every",
+      "start": 20.06,
+      "end": 20.24,
+      "match": "exact"
+    },
+    {
+      "word": "turn.",
+      "start": 20.24,
+      "end": 20.52,
+      "match": "exact"
+    },
+    {
+      "word": "Meanwhile,",
+      "start": 20.92,
+      "end": 21.48,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 21.72,
+      "end": 21.96,
+      "match": "exact"
+    },
+    {
+      "word": "actual",
+      "start": 21.96,
+      "end": 22.22,
+      "match": "exact"
+    },
+    {
+      "word": "user",
+      "start": 22.22,
+      "end": 22.5,
+      "match": "exact"
+    },
+    {
+      "word": "goals",
+      "start": 22.5,
+      "end": 22.78,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 22.78,
+      "end": 22.98,
+      "match": "exact"
+    },
+    {
+      "word": "careful",
+      "start": 22.98,
+      "end": 23.2,
+      "match": "exact"
+    },
+    {
+      "word": "reasoning",
+      "start": 23.2,
+      "end": 23.58,
+      "match": "exact"
+    },
+    {
+      "word": "occupy",
+      "start": 23.58,
+      "end": 23.92,
+      "match": "exact"
+    },
+    {
+      "word": "only",
+      "start": 23.92,
+      "end": 24.3,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 24.3,
+      "end": 24.46,
+      "match": "exact"
+    },
+    {
+      "word": "tiny",
+      "start": 24.46,
+      "end": 24.62,
+      "match": "exact"
+    },
+    {
+      "word": "fraction,",
+      "start": 24.62,
+      "end": 24.96,
+      "match": "exact"
+    },
+    {
+      "word": "drowning",
+      "start": 25.22,
+      "end": 25.58,
+      "match": "exact"
+    },
+    {
+      "word": "inside",
+      "start": 25.58,
+      "end": 25.88,
+      "match": "exact"
+    },
+    {
+      "word": "stale",
+      "start": 25.88,
+      "end": 26.36,
+      "match": "exact"
+    },
+    {
+      "word": "tool",
+      "start": 26.36,
+      "end": 26.5,
+      "match": "exact"
+    },
+    {
+      "word": "output.",
+      "start": 26.5,
+      "end": 26.82,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "In",
+      "start": 0.0,
+      "end": 0.3
+    },
+    {
+      "word": "an",
+      "start": 0.3,
+      "end": 0.38
+    },
+    {
+      "word": "autonomous",
+      "start": 0.38,
+      "end": 0.78
+    },
+    {
+      "word": "coding",
+      "start": 0.78,
+      "end": 1.04
+    },
+    {
+      "word": "loop,",
+      "start": 1.04,
+      "end": 1.38
+    },
+    {
+      "word": "that",
+      "start": 1.56,
+      "end": 1.98
+    },
+    {
+      "word": "clutter",
+      "start": 1.98,
+      "end": 2.26
+    },
+    {
+      "word": "piles",
+      "start": 2.26,
+      "end": 2.52
+    },
+    {
+      "word": "up",
+      "start": 2.52,
+      "end": 2.86
+    },
+    {
+      "word": "astonishingly",
+      "start": 2.86,
+      "end": 3.52
+    },
+    {
+      "word": "fast.",
+      "start": 3.52,
+      "end": 3.76
+    },
+    {
+      "word": "Picture",
+      "start": 4.9,
+      "end": 5.46
+    },
+    {
+      "word": "the",
+      "start": 5.46,
+      "end": 5.6
+    },
+    {
+      "word": "active",
+      "start": 5.6,
+      "end": 5.86
+    },
+    {
+      "word": "prompt",
+      "start": 5.86,
+      "end": 6.16
+    },
+    {
+      "word": "as",
+      "start": 6.16,
+      "end": 6.44
+    },
+    {
+      "word": "a",
+      "start": 6.44,
+      "end": 6.54
+    },
+    {
+      "word": "horizontal",
+      "start": 6.54,
+      "end": 6.84
+    },
+    {
+      "word": "strip",
+      "start": 6.84,
+      "end": 7.24
+    },
+    {
+      "word": "of",
+      "start": 7.24,
+      "end": 7.44
+    },
+    {
+      "word": "token",
+      "start": 7.44,
+      "end": 7.62
+    },
+    {
+      "word": "blocks.",
+      "start": 7.62,
+      "end": 7.88
+    },
+    {
+      "word": "Researchers",
+      "start": 8.36,
+      "end": 8.92
+    },
+    {
+      "word": "at",
+      "start": 8.92,
+      "end": 9.24
+    },
+    {
+      "word": "JetBrains",
+      "start": 9.24,
+      "end": 9.66
+    },
+    {
+      "word": "measured",
+      "start": 9.66,
+      "end": 9.96
+    },
+    {
+      "word": "real",
+      "start": 9.96,
+      "end": 10.24
+    },
+    {
+      "word": "software",
+      "start": 10.24,
+      "end": 10.6
+    },
+    {
+      "word": "engineering",
+      "start": 10.6,
+      "end": 10.92
+    },
+    {
+      "word": "agents",
+      "start": 10.92,
+      "end": 11.42
+    },
+    {
+      "word": "and",
+      "start": 11.42,
+      "end": 11.66
+    },
+    {
+      "word": "found",
+      "start": 11.66,
+      "end": 11.88
+    },
+    {
+      "word": "that",
+      "start": 11.88,
+      "end": 12.04
+    },
+    {
+      "word": "roughly",
+      "start": 12.04,
+      "end": 12.2
+    },
+    {
+      "word": "84",
+      "start": 12.2,
+      "end": 12.6
+    },
+    {
+      "word": "%",
+      "start": 12.6,
+      "end": 13.0
+    },
+    {
+      "word": "of",
+      "start": 13.0,
+      "end": 13.26
+    },
+    {
+      "word": "the",
+      "start": 13.26,
+      "end": 13.32
+    },
+    {
+      "word": "entire",
+      "start": 13.32,
+      "end": 13.54
+    },
+    {
+      "word": "history",
+      "start": 13.54,
+      "end": 14.0
+    },
+    {
+      "word": "comes",
+      "start": 14.0,
+      "end": 14.28
+    },
+    {
+      "word": "from",
+      "start": 14.28,
+      "end": 14.56
+    },
+    {
+      "word": "raw",
+      "start": 14.56,
+      "end": 14.76
+    },
+    {
+      "word": "environment",
+      "start": 14.76,
+      "end": 15.12
+    },
+    {
+      "word": "feedback.",
+      "start": 15.12,
+      "end": 15.52
+    },
+    {
+      "word": "Giant",
+      "start": 16.0,
+      "end": 16.56
+    },
+    {
+      "word": "file",
+      "start": 16.56,
+      "end": 16.72
+    },
+    {
+      "word": "reads,",
+      "start": 16.72,
+      "end": 17.04
+    },
+    {
+      "word": "verbose",
+      "start": 17.26,
+      "end": 17.62
+    },
+    {
+      "word": "terminal",
+      "start": 17.62,
+      "end": 17.84
+    },
+    {
+      "word": "logs,",
+      "start": 17.84,
+      "end": 18.16
+    },
+    {
+      "word": "and",
+      "start": 18.32,
+      "end": 18.46
+    },
+    {
+      "word": "failing",
+      "start": 18.46,
+      "end": 18.74
+    },
+    {
+      "word": "test",
+      "start": 18.74,
+      "end": 18.98
+    },
+    {
+      "word": "dumps",
+      "start": 18.98,
+      "end": 19.36
+    },
+    {
+      "word": "flood",
+      "start": 19.36,
+      "end": 19.52
+    },
+    {
+      "word": "the",
+      "start": 19.52,
+      "end": 19.7
+    },
+    {
+      "word": "strip",
+      "start": 19.7,
+      "end": 19.9
+    },
+    {
+      "word": "on",
+      "start": 19.9,
+      "end": 20.06
+    },
+    {
+      "word": "every",
+      "start": 20.06,
+      "end": 20.24
+    },
+    {
+      "word": "turn.",
+      "start": 20.24,
+      "end": 20.52
+    },
+    {
+      "word": "Meanwhile,",
+      "start": 20.92,
+      "end": 21.48
+    },
+    {
+      "word": "the",
+      "start": 21.72,
+      "end": 21.96
+    },
+    {
+      "word": "actual",
+      "start": 21.96,
+      "end": 22.22
+    },
+    {
+      "word": "user",
+      "start": 22.22,
+      "end": 22.5
+    },
+    {
+      "word": "goals",
+      "start": 22.5,
+      "end": 22.78
+    },
+    {
+      "word": "and",
+      "start": 22.78,
+      "end": 22.98
+    },
+    {
+      "word": "careful",
+      "start": 22.98,
+      "end": 23.2
+    },
+    {
+      "word": "reasoning",
+      "start": 23.2,
+      "end": 23.58
+    },
+    {
+      "word": "occupy",
+      "start": 23.58,
+      "end": 23.92
+    },
+    {
+      "word": "only",
+      "start": 23.92,
+      "end": 24.3
+    },
+    {
+      "word": "a",
+      "start": 24.3,
+      "end": 24.46
+    },
+    {
+      "word": "tiny",
+      "start": 24.46,
+      "end": 24.62
+    },
+    {
+      "word": "fraction,",
+      "start": 24.62,
+      "end": 24.96
+    },
+    {
+      "word": "drowning",
+      "start": 25.22,
+      "end": 25.58
+    },
+    {
+      "word": "inside",
+      "start": 25.58,
+      "end": 25.88
+    },
+    {
+      "word": "stale",
+      "start": 25.88,
+      "end": 26.36
+    },
+    {
+      "word": "tool",
+      "start": 26.36,
+      "end": 26.5
+    },
+    {
+      "word": "output.",
+      "start": 26.5,
+      "end": 26.82
+    }
+  ]
+}

@@ -1,0 +1,481 @@
+{
+  "audio": "015.if-this-breakdown.mp3",
+  "paragraph": 15,
+  "text": "If this breakdown helped you see context compaction in a new way, hit like, subscribe to Spokio Studio, and drop a comment with the trickiest agent memory bug you have encountered. Thanks for watching, and see you in the next one.",
+  "transcript": "If this breakdown helped you see context compaction in a new way, hit like, subscribe to Spokeo Studio, and drop a comment with the trickiest agent memory bug you have encountered. Thanks for watching, and see you in the next one.",
+  "model": "large-v3",
+  "attempts": [
+    {
+      "model": "large-v3",
+      "failed": 1
+    }
+  ],
+  "duration": 11.16,
+  "failed_words": 1,
+  "failures": [
+    {
+      "index": 16,
+      "word": "Spokio",
+      "match": "approx",
+      "heard": "Spokeo",
+      "start": 4.66
+    }
+  ],
+  "extra_heard": [],
+  "words": [
+    {
+      "word": "If",
+      "start": 0.0,
+      "end": 0.3,
+      "match": "exact"
+    },
+    {
+      "word": "this",
+      "start": 0.3,
+      "end": 0.42,
+      "match": "exact"
+    },
+    {
+      "word": "breakdown",
+      "start": 0.42,
+      "end": 0.72,
+      "match": "exact"
+    },
+    {
+      "word": "helped",
+      "start": 0.72,
+      "end": 1.02,
+      "match": "exact"
+    },
+    {
+      "word": "you",
+      "start": 1.02,
+      "end": 1.18,
+      "match": "exact"
+    },
+    {
+      "word": "see",
+      "start": 1.18,
+      "end": 1.36,
+      "match": "exact"
+    },
+    {
+      "word": "context",
+      "start": 1.36,
+      "end": 1.74,
+      "match": "exact"
+    },
+    {
+      "word": "compaction",
+      "start": 1.74,
+      "end": 2.34,
+      "match": "exact"
+    },
+    {
+      "word": "in",
+      "start": 2.34,
+      "end": 2.52,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 2.52,
+      "end": 2.58,
+      "match": "exact"
+    },
+    {
+      "word": "new",
+      "start": 2.58,
+      "end": 2.7,
+      "match": "exact"
+    },
+    {
+      "word": "way,",
+      "start": 2.7,
+      "end": 2.94,
+      "match": "exact"
+    },
+    {
+      "word": "hit",
+      "start": 3.1,
+      "end": 3.48,
+      "match": "exact"
+    },
+    {
+      "word": "like,",
+      "start": 3.48,
+      "end": 3.72,
+      "match": "exact"
+    },
+    {
+      "word": "subscribe",
+      "start": 3.9,
+      "end": 4.4,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 4.4,
+      "end": 4.66,
+      "match": "exact"
+    },
+    {
+      "word": "Spokio",
+      "start": 4.66,
+      "end": 5.04,
+      "match": "approx",
+      "heard": "Spokeo"
+    },
+    {
+      "word": "Studio,",
+      "start": 5.04,
+      "end": 5.16,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 5.56,
+      "end": 5.84,
+      "match": "exact"
+    },
+    {
+      "word": "drop",
+      "start": 5.84,
+      "end": 6.06,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 6.06,
+      "end": 6.18,
+      "match": "exact"
+    },
+    {
+      "word": "comment",
+      "start": 6.18,
+      "end": 6.5,
+      "match": "exact"
+    },
+    {
+      "word": "with",
+      "start": 6.5,
+      "end": 6.66,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 6.66,
+      "end": 6.76,
+      "match": "exact"
+    },
+    {
+      "word": "trickiest",
+      "start": 6.76,
+      "end": 7.16,
+      "match": "exact"
+    },
+    {
+      "word": "agent",
+      "start": 7.16,
+      "end": 7.4,
+      "match": "exact"
+    },
+    {
+      "word": "memory",
+      "start": 7.4,
+      "end": 7.66,
+      "match": "exact"
+    },
+    {
+      "word": "bug",
+      "start": 7.66,
+      "end": 7.96,
+      "match": "exact"
+    },
+    {
+      "word": "you",
+      "start": 7.96,
+      "end": 8.12,
+      "match": "exact"
+    },
+    {
+      "word": "have",
+      "start": 8.12,
+      "end": 8.18,
+      "match": "exact"
+    },
+    {
+      "word": "encountered.",
+      "start": 8.18,
+      "end": 8.54,
+      "match": "exact"
+    },
+    {
+      "word": "Thanks",
+      "start": 8.9,
+      "end": 9.34,
+      "match": "exact"
+    },
+    {
+      "word": "for",
+      "start": 9.34,
+      "end": 9.44,
+      "match": "exact"
+    },
+    {
+      "word": "watching,",
+      "start": 9.44,
+      "end": 9.76,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 9.92,
+      "end": 10.16,
+      "match": "exact"
+    },
+    {
+      "word": "see",
+      "start": 10.16,
+      "end": 10.28,
+      "match": "exact"
+    },
+    {
+      "word": "you",
+      "start": 10.28,
+      "end": 10.36,
+      "match": "exact"
+    },
+    {
+      "word": "in",
+      "start": 10.36,
+      "end": 10.44,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 10.44,
+      "end": 10.52,
+      "match": "exact"
+    },
+    {
+      "word": "next",
+      "start": 10.52,
+      "end": 10.68,
+      "match": "exact"
+    },
+    {
+      "word": "one.",
+      "start": 10.68,
+      "end": 10.84,
+      "match": "exact"
+    }
+  ],
+  "whisper_words": [
+    {
+      "word": "If",
+      "start": 0.0,
+      "end": 0.3
+    },
+    {
+      "word": "this",
+      "start": 0.3,
+      "end": 0.42
+    },
+    {
+      "word": "breakdown",
+      "start": 0.42,
+      "end": 0.72
+    },
+    {
+      "word": "helped",
+      "start": 0.72,
+      "end": 1.02
+    },
+    {
+      "word": "you",
+      "start": 1.02,
+      "end": 1.18
+    },
+    {
+      "word": "see",
+      "start": 1.18,
+      "end": 1.36
+    },
+    {
+      "word": "context",
+      "start": 1.36,
+      "end": 1.74
+    },
+    {
+      "word": "compaction",
+      "start": 1.74,
+      "end": 2.34
+    },
+    {
+      "word": "in",
+      "start": 2.34,
+      "end": 2.52
+    },
+    {
+      "word": "a",
+      "start": 2.52,
+      "end": 2.58
+    },
+    {
+      "word": "new",
+      "start": 2.58,
+      "end": 2.7
+    },
+    {
+      "word": "way,",
+      "start": 2.7,
+      "end": 2.94
+    },
+    {
+      "word": "hit",
+      "start": 3.1,
+      "end": 3.48
+    },
+    {
+      "word": "like,",
+      "start": 3.48,
+      "end": 3.72
+    },
+    {
+      "word": "subscribe",
+      "start": 3.9,
+      "end": 4.4
+    },
+    {
+      "word": "to",
+      "start": 4.4,
+      "end": 4.66
+    },
+    {
+      "word": "Spokeo",
+      "start": 4.66,
+      "end": 5.04
+    },
+    {
+      "word": "Studio,",
+      "start": 5.04,
+      "end": 5.16
+    },
+    {
+      "word": "and",
+      "start": 5.56,
+      "end": 5.84
+    },
+    {
+      "word": "drop",
+      "start": 5.84,
+      "end": 6.06
+    },
+    {
+      "word": "a",
+      "start": 6.06,
+      "end": 6.18
+    },
+    {
+      "word": "comment",
+      "start": 6.18,
+      "end": 6.5
+    },
+    {
+      "word": "with",
+      "start": 6.5,
+      "end": 6.66
+    },
+    {
+      "word": "the",
+      "start": 6.66,
+      "end": 6.76
+    },
+    {
+      "word": "trickiest",
+      "start": 6.76,
+      "end": 7.16
+    },
+    {
+      "word": "agent",
+      "start": 7.16,
+      "end": 7.4
+    },
+    {
+      "word": "memory",
+      "start": 7.4,
+      "end": 7.66
+    },
+    {
+      "word": "bug",
+      "start": 7.66,
+      "end": 7.96
+    },
+    {
+      "word": "you",
+      "start": 7.96,
+      "end": 8.12
+    },
+    {
+      "word": "have",
+      "start": 8.12,
+      "end": 8.18
+    },
+    {
+      "word": "encountered.",
+      "start": 8.18,
+      "end": 8.54
+    },
+    {
+      "word": "Thanks",
+      "start": 8.9,
+      "end": 9.34
+    },
+    {
+      "word": "for",
+      "start": 9.34,
+      "end": 9.44
+    },
+    {
+      "word": "watching,",
+      "start": 9.44,
+      "end": 9.76
+    },
+    {
+      "word": "and",
+      "start": 9.92,
+      "end": 10.16
+    },
+    {
+      "word": "see",
+      "start": 10.16,
+      "end": 10.28
+    },
+    {
+      "word": "you",
+      "start": 10.28,
+      "end": 10.36
+    },
+    {
+      "word": "in",
+      "start": 10.36,
+      "end": 10.44
+    },
+    {
+      "word": "the",
+      "start": 10.44,
+      "end": 10.52
+    },
+    {
+      "word": "next",
+      "start": 10.52,
+      "end": 10.68
+    },
+    {
+      "word": "one.",
+      "start": 10.68,
+      "end": 10.84
+    }
+  ]
+}

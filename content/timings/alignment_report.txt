@@ -1,7 +1,28 @@
 RESULT: PASS
-Words: 64   Failed: 1 (1.56%)   Limit: 40 total, 25% per file
+Words: 1209   Failed: 9 (0.74%)   Limit: 40 total, 25% per file
 
-001.welcome-to-this.mp3: 0/13 failed   [large-v3 (0 failed)]
-002.here-is-the.mp3: 0/27 failed   [large-v3 (0 failed)]
-003.if-this-helped.mp3: 1/24 failed   [large-v3 (1 failed)]
-    word #7 "Spokio" @ 2.32s: heard "Spokeo"
+001.modern-language-models.mp3: 1/87 failed   [large-v3 (1 failed)]
+    word #83 "cache" @ 28.30s: heard "cash"
+002.first-we-need.mp3: 0/84 failed   [large-v3 (0 failed)]
+    extra words heard, not in script: inside
+003.wait-didn-t-giant.mp3: 0/87 failed   [large-v3 (0 failed)]
+004.in-an-autonomous.mp3: 0/80 failed   [large-v3 (0 failed)]
+005.that-discovery-flips.mp3: 0/84 failed   [large-v3 (0 failed)]
+006.does-something-that.mp3: 3/95 failed   [large-v3 (3 failed)]
+    word #80 "slashed" @ 28.46s: heard "slash"
+    words #84-85 (2) "eighty four" @ 29.82s: heard "by 84"
+007.masking-buys-a.mp3: 1/85 failed   [large-v3 (1 failed)]
+    word #28 "notes" @ 10.54s: heard "nodes"
+    extra words heard, not in script: steps.
+008.rung-three-pushes.mp3: 0/83 failed   [large-v3 (0 failed)]
+009.there-is-a.mp3: 1/89 failed   [large-v3 (1 failed)]
+    word #36 "hundred" @ 9.78s: heard "100"
+010.here-is-the.mp3: 1/86 failed   [large-v3 (1 failed)]
+    word #24 "cached" @ 7.38s: heard "cache"
+011.production-harnesses-solve.mp3: 1/76 failed   [large-v3 (1 failed)]
+    word #40 "ride" @ 12.34s: heard "write"
+012.even-the-smartest.mp3: 0/78 failed   [large-v3 (0 failed)]
+013.finally-the-cleanest.mp3: 0/76 failed   [large-v3 (0 failed)]
+014.so-if-you.mp3: 0/78 failed   [large-v3 (0 failed)]
+015.if-this-breakdown.mp3: 1/41 failed   [large-v3 (1 failed)]
+    word #16 "Spokio" @ 4.66s: heard "Spokeo"

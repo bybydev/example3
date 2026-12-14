@@ -36,17 +36,47 @@
       ]
     },
     {
-      "id": "02-main-point",
-      "title": "Main Point",
+      "id": "02-why-windows-rot",
+      "title": "Why Giant Context Windows Still Rot",
       "paragraphs": [
-        2
+        2,
+        3,
+        4
       ]
     },
     {
-      "id": "03-outro",
-      "title": "Outro",
+      "id": "03-the-compaction-ladder",
+      "title": "The Compaction Ladder",
       "paragraphs": [
-        3
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "id": "04-kv-cache-trap",
+      "title": "The Hidden Trap: Compaction vs. the KV Cache",
+      "paragraphs": [
+        9,
+        10,
+        11
+      ]
+    },
+    {
+      "id": "05-beyond-compaction",
+      "title": "Beyond Compaction: Disk Anchors & Subagents",
+      "paragraphs": [
+        12,
+        13
+      ]
+    },
+    {
+      "id": "06-recap-outro",
+      "title": "The 4-Rule Playbook & Outro",
+      "paragraphs": [
+        14,
+        15
       ]
     }
   ]
